@@ -131,10 +131,23 @@
       let msg = `<strong>${d}</strong> was registered on ${reg ? longDate(reg) : 'an unknown date'}`;
       msg += exp ? ` and is paid up until ${longDate(exp)}.` : '.';
       msg += ' If that registration date is later than the document you found the link in, the domain has changed hands since.';
-      if (known) msg += ` <strong>Lapsed found this one:</strong> linked by usaid.gov since ${shortDate(known.linked_since)}, registered again on ${shortDate(known.reregistered_on)}${known.now.labels.length ? ', now ' + known.now.labels.join(', ') : ''}.`;
+      if (known) msg += ` <strong>Lapsed found this one:</strong> linked by usaid.gov since ${shortDate(known.linked_since)}, registered again on ${shortDate(known.reregistered_on)}${known.now.labels.length ? ', now ' + known.now.labels[0] : ''}.`;
       out.innerHTML = msg;
     } catch {
-      out.innerHTML = `The registry did not answer from this browser. You can look ${d} up at <a href="https://lookup.icann.org/en/lookup?name=${encodeURIComponent(d)}">ICANN Lookup</a>.`;
+      // Some registries throttle RDAP (the .org registry does). Fall back to DNS, and to Lapsed's own measurement,
+      // and say where each fact comes from.
+      let dns = '';
+      try {
+        const q = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(d)}&type=NS`, { headers: { accept: 'application/dns-json' } });
+        const j = await q.json();
+        dns = j.Status === 3 ? 'nxdomain' : j.Status === 0 ? 'ok' : '';
+      } catch { /* no DNS answer either */ }
+      let msg = 'The registry is not answering this browser right now. ';
+      if (dns === 'nxdomain') msg += `<strong>DNS has no record of ${d}:</strong> it is probably not registered, and anyone could buy it. `;
+      else if (dns === 'ok') msg += `DNS says <strong>${d}</strong> is registered to someone. `;
+      if (known) msg += `<strong>Lapsed measured this one on ${longDate(snapshot.measured_on)}:</strong> linked by usaid.gov since ${shortDate(known.linked_since)}, registered again on ${shortDate(known.reregistered_on)}${known.now.labels.length ? ', now ' + known.now.labels[0] : ''}. `;
+      msg += `Full record: <a href="https://lookup.icann.org/en/lookup?name=${encodeURIComponent(d)}">ICANN Lookup</a>.`;
+      out.innerHTML = msg;
     }
   });
 })();

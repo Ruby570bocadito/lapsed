@@ -22,7 +22,7 @@ for (let i = 0; i < 40 && !ws; i++) {
   } catch {}
   await sleep(250);
 }
-await new Promise((r) => (ws.onopen = r));
+if (ws.readyState !== 1) await new Promise((r) => (ws.onopen = r));
 ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } };
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const js = async (expression) => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.result?.value;
@@ -75,7 +75,7 @@ const takes = {
     const y = await top('#check'); await js(`scrollTo(0, ${y - 220})`); await sleep(600);
     await hold(0.8);
     await js('document.querySelector("#check-input").focus()');
-    for (const ch of 'advancingpartners.org') {
+    for (const ch of (process.env.CHECK_DOMAIN || 'jordankmportal.com')) {
       await send('Input.insertText', { text: ch }); await shot(); await shot();
     }
     await hold(0.4);

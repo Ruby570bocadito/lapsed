@@ -30,7 +30,7 @@ async function connect() {
     } catch { /* not up yet */ }
     await sleep(250);
   }
-  await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+  if (ws.readyState !== 1) await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data);
     if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } else events.push(d);
