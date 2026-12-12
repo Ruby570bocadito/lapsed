@@ -26,6 +26,8 @@ def apply_verified(public: dict, verified: dict) -> dict:
     t = public["totals"]
     if "reregistered_by_someone_else" in t:  # older snapshots used a name that claimed more than the data shows
         t["registered_again"] = t.pop("reregistered_by_someone_else")
+    if "now_serving" in public:  # keyword labels from the homepage, before any check: kept, but named for what they are
+        public["automatic_labels_before_check"] = public.pop("now_serving")
     for c in public["cases"]:
         v = verified.get(c["domain"], {})
         c["verified"], c["kind"], c["label"] = v.get("note"), v.get("kind"), v.get("label")

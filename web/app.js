@@ -80,8 +80,9 @@
     if (ex && out && !out.innerHTML) {
       const rec = [['domain', ex.domain], ['registration', ex.reregistered_on], ['registrar', ex.registrar || '—'],
         ['linked since', `${ex.linked_since}, usaid.gov`], ['source', `the measurement of ${longDate(s.measured_on)}`]];
-      out.innerHTML = `<span class="soft">Example from the measurement; press Check to ask the registry live.</span> ${found(ex, 'measured')} ${next(ex.abuse_email)}`
-        + `<code class="record" role="note">${rec.map(([k2, v]) => `<b>${k2.padEnd(13)}</b>${esc(v)}`).join('\n')}</code>`;
+      out.innerHTML = `<span class="soft">Example from the measurement; press Check to ask the registry live.</span>`
+        + `<code class="record" role="note">${rec.map(([k2, v]) => `<b>${k2.padEnd(13)}</b>${esc(v)}`).join('\n')}</code>`
+        + ` ${found(ex, 'measured')} ${next(ex.abuse_email)}`;
     }
     const agree = $('#agree-note');
     if (agree && s.second_review) agree.textContent = s.second_review.text;
@@ -194,7 +195,17 @@
     try {
       const r = await fetch(`https://rdap.org/domain/${encodeURIComponent(d)}`, { headers: { accept: 'application/rdap+json' } });
       if (r.status === 404) {
-        out.innerHTML = `<strong>${d} is not registered.</strong> Anyone can take it. If it was yours, register it again before someone else does; otherwise, tell whoever published the link.`;
+        // rdap.org also answers 404 when a domain's registry has no RDAP service: ask DNS before saying it is free
+        let dns = '';
+        try {
+          const q = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(d)}&type=NS`, { headers: { accept: 'application/dns-json' } });
+          const jd = await q.json(); dns = jd.Status === 3 ? 'nxdomain' : jd.Status === 0 ? 'ok' : '';
+        } catch { /* no DNS answer */ }
+        if (dns === 'nxdomain') {
+          out.innerHTML = `<strong>${d} is not registered</strong> (no registry record and no DNS record). Anyone can take it. If it was yours, register it again before someone else does; otherwise, tell whoever published the link.`;
+        } else {
+          out.innerHTML = `<strong>${d}</strong> ${dns === 'ok' ? 'is registered to someone (DNS has records), but its' : 'could not be checked: its'} registry does not answer RDAP, so this browser cannot see the registration date. Full record: <a href="https://lookup.icann.org/en/lookup?name=${encodeURIComponent(d)}">ICANN Lookup</a>.`;
+        }
         return;
       }
       if (!r.ok) throw new Error('rdap ' + r.status);

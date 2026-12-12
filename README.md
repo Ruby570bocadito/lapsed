@@ -13,7 +13,7 @@
 ## After the headlines
 
 USAID's shutdown was one of the biggest headlines of 2025: on 10 March the U.S. cancelled about 5,200 of its 6,200
-programs. After the headlines, many of the domains those programs used were left to expire. Whoever registers one
+programs. After the headlines, some of the outside domains its pages linked to (programs, partners, tools) have lapsed. Whoever registers one
 next inherits its trust: the links on official pages, the address printed on reports and posters, and the email
 people still send. Gambling and spam sites are catching some of them.
 
@@ -156,12 +156,14 @@ domains left by closed aid programs.
 | [Google Search spam policy](https://developers.google.com/search/docs/essentials/spam-policies#expired-domains) | Demotes "expired domain abuse" in search results | Does not touch direct links, printed addresses or email |
 | [End of Term Web Archive](https://eotarchive.org/), [Data Rescue Project](https://www.datarescueproject.org/) | Preserve the content of U.S. government sites | Preserve pages, not control of the domains those pages link to |
 | [NetBeacon](https://netbeacon.org/) (DNS Abuse Institute) | A channel to report abusive domains | After the fact, one domain at a time |
+| [Registrars, under ICANN's renewal rules](https://www.icann.org/resources/pages/errp-2013-02-28-en) | Must send renewal reminders about one month and one week before a domain expires | The reminders go to the holder's email, often a dead inbox once a program has closed |
+| Security research ([Lever et al. 2016](https://coeus.ece.gatech.edu/2016/02/24/DomainZ); [So et al. 2022](https://par.nsf.gov/servlets/purl/10338034)) | Measure the abuse of re-registered domains and the trust they inherit | Studies, not a monitor of aid programs' domains |
 | [SIDN Labs](https://www.sidnlabs.nl/en/news-and-blogs/data-breach-prevention-for-all-6-2-million-nl-domain-names) (.nl registry) | Warns holders of cancelled .nl domains that still receive email | One country's domains, after cancellation; not the links aid programs left |
-| [Wikipedia volunteers](https://en.wikipedia.org/wiki/Wikipedia:JUDI) | Track gambling sites that took over domains Wikipedia links to | Clean Wikipedia's own links; nobody warns the original owners |
+| [Wikipedia volunteers](https://en.wikipedia.org/wiki/Wikipedia:JUDI) | Track gambling sites that took over domains Wikipedia links to | Clean Wikipedia's own links |
 | [PyPI](https://blog.pypi.org/posts/2025-08-18-preventing-domain-resurrections/) (2025) | Stops account takeovers through maintainers' expired email domains | Protects its own accounts only |
 
-We found no monitor of the domains left behind by closed aid programs, and nothing that warns their owners before they
-drop. Germany's government says it has no rules for its own disused domains (above).
+Registrars remind holders, but a closed program's inbox has no one reading it. We found no monitor of the domains left
+behind by closed aid programs. Germany's government says it has no rules for its own disused domains (above).
 
 ## Ethics
 

@@ -50,6 +50,11 @@ only, no keys. Tests: `python -m unittest discover -s tests`.
 | Lapsed | 50 = 34 registered again + 16 free: **6.1 %**, 95 % Wilson interval 4.7–7.9 % (about 1 in 16) |
 | Renewal due within 60 days | 84 |
 
+**When:** 32 of the 34 were registered again after the shutdown began (20 January 2025); the other two in November
+2024 and January 2025. **The 84 renewal-due domains** are 81 that expire within 60 days and 3 already past their
+expiry date; that is about the normal share for a 60-day window (registrations run for a year or more), so the 84 are
+the next ones to watch, not evidence of extra risk.
+
 **Sensitivity to the 101 that could not be checked:** if none of them had lapsed, the share of all 921 would be 5.4 %;
 if all had, 16.4 %. The 6.1 % is the share of the checkable ones.
 
@@ -76,6 +81,15 @@ if all had, 16.4 %. The 6.1 % is the share of the checkable ones.
 6. **Corrections found during the checks are kept in the history:** a "travel blog" that turned out to be a lottery
    behind redirects, and a "no website" that redirects to an unrelated Russian site (see the repository's commits).
 
+**One example, two links.** usaid.gov's HIV page linked advancingpartners.org twice: as the "Family Planning/HIV
+Integration Quality Assurance Tool" and as "Family Planning/HIV Integration: Important Contributions to the Global HIV
+Goals". The snapshot shows one of them; the page and the video use the first.
+
+**What counts as an outside domain.** Any registrable domain linked from usaid.gov outside the official TLDs and the
+Tranco top 100,000: program sites, partner organisations, tools, other agencies (the World Bank's ASTAE program, an
+Indian state agency, Mastercard's Start Path), and organisations renamed years ago. Not only domains USAID's programs
+owned.
+
 ## What this method cannot see
 
 - **It is a floor.** "Linked since" is the first crawl read that shows the link (February 2024 at the earliest). A
@@ -99,6 +113,10 @@ if all had, 16.4 %. The 6.1 % is the share of the checkable ones.
 - Alert drafts and abuse-report drafts (to the registrar of each domain already taken over) are written but **not sent**:
   sending is a human decision, with the evidence attached.
 - Screenshots of gambling sites are cropped to text; uncropped captures are not in the repository.
+- Registrars must send renewal reminders about a month and a week before expiry
+  ([ICANN Expired Registration Recovery Policy](https://www.icann.org/resources/pages/errp-2013-02-28-en)); they go to
+  the holder's email, which for a closed program often has no one reading it. That gap is what Lapsed's private alerts
+  are for.
 - Corrections and requests for review: [open an issue](https://github.com/Ruby570bocadito/lapsed/issues). Each
   correction goes into `verified.json` with a note.
 

@@ -157,7 +157,7 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
 .check input::placeholder { color: var(--muted); }
 .check-result { display: block; min-width: 0; overflow-wrap: anywhere; min-height: 4.5rem; font-size: var(--s-17); line-height: 1.5; }
 .check-result strong { font-weight: 500; color: var(--ink); }
-.record { display: block; margin-top: 0.75rem; font: var(--s-13)/1.6 var(--font-mono); color: var(--text); background: var(--bg); border-radius: var(--radius);
+.record { display: block; margin: 0.75rem 0; font: var(--s-13)/1.6 var(--font-mono); color: var(--text); background: var(--bg); border-radius: var(--radius);
   padding: 0.75rem 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .record b { color: var(--ink); font-weight: 400; }
 .check-side { grid-column: 8 / -1; display: grid; gap: 1rem; }
@@ -198,6 +198,10 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
 .before li { font-size: var(--s-17); max-width: 68ch; }
 .before li a { color: var(--muted); }
 .before strong { color: var(--ink); font-weight: 500; }
+.draft { margin-top: 3rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+.draft h3 { grid-column: 1 / span 4; }
+.draft > div { grid-column: 5 / -1; display: grid; gap: 0.75rem; }
+.draft .pipe { grid-column: auto; }
 .would { margin-top: 3rem; background: var(--surface); border-radius: var(--radius); padding: clamp(1.25rem, 2.5vw, 2rem);
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
 .would h3 { grid-column: 1 / span 4; }
@@ -249,7 +253,7 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
   .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .section-head h2, .section-head p { grid-column: 1 / -1; }
-  .check, .check-side, .pipe, .limits, .would h3, .would ul, .before h3, .before ul { grid-column: 1 / -1; }
+  .check, .check-side, .pipe, .limits, .would h3, .would ul, .before h3, .before ul, .draft h3, .draft > div { grid-column: 1 / -1; }
   .three { grid-template-columns: minmax(0, 1fr); }
 }
 /* ---------- phone ---------- */

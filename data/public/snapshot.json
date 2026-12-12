@@ -34,13 +34,6 @@
    7.9
   ]
  },
- "now_serving": {
-  "piracy": 1,
-  "gambling": 9,
-  "adult": 2,
-  "loans/crypto": 3,
-  "for sale/parked": 1
- },
  "health_related": {
   "reregistered": 9,
   "unknown": 13,
@@ -842,5 +835,12 @@
   "of": 34,
   "agrees_now": 34,
   "text": "A second, independent review (another AI model, given the same evidence without the first labels) agreed on 33 of 34; the one disagreement was right and is corrected."
+ },
+ "automatic_labels_before_check": {
+  "piracy": 1,
+  "gambling": 9,
+  "adult": 2,
+  "loans/crypto": 3,
+  "for sale/parked": 1
  }
 }
