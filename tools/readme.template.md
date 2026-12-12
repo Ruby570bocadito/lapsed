@@ -54,8 +54,22 @@ Lapsed adds what the hand check found and the registrar's abuse address.
   ([TechCrunch](https://techcrunch.com/2025/01/19/employees-of-failed-startups-are-at-special-risk-of-stolen-personal-data-through-old-google-logins)).
 - **Often nobody is left to act.** When a program is gone, there may be no one to renew its domain or to notice when
   someone else registers it.
-- **It is happening now.** Domains renew every year; programs cut in early 2025 expire through 2025 to 2027. Infoblox
-  counted about 65,000 expired domains registered again every day in the first half of 2026.
+- **It is happening now, and not only to USAID.** Most registrations run for a year or a few, so domains of programs
+  cut in 2025 come up for renewal through 2025 to 2027. Infoblox counts about 65,000 dropped domains caught again every
+  day ([Infoblox, August 2026](https://www.infoblox.com/blog/threat-intelligence/2026/08/drop-something-don-t-worry-someone-caught-it)).
+  In 2025 aid from OECD donors fell by a record 23 %, and 26 of the 34 donors cut it
+  ([OECD preliminary data, reported by RTÉ](https://www.rte.ie/news/world/2026/0409/1567461-development-aid)).
+- **It has happened before.**
+  - Germany, 2025: 25 domains given up by the federal public-health institute (formerly BZgA) were registered again by
+    others between June and October; four show possibly illegal gambling, two of them claiming to be the institute,
+    and one leads to malware. Asked which rules cover disused federal domains, the government answered that none are
+    known ([Bundestag printed paper 21/3003, 27 November 2025](https://dserver.bundestag.de/btd/21/030/2103003.pdf)).
+  - The Netherlands, 2019: a youth-care organisation let an old domain lapse; the two whistle-blowers who registered it
+    received well over three thousand case files about vulnerable children by email
+    ([SIDN, 19 April 2019](https://www.sidn.nl/en/news-and-blogs/major-data-breach-at-youth-services-organisation-could-have-been-prevented)).
+  - Measured: 201 expired domains, registered for under 1,500 dollars, received 650 million requests in four months
+    ([So et al., IEEE S&P 2022](https://par.nsf.gov/servlets/purl/10338034)); drop-catchers take about 10 % of deleted
+    .com names on the day they are deleted ([Lauinger et al., USENIX Security 2017](https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/lauinger)).
 
 ## How it works
 
@@ -89,12 +103,18 @@ Common Crawl (CDX + WARC) ──► outbound links ──► registrable domain 
 - The share is a sample with a 95 % Wilson interval, not a census of every USAID link.
 - It is a floor: "linked since" is the first crawl that shows the link (February 2024 at the earliest), so a domain
   caught before that date is not counted.
+- Validation: all {{REREG}} domains registered again were checked by hand; for 33 of them the Internet Archive holds a
+  working page of the old site from before the new registration date; 15 of the 16 free domains had a working
+  homepage in the archive (they are not typos). The automatic "gambling" label was right for 8 of 9 and flagged one
+  game top-up shop. Details, definitions and sensitivity in [**METHODS.md**](METHODS.md).
 
 ## Limits we know about
 
 - Only pages that Common Crawl archived; {{FAILED_NOTE}}
 - {{UNKNOWN}} domains could not be checked: many country domains have no RDAP service.
 - We see the homepage a domain serves today, not what visitors did, and not the email it receives.
+- A domain sold without lapsing keeps its old registration date, so it is invisible to this method.
+- If all {{UNKNOWN}} unchecked domains had lapsed the share would be 16.4 %; if none, 5.4 %.
 - The live check on the web asks RDAP from your browser and needs the registry to allow it (most do).
 
 ## Who else is working on this
@@ -109,8 +129,12 @@ domains left by closed aid programs.
 | [Google Search spam policy](https://developers.google.com/search/docs/essentials/spam-policies#expired-domains) | Demotes "expired domain abuse" in search results | Does not touch direct links, printed addresses or email |
 | [End of Term Web Archive](https://eotarchive.org/), [Data Rescue Project](https://www.datarescueproject.org/) | Preserve the content of U.S. government sites | Preserve pages, not control of the domains those pages link to |
 | [NetBeacon](https://netbeacon.org/) (DNS Abuse Institute) | A channel to report abusive domains | After the fact, one domain at a time |
+| [SIDN Labs](https://www.sidnlabs.nl/en/news-and-blogs/data-breach-prevention-for-all-6-2-million-nl-domain-names) (.nl registry) | Warns holders of cancelled .nl domains that still receive email | One country's domains, after cancellation; not the links aid programs left |
+| [Wikipedia volunteers](https://en.wikipedia.org/wiki/Wikipedia:JUDI) | Track gambling sites that took over domains Wikipedia links to | Clean Wikipedia's own links; nobody warns the original owners |
+| [PyPI](https://blog.pypi.org/posts/2025-08-18-preventing-domain-resurrections/) (2025) | Stops account takeovers through maintainers' expired email domains | Protects its own accounts only |
 
-We found no monitor of the domains left behind by closed aid programs, and nothing that warns before they drop.
+We found no monitor of the domains left behind by closed aid programs, and nothing that warns their owners before they
+drop. Germany's government says it has no rules for its own disused domains (above).
 
 ## Ethics
 
