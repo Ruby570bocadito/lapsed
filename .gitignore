@@ -1,0 +1,20 @@
+# Private results: domains that are free or about to expire are never published
+data/private/
+pipeline/cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Web
+web/node_modules/
+web/dist/
+
+# Secrets (none are needed, but just in case)
+.env
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
