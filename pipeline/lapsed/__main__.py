@@ -7,6 +7,7 @@ import collections
 import datetime as dt
 import json
 import random
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -33,7 +34,7 @@ def scan(args) -> None:
     recs = recs[: args.max_pages]
     log(f"{len(recs)} archived pages selected")
 
-    links = archive.all_links(recs, args.site, cache, workers=args.workers, log=log)
+    links = archive.all_links(recs, args.site, cache, workers=args.workers, log=log, retry_failed=args.retry_failed)
     pages_with_result = len({l["page"] for l in links}) if links else 0
     hosts = {l["host"] for l in links}
 
@@ -49,10 +50,42 @@ def scan(args) -> None:
     rdap = check.Rdap(cache)
     rdap_cache_path = cache / "rdap_results.json"
     rdap_cache = json.loads(rdap_cache_path.read_text(encoding="utf-8")) if rdap_cache_path.exists() else {}
-    todo = [d for d in by_domain if d not in rdap_cache or rdap_cache[d].get("rdap") == "error"]
-    with ThreadPoolExecutor(6) as ex:
-        for d, info in zip(todo, ex.map(rdap.lookup, todo)):
-            rdap_cache[d] = info
+    todo = [d for d in by_domain if d not in rdap_cache or rdap_cache[d].get("rdap") in ("error", "http-403")]
+    # one sequential, paced queue per registry, all registries in parallel; progress saved as it goes
+    queues: dict[str, list[str]] = collections.defaultdict(list)
+    for d in todo:
+        queues[rdap.server(d) or "none"].append(d)
+    lock = threading.Lock()
+    done_count = [0]
+
+    def run_queue(server: str, domains: list[str]) -> None:
+        # Public Interest Registry (.org) throttles RDAP hard: ask its WHOIS (same facts) at a gentle pace instead
+        use_whois = "publicinterestregistry" in server
+        gap = 0.6 if use_whois else 0.25
+        last = [0.0]
+
+        def pace():
+            wait = last[0] + gap - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            last[0] = time.time()
+
+        for d in domains:
+            if use_whois:
+                pace()
+                info = check.whois(d)
+            else:
+                info = rdap.lookup(d, pace=pace)
+            with lock:
+                rdap_cache[d] = info
+                done_count[0] += 1
+                if done_count[0] % 25 == 0:
+                    rdap_cache_path.write_text(json.dumps(rdap_cache), encoding="utf-8")
+                    log(f"rdap {done_count[0]}/{len(todo)}")
+
+    log(f"rdap: {len(todo)} lookups across {len(queues)} registries")
+    with ThreadPoolExecutor(max(1, min(16, len(queues)))) as ex:
+        list(ex.map(lambda kv: run_queue(*kv), queues.items()))
     rdap_cache_path.write_text(json.dumps(rdap_cache), encoding="utf-8")
 
     rows = []
@@ -95,11 +128,18 @@ def main() -> None:
     s.add_argument("--max-pages", type=int, default=6000)
     s.add_argument("--workers", type=int, default=8)
     s.add_argument("--today", help="reference date YYYY-MM-DD (default: today)")
+    s.add_argument("--retry-failed", action="store_true", help="fetch again the archived pages that failed last time")
     s.add_argument("--cache", default=str(HERE / "cache"))
     s.add_argument("--out", default=str(HERE.parent / "data"))
+    a = sub.add_parser("alerts", help="write private alert drafts from the last scan (never sent, never published)")
+    a.add_argument("--out", default=str(HERE.parent / "data"))
     args = p.parse_args()
     if args.cmd == "scan":
         scan(args)
+    elif args.cmd == "alerts":
+        from . import alerts
+        written = alerts.build(Path(args.out))
+        log(f"{len(written)} alert drafts in {Path(args.out) / 'private' / 'alerts'} (private, not sent)")
 
 
 if __name__ == "__main__":

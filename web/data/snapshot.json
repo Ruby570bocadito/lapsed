@@ -1,42 +1,64 @@
 {
- "generated_at": "interim",
+ "generated_at": "2026-12-12T21:31:58+00:00",
  "measured_on": "2026-12-12",
  "site": "usaid.gov",
- "crawls": [],
+ "crawls": [
+  "CC-MAIN-2025-05",
+  "CC-MAIN-2024-51",
+  "CC-MAIN-2024-46",
+  "CC-MAIN-2024-42",
+  "CC-MAIN-2024-38",
+  "CC-MAIN-2024-33",
+  "CC-MAIN-2024-26",
+  "CC-MAIN-2024-18",
+  "CC-MAIN-2024-10"
+ ],
  "totals": {
-  "aid_pages_considered": 4421,
-  "aid_pages_read": 4421,
-  "linked_hosts": 867,
-  "candidate_domains": 489,
-  "checkable_domains": 437,
-  "still_registered": 418,
-  "reregistered_by_someone_else": 12,
-  "free_to_register": 7,
-  "renewal_due_60_days": 40,
-  "no_rdap_or_error": 52
+  "aid_pages_considered": 4419,
+  "aid_pages_read": 4364,
+  "linked_hosts": 1651,
+  "candidate_domains": 921,
+  "checkable_domains": 820,
+  "still_registered": 770,
+  "reregistered_by_someone_else": 34,
+  "free_to_register": 16,
+  "renewal_due_60_days": 84,
+  "no_rdap_or_error": 101
  },
  "lapsed_share": {
-  "k": 19,
-  "n": 437,
-  "pct": 4.3,
+  "k": 50,
+  "n": 820,
+  "pct": 6.1,
   "ci95_pct": [
-   2.8,
-   6.7
+   4.7,
+   7.9
   ]
  },
- "now_serving": {},
- "health_related": {},
+ "now_serving": {
+  "piracy": 1,
+  "gambling": 9,
+  "adult": 2,
+  "loans/crypto": 3,
+  "for sale/parked": 1
+ },
+ "health_related": {
+  "reregistered": 9,
+  "unknown": 13,
+  "expiring": 16,
+  "free": 1
+ },
  "cases": [
   {
    "domain": "advancingpartners.org",
    "health": true,
-   "anchor": "Family Planning/HIV Integration Quality Assurance Tool",
+   "anchor": "Family Planning/HIV Integration: Important Contributions to the Global HIV Goals",
    "aid_page": "https://www.usaid.gov/global-health/health-areas/hiv-and-aids/what-we-do/family-planning-and-hiv",
    "aid_page_archived": "https://web.archive.org/web/20240419/https://www.usaid.gov/global-health/health-areas/hiv-and-aids/what-we-do/family-planning-and-hiv",
-   "before_archived": "",
+   "before_archived": "https://web.archive.org/web/20240419/https://www.advancingpartners.org/sites/default/files/sites/default/files/resources/tagged_fp-hiv-integration-infograph-letter-v28.pdf",
    "linked_since": "2024-04-19",
    "reregistered_on": "2026-06-13",
    "registrar": "DropCatch.com 464 LLC",
+   "abuse_email": "abuse@NameBright.com",
    "now": {
     "reachable": true,
     "final_host": "togeltimurpengalaman.com",
@@ -49,15 +71,60 @@
    "verified": "Linked from usaid.gov's HIV page as the 'Family Planning/HIV Integration Quality Assurance Tool'. Re-registered 2026-06-13; now an Indonesian lottery/gambling site (OLXTOTO). Checked by hand on 2026-12-12."
   },
   {
+   "domain": "africa-rising.net",
+   "health": true,
+   "anchor": "Africa RISING",
+   "aid_page": "https://www.usaid.gov/biodiversity/stories/human-health-environment",
+   "aid_page_archived": "https://web.archive.org/web/20241202/https://www.usaid.gov/biodiversity/stories/human-health-environment",
+   "before_archived": "https://web.archive.org/web/20241202/https://africa-rising.net/",
+   "linked_since": "2024-12-02",
+   "reregistered_on": "2025-06-03",
+   "registrar": "Gname.com Pte. Ltd.",
+   "abuse_email": "complaint@gname.com",
+   "now": {
+    "reachable": true,
+    "final_host": "oceantogames.com",
+    "title": "Ocean of Games- Free Download PC Games",
+    "labels": [
+     "piracy"
+    ]
+   },
+   "receives_mail": true,
+   "verified": "Africa RISING (agricultural research program) linked from usaid.gov. Registered again on 2025-06-03; now redirects to a pirated PC games site (Ocean of Games). Receives email. Checked by hand on 2026-12-12."
+  },
+  {
+   "domain": "azecovid19.org",
+   "health": true,
+   "anchor": "https://azecovid19.org",
+   "aid_page": "https://www.usaid.gov/azerbaijan/news/azerbaijani-doctor-returns-her-home-country-help-fight-covid-19",
+   "aid_page_archived": "https://web.archive.org/web/20241202/https://www.usaid.gov/azerbaijan/news/azerbaijani-doctor-returns-her-home-country-help-fight-covid-19",
+   "before_archived": "https://web.archive.org/web/20241202/https://azecovid19.org",
+   "linked_since": "2024-12-02",
+   "reregistered_on": "2026-09-16",
+   "registrar": "Key-Systems GmbH",
+   "abuse_email": "abuse@key-systems.net",
+   "now": {
+    "reachable": true,
+    "final_host": "azecovid19.org",
+    "title": "Pinup Azərbaycanda: Ən Yaxşı Bukmeker Platformaları",
+    "labels": [
+     "gambling"
+    ]
+   },
+   "receives_mail": false,
+   "verified": "A COVID-19 site for Azerbaijan linked from usaid.gov. Registered again on 2026-09-16; now promotes Pin-Up bookmakers. Checked by hand on 2026-12-12."
+  },
+  {
    "domain": "digitalinvestmentprinciples.org",
    "health": true,
    "anchor": "Principles of Donor Alignment for Digital Health",
-   "aid_page": "https://www.usaid.gov/cii/digital-health",
-   "aid_page_archived": "https://web.archive.org/web/20240421/https://www.usaid.gov/cii/digital-health",
-   "before_archived": "",
+   "aid_page": "https://www.usaid.gov/policy/digital-health-vision",
+   "aid_page_archived": "https://web.archive.org/web/20240421/https://www.usaid.gov/policy/digital-health-vision",
+   "before_archived": "https://web.archive.org/web/20240421/https://digitalinvestmentprinciples.org/",
    "linked_since": "2024-04-21",
    "reregistered_on": "2026-06-13",
    "registrar": "DropCatch.com 379 LLC",
+   "abuse_email": "abuse@NameBright.com",
    "now": {
     "reachable": true,
     "final_host": "digitalinvestmentprinciples.org",
@@ -70,15 +137,60 @@
    "verified": "Linked from usaid.gov/cii/digital-health as the 'Principles of Donor Alignment for Digital Health'. Re-registered 2026-06-13; now promotes casinos outside Germany's self-exclusion register (OASIS). Checked by hand on 2026-12-12."
   },
   {
+   "domain": "tbcare2.org",
+   "health": true,
+   "anchor": "TB CARE II",
+   "aid_page": "https://www.usaid.gov/global-health/health-areas/tuberculosis/partnerships-and-projects",
+   "aid_page_archived": "https://web.archive.org/web/20250124/https://www.usaid.gov/global-health/health-areas/tuberculosis/partnerships-and-projects",
+   "before_archived": "https://web.archive.org/web/20250124/http://tbcare2.org/",
+   "linked_since": "2025-01-24",
+   "reregistered_on": "2025-12-17",
+   "registrar": "Sav.com, LLC - 35",
+   "abuse_email": "abuse-contact@sav.com",
+   "now": {
+    "reachable": true,
+    "final_host": "tbcare2.org",
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": true,
+   "verified": "TB CARE II (tuberculosis program) linked from usaid.gov. Registered again on 2025-12-17; shows no page but has mail servers, so it can receive email sent to the old program. Checked by hand on 2026-12-12."
+  },
+  {
+   "domain": "trueeswatini.com",
+   "health": true,
+   "anchor": "provides STI education and scheduling",
+   "aid_page": "https://www.usaid.gov/global-health/health-areas/hiv-and-aids/information-center/blog/lessons-learned-telehealth-interventions",
+   "aid_page_archived": "https://web.archive.org/web/20240414/https://www.usaid.gov/global-health/health-areas/hiv-and-aids/information-center/blog/lessons-learned-telehealth-interventions",
+   "before_archived": "https://web.archive.org/web/20240414/https://trueeswatini.com/",
+   "linked_since": "2024-04-14",
+   "reregistered_on": "2026-03-08",
+   "registrar": "NameCheap, Inc.",
+   "abuse_email": "abuse@namecheap.com",
+   "now": {
+    "reachable": true,
+    "final_host": "trueeswatini.com",
+    "title": "JOHORTOTO - Raih Acara maxwin gampang dengan main di situs slot RTP tinggi dan pola gacor terbukti",
+    "labels": [
+     "gambling",
+     "adult",
+     "loans/crypto"
+    ]
+   },
+   "receives_mail": true,
+   "verified": "Linked from usaid.gov as a service that 'provides STI education and scheduling' in Eswatini. Registered again on 2026-03-08; now an Indonesian slot-gambling page (JOHORTOTO). Receives email. Checked by hand on 2026-12-12."
+  },
+  {
    "domain": "usaidrdw.org",
    "health": true,
    "anchor": "five interrelated studies",
    "aid_page": "https://www.usaid.gov/asia-regional/press-releases/jan-12-2023-wildlife-conservationists-celebrate-usaids-accomplishments-reducing-demand-wildlife-products-southeast-asia",
    "aid_page_archived": "https://web.archive.org/web/20240229/https://www.usaid.gov/asia-regional/press-releases/jan-12-2023-wildlife-conservationists-celebrate-usaids-accomplishments-reducing-demand-wildlife-products-southeast-asia",
-   "before_archived": "",
+   "before_archived": "https://web.archive.org/web/20240229/https://www.usaidrdw.org/resources/reports",
    "linked_since": "2024-02-29",
    "reregistered_on": "2026-03-26",
    "registrar": "DropCatch.com 1444 LLC",
+   "abuse_email": "abuse@NameBright.com",
    "now": {
     "reachable": true,
     "final_host": "ompong188win.online",
@@ -86,22 +198,68 @@
     "labels": [
      "gambling",
      "adult",
-     "crypto/loan"
+     "loans/crypto"
     ]
    },
    "receives_mail": false,
    "verified": "Domain with 'usaid' in its name, linked from a USAID Asia press release. Re-registered 2026-03-26; now an Indonesian slot-gambling page (OMPONG188). Checked by hand on 2026-12-12."
   },
   {
+   "domain": "jordankmportal.com",
+   "health": false,
+   "anchor": "https://jordankmportal.com/",
+   "aid_page": "https://www.usaid.gov/Jordan",
+   "aid_page_archived": "https://web.archive.org/web/20250118/https://www.usaid.gov/Jordan",
+   "before_archived": "https://web.archive.org/web/20250118/https://jordankmportal.com/",
+   "linked_since": "2025-01-18",
+   "reregistered_on": "2025-06-05",
+   "registrar": "TurnCommerce, Inc. DBA NameBright.com",
+   "abuse_email": "support@namebright.com",
+   "now": {
+    "reachable": true,
+    "final_host": "daget77.tech",
+    "title": "DAGET77 – Top Up Diamond ML, UC PUBG & Game Murah 24 Jam",
+    "labels": [
+     "gambling"
+    ]
+   },
+   "receives_mail": false,
+   "verified": "Jordan Knowledge Management Portal linked from usaid.gov. Registered again on 2025-06-05; now redirects to a game top-up shop (DAGET77). Checked by hand on 2026-12-12."
+  },
+  {
+   "domain": "marketlinks.org",
+   "health": false,
+   "anchor": "blog",
+   "aid_page": "https://www.usaid.gov/innovation/competitions/equitable-ai-challenge",
+   "aid_page_archived": "https://web.archive.org/web/20240414/https://www.usaid.gov/innovation/competitions/equitable-ai-challenge",
+   "before_archived": "https://web.archive.org/web/20240414/https://www.marketlinks.org/blogs/how-five-awardees-are-paving-way-more-equitable-ai-powered-future",
+   "linked_since": "2024-04-14",
+   "reregistered_on": "2025-09-24",
+   "registrar": "TurnCommerce, Inc. DBA NameBright.com",
+   "abuse_email": "abuse@NameBright.com",
+   "now": {
+    "reachable": true,
+    "final_host": "marketlinks.org",
+    "title": "Best Crypto Casinos (2026): Independent Research & Reviews | MarketLinks",
+    "labels": [
+     "gambling",
+     "loans/crypto"
+    ]
+   },
+   "receives_mail": true,
+   "verified": "MarketLinks, linked from usaid.gov. Registered again on 2025-09-24; now 'Best Crypto Casinos (2026)'. Checked by hand on 2026-12-12."
+  },
+  {
    "domain": "nigeriasolarcapitalpartners.com",
    "health": false,
-   "anchor": "Nigeria Solar Capital Partners",
+   "anchor": "",
    "aid_page": "https://www.usaid.gov/powerafrica/privatesector",
    "aid_page_archived": "https://web.archive.org/web/20240810/https://www.usaid.gov/powerafrica/privatesector",
-   "before_archived": "",
+   "before_archived": "https://web.archive.org/web/20240810/http://www.nigeriasolarcapitalpartners.com/",
    "linked_since": "2024-08-10",
    "reregistered_on": "2026-06-29",
    "registrar": "Gransy, s.r.o.",
+   "abuse_email": "abuse@regtons.com",
    "now": {
     "reachable": true,
     "final_host": "www.nigeriasolarcapitalpartners.com",
@@ -114,15 +272,56 @@
    "verified": "Linked from USAID's Power Africa private-sector page. Re-registered 2026-06-29; now a Chinese online slots platform ('PG'). Checked by hand on 2026-12-12."
   },
   {
+   "domain": "ghstar.org",
+   "health": true,
+   "anchor": "Sustaining Technical and Analytic Resources (STAR)",
+   "aid_page": "https://www.usaid.gov/global-health/health-areas/tuberculosis/partnerships-and-projects",
+   "aid_page_archived": "https://web.archive.org/web/20250124/https://www.usaid.gov/global-health/health-areas/tuberculosis/partnerships-and-projects",
+   "before_archived": "https://web.archive.org/web/20250124/https://www.ghstar.org/",
+   "linked_since": "2025-01-24",
+   "reregistered_on": "2025-03-05",
+   "registrar": "Gname.com Pte. Ltd.",
+   "abuse_email": "complaint@gname.com",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "savinglivesatbirth.net",
+   "health": true,
+   "anchor": "Saving Lives At Birth",
+   "aid_page": "https://www.usaid.gov/cii/innovation",
+   "aid_page_archived": "https://web.archive.org/web/20241102/https://www.usaid.gov/cii/innovation",
+   "before_archived": "https://web.archive.org/web/20241102/https://savinglivesatbirth.net/",
+   "linked_since": "2024-11-02",
+   "reregistered_on": "2025-05-21",
+   "registrar": "Spaceship, Inc.",
+   "abuse_email": "abuse@spaceship.com",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
    "domain": "afcorpinvestments.com",
    "health": false,
-   "anchor": "AFCORP Investments (PTY) Ltd.",
+   "anchor": "",
    "aid_page": "https://www.usaid.gov/powerafrica/privatesector",
    "aid_page_archived": "https://web.archive.org/web/20240810/https://www.usaid.gov/powerafrica/privatesector",
-   "before_archived": "",
+   "before_archived": "https://web.archive.org/web/20240810/https://afcorpinvestments.com/",
    "linked_since": "2024-08-10",
    "reregistered_on": "2026-10-07",
    "registrar": "Register.com - Network Solutions, LLC",
+   "abuse_email": "domain.operations@web.com",
    "now": {
     "reachable": false,
     "final_host": null,
@@ -133,15 +332,158 @@
    "verified": null
   },
   {
+   "domain": "afgdiasporahub.com",
+   "health": false,
+   "anchor": "Afghan Diaspora Hub",
+   "aid_page": "https://www.usaid.gov/afghanistan/usaid-support-afghan-allies",
+   "aid_page_archived": "https://web.archive.org/web/20240617/https://www.usaid.gov/afghanistan/usaid-support-afghan-allies",
+   "before_archived": "https://web.archive.org/web/20240617/https://www.afgdiasporahub.com/resettlement",
+   "linked_since": "2024-06-17",
+   "reregistered_on": "2024-11-01",
+   "registrar": "Spaceship, Inc.",
+   "abuse_email": "abuse@spaceship.com",
+   "now": {
+    "reachable": true,
+    "final_host": "afgdiasporahub.com",
+    "title": "afgdiasporahub.com for sale",
+    "labels": [
+     "for sale/parked"
+    ]
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "astae.net",
+   "health": false,
+   "anchor": "World Bank study",
+   "aid_page": "https://www.usaid.gov/energy/mini-grids/case-studies/nepal-hydropower",
+   "aid_page_archived": "https://web.archive.org/web/20240620/https://www.usaid.gov/energy/mini-grids/case-studies/nepal-hydropower",
+   "before_archived": "https://web.archive.org/web/20240620/https://www.astae.net/publication/nepal-scaling-electricity-access-through-mini-and-micro-hydropower-applications",
+   "linked_since": "2024-06-20",
+   "reregistered_on": "2025-12-27",
+   "registrar": "Spaceship, Inc.",
+   "abuse_email": "abuse@spaceship.com",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "atiprogram.com",
+   "health": false,
+   "anchor": "atiprogram.com",
+   "aid_page": "https://www.usaid.gov/prosperafrica",
+   "aid_page_archived": "https://web.archive.org/web/20240809/https://www.usaid.gov/prosperafrica",
+   "before_archived": "https://web.archive.org/web/20240809/https://www.atiprogram.com/",
+   "linked_since": "2024-08-09",
+   "reregistered_on": "2026-07-24",
+   "registrar": "NameCheap, Inc.",
+   "abuse_email": "abuse@namecheap.com",
+   "now": {
+    "reachable": true,
+    "final_host": "atiprogram.com",
+    "title": "USAID Africa Trade & Investment Program",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "civicspace.tech",
+   "health": false,
+   "anchor": "CivicSpace.Tech",
+   "aid_page": "https://www.usaid.gov/democracy/technical-publications",
+   "aid_page_archived": "https://web.archive.org/web/20241214/https://www.usaid.gov/democracy/technical-publications",
+   "before_archived": "https://web.archive.org/web/20241214/https://www.civicspace.tech/",
+   "linked_since": "2024-12-14",
+   "reregistered_on": "2026-11-23",
+   "registrar": "Cloudflare, Inc.",
+   "abuse_email": "registrar-abuse@cloudflare.com",
+   "now": {
+    "reachable": true,
+    "final_host": "civicspace.tech",
+    "title": "Home - CivicSpace.tech",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "creda.in",
+   "health": false,
+   "anchor": "Chattisgarh Renewable Energy Development Agency",
+   "aid_page": "https://www.usaid.gov/energy/mini-grids/ownership/models",
+   "aid_page_archived": "https://web.archive.org/web/20241106/https://www.usaid.gov/energy/mini-grids/ownership/models",
+   "before_archived": "https://web.archive.org/web/20241106/http://www.creda.in/",
+   "linked_since": "2024-11-06",
+   "reregistered_on": "2026-08-31",
+   "registrar": "Dynadot, LLC",
+   "abuse_email": "info@dynadot.com",
+   "now": {
+    "reachable": true,
+    "final_host": "www.creda.in",
+    "title": "creda sarkari result -",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "devergy.com",
+   "health": false,
+   "anchor": "Devergy",
+   "aid_page": "https://www.usaid.gov/energy/mini-grids/case-studies/tanzania-smart-solar",
+   "aid_page_archived": "https://web.archive.org/web/20241208/https://www.usaid.gov/energy/mini-grids/case-studies/tanzania-smart-solar",
+   "before_archived": "https://web.archive.org/web/20241208/https://devergy.com/",
+   "linked_since": "2024-12-08",
+   "reregistered_on": "2026-01-24",
+   "registrar": "DropCatch.com 1421 LLC",
+   "abuse_email": "support@namebright.com",
+   "now": {
+    "reachable": true,
+    "final_host": "devergy.com",
+    "title": "NameBright - Coming Soon",
+    "labels": []
+   },
+   "receives_mail": true,
+   "verified": null
+  },
+  {
+   "domain": "digitalfrontiersdai.com",
+   "health": false,
+   "anchor": "newsletter landing page",
+   "aid_page": "https://www.usaid.gov/innovation/competitions/equitable-ai-challenge",
+   "aid_page_archived": "https://web.archive.org/web/20240414/https://www.usaid.gov/innovation/competitions/equitable-ai-challenge",
+   "before_archived": "https://web.archive.org/web/20240414/https://www.digitalfrontiersdai.com/resources/the-equitable-ai-newsletter-october-2023-edition/",
+   "linked_since": "2024-04-14",
+   "reregistered_on": "2026-09-03",
+   "registrar": "Gname 499 Inc",
+   "abuse_email": "zys@gname.com",
+   "now": {
+    "reachable": true,
+    "final_host": "digitalfrontiersdai.com",
+    "title": "Digital Frontiers Resource Library",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
    "domain": "ewmi-cgp.org",
    "health": false,
    "anchor": "http://www.ewmi-cgp.org/en/&quot;&gt;Collaborative",
    "aid_page": "https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click",
    "aid_page_archived": "https://web.archive.org/web/20240615/https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click",
-   "before_archived": "",
+   "before_archived": "https://web.archive.org/web/20240615/http://www.ewmi-cgp.org/en/&quot;&gt;Collaborative",
    "linked_since": "2024-06-15",
    "reregistered_on": "2025-01-12",
    "registrar": "Porkbun LLC",
+   "abuse_email": "abuse@porkbun.com",
    "now": {
     "reachable": true,
     "final_host": "ewmi-cgp.org",
@@ -152,15 +494,56 @@
    "verified": null
   },
   {
-   "domain": "ghstar.org",
+   "domain": "gvepinternational.org",
    "health": false,
-   "anchor": "Sustaining Technical and Analytic Resources fellowship",
-   "aid_page": "https://www.usaid.gov/careers/fellows-programs",
-   "aid_page_archived": "https://web.archive.org/web/20250126/https://www.usaid.gov/careers/fellows-programs",
-   "before_archived": "",
-   "linked_since": "2025-01-26",
-   "reregistered_on": "2025-03-05",
-   "registrar": "Gname.com Pte. Ltd.",
+   "anchor": "Policy Briefing: The History of Mini-Grid Development in Developing Countries",
+   "aid_page": "https://www.usaid.gov/energy/mini-grids/ownership/models",
+   "aid_page_archived": "https://web.archive.org/web/20241106/https://www.usaid.gov/energy/mini-grids/ownership/models",
+   "before_archived": "https://web.archive.org/web/20241106/https://www.gvepinternational.org/sites/default/files/policy_briefing_-_mini-grid_final.pdf",
+   "linked_since": "2024-11-06",
+   "reregistered_on": "2026-05-30",
+   "registrar": "DropCatch.com 520 LLC",
+   "abuse_email": "abuse@NameBright.com",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "internetca.info",
+   "health": false,
+   "anchor": "14th Central Asian Internet Forum&nbsp;",
+   "aid_page": "https://www.usaid.gov/central-asia-regional/press-releases/may-18-2023-experts-discuss-regulation-digital-rights-internetca-2023",
+   "aid_page_archived": "https://web.archive.org/web/20250124/https://www.usaid.gov/central-asia-regional/press-releases/may-18-2023-experts-discuss-regulation-digital-rights-internetca-2023",
+   "before_archived": "https://web.archive.org/web/20250124/https://internetca.info/?page_id=4416&amp;lang=en",
+   "linked_since": "2025-01-24",
+   "reregistered_on": "2025-10-16",
+   "registrar": "PS Internet company LLP",
+   "abuse_email": "info@ps.kz",
+   "now": {
+    "reachable": true,
+    "final_host": "www.internetca.info",
+    "title": "InternetCA-2026",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "janathakshan.com",
+   "health": false,
+   "anchor": "Janathakshan",
+   "aid_page": "https://www.usaid.gov/energy/mini-grids/financing/grants",
+   "aid_page_archived": "https://web.archive.org/web/20241111/https://www.usaid.gov/energy/mini-grids/financing/grants",
+   "before_archived": "https://web.archive.org/web/20241111/http://www.janathakshan.com/index.php?lang=en",
+   "linked_since": "2024-11-11",
+   "reregistered_on": "2026-08-05",
+   "registrar": "Alibaba Cloud Computing Ltd. d/b/a HiChina (www.net.cn)",
+   "abuse_email": "DomainAbuse@service.aliyun.com",
    "now": {
     "reachable": false,
     "final_host": null,
@@ -176,29 +559,11 @@
    "anchor": "http://www.map.oshcity.kg/&quot;&gt;special",
    "aid_page": "https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click",
    "aid_page_archived": "https://web.archive.org/web/20240615/https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click",
-   "before_archived": "",
+   "before_archived": "https://web.archive.org/web/20240615/http://www.map.oshcity.kg/&quot;&gt;special",
    "linked_since": "2024-06-15",
    "reregistered_on": "2026-06-16",
    "registrar": "",
-   "now": {
-    "reachable": false,
-    "final_host": null,
-    "title": "",
-    "labels": []
-   },
-   "receives_mail": false,
-   "verified": null
-  },
-  {
-   "domain": "savinglivesatbirth.net",
-   "health": false,
-   "anchor": "Saving Lives At Birth",
-   "aid_page": "https://www.usaid.gov/cii/innovation",
-   "aid_page_archived": "https://web.archive.org/web/20241102/https://www.usaid.gov/cii/innovation",
-   "before_archived": "",
-   "linked_since": "2024-11-02",
-   "reregistered_on": "2025-05-21",
-   "registrar": "Spaceship, Inc.",
+   "abuse_email": "",
    "now": {
     "reachable": false,
     "final_host": null,
@@ -211,13 +576,14 @@
   {
    "domain": "sovinfra.com",
    "health": false,
-   "anchor": "Sovereign Infrastructure Group (“SIG”)",
+   "anchor": "",
    "aid_page": "https://www.usaid.gov/powerafrica/privatesector",
    "aid_page_archived": "https://web.archive.org/web/20240810/https://www.usaid.gov/powerafrica/privatesector",
-   "before_archived": "",
+   "before_archived": "https://web.archive.org/web/20240810/http://www.sovinfra.com/",
    "linked_since": "2024-08-10",
    "reregistered_on": "2025-11-20",
    "registrar": "Metaregistrar BV",
+   "abuse_email": "abuse@metaregistrar.com",
    "now": {
     "reachable": false,
     "final_host": null,
@@ -228,15 +594,76 @@
    "verified": null
   },
   {
+   "domain": "startpathempodera.com",
+   "health": false,
+   "anchor": "Mastercard Start Path Empodera",
+   "aid_page": "https://www.usaid.gov/digital-development/digital-finance",
+   "aid_page_archived": "https://web.archive.org/web/20241208/https://www.usaid.gov/digital-development/digital-finance",
+   "before_archived": "https://web.archive.org/web/20241208/https://www.startpathempodera.com/en/",
+   "linked_since": "2024-12-08",
+   "reregistered_on": "2026-09-03",
+   "registrar": "DropCatch.com 1120 LLC",
+   "abuse_email": "support@namebright.com",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "stoppingassuccess.org",
+   "health": false,
+   "anchor": "Stopping As Success+ (SAS+)",
+   "aid_page": "https://www.usaid.gov/news-information/press-releases/jan-19-2023-usaid-commits-8-point-8-million-research-advance-diverse-locally-led-development",
+   "aid_page_archived": "https://web.archive.org/web/20241016/https://www.usaid.gov/news-information/press-releases/jan-19-2023-usaid-commits-8-point-8-million-research-advance-diverse-locally-led-development",
+   "before_archived": "https://web.archive.org/web/20241016/https://www.stoppingassuccess.org/",
+   "linked_since": "2024-10-16",
+   "reregistered_on": "2025-11-24",
+   "registrar": "TurnCommerce, Inc. DBA NameBright.com",
+   "abuse_email": "abuse@NameBright.com",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "unepdtu.org",
+   "health": false,
+   "anchor": "cluster approach",
+   "aid_page": "https://www.usaid.gov/energy/mini-grids/ownership/models",
+   "aid_page_archived": "https://web.archive.org/web/20241106/https://www.usaid.gov/energy/mini-grids/ownership/models",
+   "before_archived": "https://web.archive.org/web/20241106/http://www.unepdtu.org/Newsbase/2014/09/GNESD-launches-new-publication-on-mini-grids-in-India?id=916e64bd-a14e-4e69-9696-045f3f174885",
+   "linked_since": "2024-11-06",
+   "reregistered_on": "2025-09-14",
+   "registrar": "Gname.com Pte. Ltd.",
+   "abuse_email": "complaint@gname.com",
+   "now": {
+    "reachable": true,
+    "final_host": "unepdtu.org",
+    "title": "UNEP DTU Partnership",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
    "domain": "usaidwildlifeasia.org",
    "health": false,
-   "anchor": "USAID Wildlife Asia",
-   "aid_page": "https://www.usaid.gov/biodiversity/wildlife-trafficking",
-   "aid_page_archived": "https://web.archive.org/web/20250123/https://www.usaid.gov/biodiversity/wildlife-trafficking",
-   "before_archived": "",
-   "linked_since": "2025-01-23",
+   "anchor": "Research on Consumer Demand for Ivory and Tiger Products in Thailand",
+   "aid_page": "https://www.usaid.gov/asia-regional/press-releases/jul-21-2021-usaid-engages-100-buddhist-leaders-counter-spiritual",
+   "aid_page_archived": "https://web.archive.org/web/20241102/https://www.usaid.gov/asia-regional/press-releases/jul-21-2021-usaid-engages-100-buddhist-leaders-counter-spiritual",
+   "before_archived": "https://web.archive.org/web/20241102/https://www.usaidwildlifeasia.org/resources/reports/final_20180605_thailandformativeresearchivorytiger_eng.pdf/view",
+   "linked_since": "2024-11-02",
    "reregistered_on": "2025-12-19",
    "registrar": "GMO Internet Group, Inc. d/b/a Onamae.com",
+   "abuse_email": "abuse@internet.gmo",
    "now": {
     "reachable": true,
     "final_host": "usaidwildlifeasia.org",
@@ -247,15 +674,58 @@
    "verified": null
   },
   {
+   "domain": "vayotsdzorwineroute.com",
+   "health": false,
+   "anchor": "Va",
+   "aid_page": "https://www.usaid.gov/armenia/program-updates",
+   "aid_page_archived": "https://web.archive.org/web/20250114/https://www.usaid.gov/armenia/program-updates",
+   "before_archived": "https://web.archive.org/web/20250114/http://www.vayotsdzorwineroute.com/",
+   "linked_since": "2025-01-14",
+   "reregistered_on": "2025-05-02",
+   "registrar": "Gname.com Pte. Ltd.",
+   "abuse_email": "complaint@gname.com",
+   "now": {
+    "reachable": true,
+    "final_host": "vayotsdzorwineroute.com",
+    "title": "Pin Up Casino Bangladesh – Real Games, Real Winnings",
+    "labels": [
+     "gambling"
+    ]
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "wadi-mea.com",
+   "health": false,
+   "anchor": "Mendez England and Associates",
+   "aid_page": "https://www.usaid.gov/armenia/our-work/inclusive-and-sustainable-economic-growth",
+   "aid_page_archived": "https://web.archive.org/web/20250123/https://www.usaid.gov/armenia/our-work/inclusive-and-sustainable-economic-growth",
+   "before_archived": "https://web.archive.org/web/20250123/http://www.aspired.wadi-mea.com/en/about-aspired-3/",
+   "linked_since": "2025-01-23",
+   "reregistered_on": "2026-04-23",
+   "registrar": "TuringSign Inc. d/b/a Cosmotown",
+   "abuse_email": "abuse@cosmotown.com",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
    "domain": "womenconnectindia.com",
    "health": false,
    "anchor": "www.womenconnectindia.com",
    "aid_page": "https://www.usaid.gov/india/press-releases/may-24-2023-reliance-foundation-usaid-announce-winners-womenconnect-challenge-india-round-two-close-gender-digital-divide",
    "aid_page_archived": "https://web.archive.org/web/20240809/https://www.usaid.gov/india/press-releases/may-24-2023-reliance-foundation-usaid-announce-winners-womenconnect-challenge-india-round-two-close-gender-digital-divide",
-   "before_archived": "",
+   "before_archived": "https://web.archive.org/web/20240809/http://www.womenconnectindia.com/",
    "linked_since": "2024-08-09",
    "reregistered_on": "2025-12-29",
    "registrar": "Internet Domain Service BS Corp",
+   "abuse_email": "abuse@internet.bs",
    "now": {
     "reachable": true,
     "final_host": "www.digital-arrival-card.com",
@@ -264,7 +734,27 @@
    },
    "receives_mail": false,
    "verified": null
+  },
+  {
+   "domain": "womeninenergy.or.tz",
+   "health": false,
+   "anchor": "Tanzania Women in Energy Network (TaWoE)",
+   "aid_page": "https://www.usaid.gov/powerafrica/women-african-power-network",
+   "aid_page_archived": "https://web.archive.org/web/20240416/https://www.usaid.gov/powerafrica/women-african-power-network",
+   "before_archived": "https://web.archive.org/web/20240416/https://www.womeninenergy.or.tz/",
+   "linked_since": "2024-04-16",
+   "reregistered_on": "2025-03-15",
+   "registrar": "",
+   "abuse_email": "",
+   "now": {
+    "reachable": true,
+    "final_host": "womeninenergy.or.tz",
+    "title": "Women in Energy – TaWoE",
+    "labels": []
+   },
+   "receives_mail": true,
+   "verified": null
   }
  ],
- "not_published": ""
+ "not_published": "Domains that are free to register or close to their renewal date are kept private and only used for private alerts."
 }

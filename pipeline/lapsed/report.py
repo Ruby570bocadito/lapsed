@@ -39,6 +39,7 @@ def build(site: str, crawls: list[str], pages_considered: int, pages_with_result
             "linked_since": r["linked_since"],
             "reregistered_on": (r.get("created") or "")[:10],
             "registrar": r.get("registrar", ""),
+            "abuse_email": r.get("abuse_email", ""),
             "now": {
                 "reachable": now.get("reachable", False),
                 "final_host": urllib.parse.urlparse(now.get("final_url") or "").hostname,

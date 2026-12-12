@@ -75,10 +75,14 @@ def fetch_links(rec: dict, site: str) -> list[dict] | None:
     return out
 
 
-def all_links(recs: list[dict], site: str, cache: Path, workers: int = 8, log=print) -> list[dict]:
+def all_links(recs: list[dict], site: str, cache: Path, workers: int = 8, log=print, retry_failed: bool = False) -> list[dict]:
     path = cache / f"links_{site.replace('/', '_')}.json"
     done: dict[str, list[dict]] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    todo = [r for r in recs if r["url"] not in done]
+    tried_path = cache / f"tried_{site.replace('/', '_')}.json"
+    tried = set(json.loads(tried_path.read_text(encoding="utf-8"))) if tried_path.exists() else set()
+    if done and not tried:  # a cache from before this file existed: everything selected then was tried
+        tried = {r["url"] for r in recs}
+    todo = [r for r in recs if r["url"] not in done and (retry_failed or r["url"] not in tried)]
     failed = 0
     with ThreadPoolExecutor(workers) as ex:
         for i, (rec, links) in enumerate(zip(todo, ex.map(lambda r: fetch_links(r, site), todo)), 1):
@@ -90,5 +94,6 @@ def all_links(recs: list[dict], site: str, cache: Path, workers: int = 8, log=pr
                 log(f"warc {i}/{len(todo)} fetched, {failed} failed")
                 path.write_text(json.dumps(done), encoding="utf-8")
     path.write_text(json.dumps(done), encoding="utf-8")
-    log(f"warc done: {len(done)} pages with a result, {failed} failed this run (re-run to retry them)")
+    tried_path.write_text(json.dumps(sorted(tried | {r["url"] for r in todo})), encoding="utf-8")
+    log(f"warc done: {len(done)} pages with a result, {failed} failed this run (use --retry-failed to try them again)")
     return [link for links in done.values() for link in links]

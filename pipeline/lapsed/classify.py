@@ -9,9 +9,10 @@ import re
 # What a re-registered domain serves today (checked on the title + first part of the page).
 CONTENT = {
     "gambling": r"\bslot|casino|gacor|togel|\btoto\b|judi|maxwin|\bbet(ting)?\b|poker|baccarat|sportsbook|"
-                r"\bpg\b|博彩|娱乐|棋牌|彩票|胜天|oasis|top ?up diamond",
+                r"\bpg\b|博彩|娱乐|棋牌|彩票|胜天|oasis|top ?up diamond|bukmeker|bookmaker|pin.?up|crypto casino",
     "adult": r"\bporn|\bsex\b|xxx|escort|onlyfans",
     "pharma": r"viagra|cialis|pharmacy without prescription|online pharmacy",
+    "piracy": r"free download pc games|cracked games|torrent|ocean of games",
     "loans/crypto": r"pinjaman|payday loan|\bcrypto\b|bitcoin|forex",
     "for sale/parked": r"domain (is )?for sale|buy this domain|this domain may be for sale|parked|sedo|dan\.com|"
                        r"afternic|hugedomains|godaddy auctions",
