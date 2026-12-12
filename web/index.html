@@ -41,27 +41,31 @@
         <h1 id="hero-title">Some of USAID's old links now lead to gambling sites.</h1>
         <div class="hero-grid">
           <div class="hero-copy">
-            <p>USAID, the U.S. aid agency, shut down in 2025. Its pages linked to the web addresses of programs, partners and tools. Those addresses are rented, usually by the year, and some have lapsed. Anyone can then register them, and some now serve gambling, spam or copies of the old site.</p>
-            <p>Whoever follows an old link, looking for health information, lands there, and email meant for a program can reach a stranger. Lapsed finds these addresses and drafts warnings for those still at risk.</p>
+            <p>USAID, the U.S. aid agency, shut down in 2025. Its pages linked to the web addresses of programs, partners and tools. Those addresses are rented, and some have lapsed: anyone could register them, and some now serve gambling, spam or copies of the old site.</p>
+            <p>Whoever follows one of those links lands there, and email meant for a program can reach a stranger. Lapsed finds these addresses and drafts warnings for those still at risk.</p>
             <div class="actions">
               <a class="button" href="#check">Check an old link</a>
               <a class="link-arrow" href="#cases">See the 34 addresses →</a>
             </div>
           </div>
           <figure class="hero-figure">
-            <div class="stage" id="stage" data-real="0">
-              <canvas id="ascii" role="img" aria-label="A photograph from usaid.gov's HIV page, a mother kissing her baby, drawn in characters; it decays into the name of the lottery site that the page's link leads to today"></canvas>
-              <img src="img/before-hiv-link.jpg" width="1200" height="675" alt="Archived usaid.gov HIV page, 19 April 2024, with the link to the Family Planning/HIV Integration Quality Assurance Tool highlighted" data-pic="0">
-              <img src="img/now-advancingpartners.jpg" width="900" height="506" alt="The same address on 12 December 2026: an Indonesian lottery page, OLXTOTO" data-pic="1">
+            <div class="window" id="stage">
+              <div class="window-bar">
+                <span class="window-title" id="win-title">usaid.gov · HIV page · archived 19 April 2024</span>
+                <span class="toggle" role="group" aria-label="Which picture">
+                  <button type="button" data-to="0" aria-pressed="true">Then · 2024</button>
+                  <button type="button" data-to="1" aria-pressed="false">Now</button>
+                </span>
+              </div>
+              <div class="window-body">
+                <img class="on" src="img/before-hiv-link.jpg" width="1200" height="675" alt="Archived usaid.gov HIV page, 19 April 2024, with the link to the Family Planning/HIV Integration Quality Assurance Tool highlighted" data-pic="0">
+                <img src="img/now-advancingpartners.jpg" width="900" height="506" alt="The same address on 12 December 2026: an Indonesian lottery page, OLXTOTO" data-pic="1">
+              </div>
             </div>
-            <figcaption class="stage-bar">
-              <span class="stage-caption" id="stage-caption"><strong>usaid.gov's HIV page, 2024.</strong> It linked to an HIV quality tool on advancingpartners.org.</span>
-              <span class="toggle" role="group" aria-label="Which picture">
-                <button type="button" data-to="0" aria-pressed="true">Then, 2024</button>
-                <button type="button" data-to="1" aria-pressed="false">Now</button>
-                <button type="button" id="real" aria-pressed="false">Real screenshot</button>
-              </span>
-            </figcaption>
+            <pre class="readout" id="readout" aria-label="What Lapsed found for this link"><span class="ln cmd">$ lapsed check advancingpartners.org</span>
+<span class="ln">linked by usaid.gov   2024-04-19</span>
+<span class="ln">registered again      2026-06-13  <b>◄ after the link</b></span>
+<span class="ln" id="serves">serves today          lottery · OLXTOTO</span></pre>
           </figure>
         </div>
         <div class="keys" role="list" aria-label="Key numbers">
@@ -293,19 +297,19 @@ under your abuse policy.</pre>
           <p>Passive and public from end to end. Every definition and check is in <a href="https://github.com/Ruby570bocadito/lapsed/blob/main/METHODS.md">METHODS.md</a>.</p>
         </div>
         <div class="method-grid">
-          <pre class="pipe" aria-label="The pipeline">public web archive (Common Crawl)
-        │  4,364 old usaid.gov pages
-        ▼
-every link to an outside site ──► its web address
-        │  minus the 100,000 biggest sites and official ones
-        ▼
-ask each official registry (RDAP) · mail servers · homepage
-        │  registered again after usaid.gov linked it?
-        ▼
-each one checked one by one, notes made public
-        │
-        ├──► public: counts and addresses already taken
-        └──► private: free and expiring ones, alert drafts</pre>
+          <pre class="pipe" aria-label="The pipeline"><span class="pl">public web archive (Common Crawl)</span>
+<span class="pl">        │  4,364 old usaid.gov pages</span>
+<span class="pl">        ▼</span>
+<span class="pl">every link to an outside site ──► its web address</span>
+<span class="pl">        │  minus the 100,000 biggest sites and official ones</span>
+<span class="pl">        ▼</span>
+<span class="pl">ask each official registry (RDAP) · mail servers · homepage</span>
+<span class="pl">        │  registered again after usaid.gov linked it?</span>
+<span class="pl">        ▼</span>
+<span class="pl">each one checked one by one, notes made public</span>
+<span class="pl">        │</span>
+<span class="pl">        ├──► public: counts and addresses already taken</span>
+<span class="pl">        └──► private: free and expiring ones, alert drafts</span></pre>
           <ul class="limits">
             <li>A floor: a domain caught before the first archived copy of its link is not counted.</li>
             <li>A domain sold without lapsing keeps its old registration date, so this method does not see it.</li>
@@ -342,7 +346,12 @@ each one checked one by one, notes made public
           <li><a href="https://github.com/Ruby570bocadito/lapsed/issues">Report an error</a></li>
         </ul>
       </div>
-      <canvas class="wordmark-art" id="wordmark" role="img" aria-label="The word Lapsed, drawn with the names of the 34 domains that were registered again"></canvas>
+      <pre class="banner" aria-hidden="true"><span class="bl"> _                                   _ </span>
+<span class="bl">| |      __ _  _ __   ___   ___   __| |</span>
+<span class="bl">| |     / _` || '_ \ / __| / _ \ / _` |</span>
+<span class="bl">| |___ | (_| || |_) |\__ \|  __/| (_| |</span>
+<span class="bl">|_____| \__,_|| .__/ |___/ \___| \__,_|</span>
+<span class="bl">              |_|                      </span></pre>
       <div class="legal">
         <span>Built during the Blind Spot hackathon, 12–13 December 2026, by Ruby570bocadito with an AI assistant (Claude). MIT licence.</span>
         <span>Photographs and archived pages: USAID (U.S. Government work, public domain), via the Internet Archive. Screenshots taken 12 December 2026.</span>

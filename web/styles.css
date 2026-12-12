@@ -84,22 +84,26 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
 .hero-copy p { font-size: var(--s-20); line-height: 1.5; color: var(--text); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
 .hero-figure { grid-column: 6 / -1; display: grid; gap: 0.75rem; }
-.stage { position: relative; aspect-ratio: 4 / 3; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
-.stage canvas, .stage img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stage img { object-fit: cover; object-position: top center; opacity: 0; transition: opacity var(--t) var(--ease); }
-.stage[data-real="1"] img.on { opacity: 1; }
-.stage[data-real="1"] canvas { opacity: 0; }
-.stage-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
-.stage-caption { font-size: var(--s-15); color: var(--text); }
-.stage-caption strong { color: var(--ink); font-weight: 500; }
-.toggle { display: inline-flex; background: var(--surface); border-radius: var(--radius); padding: 3px; }
+.window { background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.window-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.5rem 0.6rem 0.5rem 0.9rem; background: var(--surface-2); }
+.window-title { font: var(--s-13)/1.3 var(--font-mono); color: var(--text); }
+.window-body { position: relative; aspect-ratio: 16 / 9; }
+.window-body img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: 0; transition: opacity 500ms var(--ease); }
+.window-body img.on { opacity: 1; }
+.toggle { display: inline-flex; background: var(--bg); border-radius: var(--radius); padding: 3px; }
 .toggle button {
   font: 500 var(--s-13)/1 var(--font-text); color: var(--muted); background: transparent; border: 0; border-radius: 3px;
-  padding: 0.5rem 0.7rem; cursor: pointer; transition: background var(--t) var(--ease), color var(--t) var(--ease);
+  padding: 0.45rem 0.65rem; cursor: pointer; transition: background var(--t) var(--ease), color var(--t) var(--ease);
 }
 .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .toggle button:hover { color: var(--ink); }
 .toggle button[aria-pressed="true"]:hover { color: var(--bg); }
+.readout { margin: 0; padding: 0.9rem 1.1rem; background: var(--surface); border-radius: var(--radius);
+  font: var(--s-15)/1.7 var(--font-mono); color: var(--text); white-space: pre; overflow-x: auto; }
+.readout .ln { display: inline; }
+.readout .cmd { color: var(--ink); }
+.readout b { color: var(--gamble); font-weight: 400; }
+.js .readout.typing .ln:not(.on) { visibility: hidden; }
 
 /* key numbers */
 .keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(3rem, 6vw, 4.5rem);
@@ -239,7 +243,12 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
 .footer-top h2 { font: 300 var(--s-48)/1.05 var(--font-display); color: var(--ink); letter-spacing: -0.015em; }
 .footer-links { grid-column: 9 / -1; display: grid; gap: 0.5rem; font-size: var(--s-15); }
 .footer-links a { text-decoration: none; } .footer-links a:hover { text-decoration: underline; }
-.wordmark-art { width: 100%; height: clamp(7rem, 20vw, 16rem); margin-top: 2.5rem; }
+.banner { margin: 2.5rem 0 0; font: clamp(0.5rem, 2.25vw, 2.1rem)/1.12 var(--font-mono); color: var(--ink); white-space: pre; overflow: hidden; }
+.js .banner .bl { opacity: 0.15; transition: opacity 400ms var(--ease); }
+.js .banner .bl.on { opacity: 1; }
+.pipe .pl { transition: color 250ms var(--ease); }
+.js .pipe.scan .pl { color: var(--muted); }
+.js .pipe.scan .pl.on { color: var(--ink); }
 .legal { margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; font-size: var(--s-13); color: var(--muted); }
 
 /* ---------- entrances: transform and opacity only, never hide content without script ---------- */
@@ -264,6 +273,7 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
   .funnel td { padding: 0.9rem 1rem; font-size: var(--s-17); }
   .funnel td.n { width: 40%; font-size: var(--s-34); }
   .pipe { font-size: 0.75rem; }
+  .readout { font-size: 0.75rem; }
   .regcard { font-size: var(--s-13); }
   .cases thead { display: none; }
   .cases tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }

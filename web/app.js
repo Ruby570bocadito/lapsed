@@ -87,13 +87,6 @@
     const agree = $('#agree-note');
     if (agree && s.second_review) agree.textContent = s.second_review.text;
 
-    // the footer wordmark, drawn with the names of the domains registered again
-    const wm = $('#wordmark');
-    if (wm && window.LapsedAscii) {
-      const draw = () => window.LapsedAscii.wordmark(wm, 'Lapsed', s.cases.map((c) => c.domain).join(' · ') + ' · ', '#f9a3c0');
-      (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
-      let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
-    }
   }
   fetch('data/snapshot.json').then((r) => r.json()).then((s) => { snapshot = s; fill(s); }).catch(() => {});
 
@@ -103,44 +96,66 @@
     $$('#case-rows tr').forEach((tr) => { tr.hidden = b.dataset.kind !== 'all' && tr.dataset.kind !== b.dataset.kind; });
   }));
 
-  // ---------- the ASCII before/after ----------
-  const stage = $('#stage'), cv = $('#ascii'), caption = $('#stage-caption');
-  const CAPTIONS = ["<strong>usaid.gov's HIV page, 2024.</strong> It linked to an HIV quality tool on advancingpartners.org.",
-    '<strong>The same link, 12 December 2026:</strong> OLXTOTO, an Indonesian lottery.'];
-  // the lottery's own name and words, set large in its colours (the real screenshot is one click away)
-  function lotteryPicture() {
-    const c = document.createElement('canvas'); c.width = 1600; c.height = 1000;
-    const x = c.getContext('2d'); x.fillStyle = '#08080c'; x.fillRect(0, 0, c.width, c.height);
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillStyle = '#ffcf5a'; x.font = '900 330px Impact, "Arial Black", system-ui, sans-serif'; x.fillText('OLXTOTO', 800, 420);
-    x.fillStyle = '#ff5a5a'; x.font = '900 165px Impact, "Arial Black", system-ui, sans-serif'; x.fillText('SITUS TOTO 4D', 800, 735);
-    return c;
-  }
-  let st = null, showing = 0;
-  function show(to, animate = true) {
+  // ---------- the case at the top: real screenshots, and a terminal readout that types itself ----------
+  const T = window.LapsedText;
+  const winTitle = $('#win-title'), serves = $('#serves'), readout = $('#readout');
+  const STATE = [
+    { title: 'usaid.gov · HIV page · archived 19 April 2024', serves: 'served in 2024        an HIV quality tool' },
+    { title: 'advancingpartners.org · 12 December 2026', serves: 'serves today          lottery · OLXTOTO' },
+  ];
+  let showing = 0;
+  function show(to) {
     showing = to;
     $$('.toggle [data-to]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.to === to)));
     $$('#stage img').forEach((im) => im.classList.toggle('on', +im.dataset.pic === to));
-    if (caption) caption.innerHTML = CAPTIONS[to];
-    if (st) { if (animate && !reduce) st.go(to); else st.frame(to); }
-  }
-  if (stage && cv && window.LapsedAscii) {
-    st = new window.LapsedAscii.AsciiStage(cv, { cell: 7, ink: '#f9a3c0', origin: [0.45, 0.55] });
-    st.set({ src: 'img/usaid-hiv-square.jpg', mode: 'ink', focus: 0.62 }, { canvas: lotteryPicture(), mode: 'light' }).then(() => {
-      st.frame(0); show(0, false);
-      // the link lapses once, when the picture is first seen
-      const io = new IntersectionObserver((es) => {
-        if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(() => show(1), reduce ? 0 : 1600); }
-      }, { threshold: 0.6 });
-      io.observe(stage);
-    }).catch(() => { stage.dataset.real = '1'; show(0, false); });
+    if (T) { T.scramble(winTitle, STATE[to].title, 420); T.scramble(serves, STATE[to].serves, 560); }
   }
   $$('.toggle [data-to]').forEach((b) => b.addEventListener('click', () => show(+b.dataset.to)));
-  const real = $('#real');
-  if (real) real.addEventListener('click', () => {
-    const on = stage.dataset.real !== '1'; stage.dataset.real = on ? '1' : '0'; real.setAttribute('aria-pressed', String(on));
-    $$('#stage img').forEach((im) => im.classList.toggle('on', +im.dataset.pic === showing));
-  });
+  if (readout && T && !T.reduce) {
+    const lines = $$('.ln', readout), texts = lines.map((l) => l.innerHTML);
+    readout.classList.add('typing');
+    lines.forEach((l, i) => { if (i) l.textContent = ''; });
+    serves.textContent = ''; $$('#stage img').forEach((im) => im.classList.toggle('on', +im.dataset.pic === 0));
+    winTitle.textContent = STATE[0].title;
+    const io = new IntersectionObserver(async (es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const cmd = lines[0]; cmd.textContent = ''; cmd.classList.add('on');
+      await T.type(cmd, '$ lapsed check advancingpartners.org', 32);
+      await T.sleep(250);
+      lines[1].innerHTML = texts[1]; lines[1].classList.add('on'); await T.sleep(450);
+      lines[2].innerHTML = texts[2]; lines[2].classList.add('on'); await T.sleep(700);
+      lines[3].classList.add('on'); serves.textContent = STATE[0].serves; await T.sleep(900);
+      show(1);
+      setTimeout(() => readout.classList.remove('typing'), 600);
+    }, { threshold: 0.5 });
+    io.observe(readout);
+    setTimeout(() => { // never leave the readout unfinished
+      if (!readout.classList.contains('typing')) return;
+      lines.forEach((l, i) => { l.innerHTML = texts[i]; l.classList.add('on'); }); serves.textContent = STATE[1].serves; show(1);
+      readout.classList.remove('typing');
+    }, 9000);
+  }
+
+  // ---------- text animations: the key numbers roll, the pipeline lights stage by stage, the banner types in ----------
+  if (T && !T.reduce && 'IntersectionObserver' in window) {
+    const once = (el, fn, threshold = 0.4) => {
+      if (!el) return;
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold });
+      io.observe(el);
+    };
+    once($('.keys'), () => $$('.keys b').forEach((b, i) => setTimeout(() => T.roll(b), i * 90)));
+    const pipe = $('.pipe');
+    once(pipe, async () => {
+      const pls = $$('.pl', pipe); pipe.classList.add('scan');
+      for (const pl of pls) { pl.classList.add('on'); await T.sleep(140); }
+      pipe.classList.remove('scan');
+    });
+    const banner = $('.banner');
+    if (banner) once(banner, () => T.reveal($$('.bl', banner), 90), 0.3);
+  } else {
+    $$('.banner .bl').forEach((l) => l.classList.add('on'));
+  }
 
   // ---------- entrances ----------
   const risers = $$('.section-head, .timeline li, .steps li, .keys > div, .three li, .faq details, .before li, .would li, .funnel, .split');
@@ -190,10 +205,12 @@
     ev.preventDefault();
     const d = registrable(input.value);
     if (!d) { out.textContent = 'That does not look like a link or a web address.'; return; }
-    out.textContent = `Asking the registry about ${d}…`;
+    const spin = T ? T.spinner(out, `asking the registry about ${d}`) : null;
+    if (!T) out.textContent = `Asking the registry about ${d}…`;
     const known = snapshot?.cases.find((c) => c.domain === d);
     try {
       const r = await fetch(`https://rdap.org/domain/${encodeURIComponent(d)}`, { headers: { accept: 'application/rdap+json' } });
+      spin?.stop();
       if (r.status === 404) {
         // rdap.org also answers 404 when a domain's registry has no RDAP service: ask DNS before saying it is free
         let dns = '';
@@ -223,6 +240,7 @@
       msg += `<code class="record" role="note">${rec.map(([k2, v]) => `<b>${k2.padEnd(13)}</b>${esc(v)}`).join("\n")}</code>`;
       out.innerHTML = msg;
     } catch {
+      spin?.stop();
       // Some registries throttle RDAP (the .org registry does). Fall back to DNS, and to Lapsed's own measurement,
       // and say where each fact comes from.
       let dns = '';

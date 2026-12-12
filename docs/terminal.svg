@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="372" viewBox="0 0 940 372" role="img" aria-label="An animated terminal summarising one Lapsed run: lapsed: 50 of 820 = 6.1 %    95 % interval 4.7–7.9 %; gambling 9 · spam 6 · copies 4 · nothing or for sale 13 · original group 2">
+<style>
+text{font:14px Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace;white-space:pre}
+.c{fill:#f9a3c0} .o{fill:#f6d6e2} .k{fill:#ffcf5a} .bar{fill:#b9879c;font-size:12px}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes show{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+.cur{fill:#f9a3c0;animation:blink 1s steps(1) 7.97s infinite;opacity:0}
+.cur{animation:blink 1s steps(1) infinite, show .1s 7.97s both}
+.l0{animation:type 1.40s steps(40) 0.40s both}.l1{animation:show .35s ease-out 2.15s both}.l2{animation:show .35s ease-out 2.47s both}.l3{animation:show .35s ease-out 2.79s both}.l4{animation:show .35s ease-out 3.11s both}.l5{animation:show .35s ease-out 3.43s both}.l6{animation:type 0.88s steps(25) 3.75s both}.l7{animation:show .35s ease-out 4.97s both}.l8{animation:show .35s ease-out 5.29s both}.l9{animation:show .35s ease-out 5.62s both}.l10{animation:type 1.68s steps(48) 5.94s both}
+@media (prefers-reduced-motion:reduce){text,.cur{animation:none!important;clip-path:none!important;opacity:1!important}}
+</style>
+<rect width="940" height="372" rx="10" fill="#1a2039"/>
+<rect width="940" height="36" rx="10" fill="#283052"/><rect y="26" width="940" height="10" fill="#283052"/>
+<text class="bar" x="26" y="23">lapsed · one run, summarised from data/public/snapshot.json (2026-12-12)</text>
+<text class="c l0" x="26" y="78">$ python -m lapsed scan --site usaid.gov</text>
+<text class="o l1" x="26" y="102">  4,364 archived usaid.gov pages read (Common Crawl, Feb 2024 to Jan 2025)</text>
+<text class="o l2" x="26" y="126">  921 outside domains linked · 820 answered by their registry</text>
+<text class="o l3" x="26" y="150">  registered again after usaid.gov linked them ........ 34</text>
+<text class="o l4" x="26" y="174">  free to register (kept private) ...................... 16</text>
+<text class="k l5" x="26" y="198">  lapsed: 50 of 820 = 6.1 %    95 % interval 4.7–7.9 %</text>
+<text class="c l6" x="26" y="222">$ python -m lapsed verify</text>
+<text class="o l7" x="26" y="246">  checked one by one: 34 of 34</text>
+<text class="k l8" x="26" y="270">  gambling 9 · spam 6 · copies 4 · nothing or for sale 13 · original group 2</text>
+<text class="o l9" x="26" y="294">  second, independent review: agreed on 33 of 34, the one disagreement corrected</text>
+<text class="c l10" x="26" y="318">$ open https://ruby570bocadito.github.io/lapsed/</text>
+<rect class="cur" x="435" y="305" width="8" height="16"/>
+</svg>

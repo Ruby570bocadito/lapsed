@@ -1,14 +1,52 @@
 # Lapsed
 
-**When aid ends, its trust goes up for sale.**
+**Some of USAID's old links now lead to gambling sites. Lapsed finds them, checks each one, and drafts warnings for
+the domains still at risk.**
 
-![An archived usaid.gov page linking to a USAID family planning and HIV tool (left) and the same domain today, an Indonesian lottery site (right)](web/img/readme-before-after.jpg)
+**[Live site and checker](https://ruby570bocadito.github.io/lapsed/)** · **2-minute video:** {{VIDEO}} ·
+**[Method and validation](METHODS.md)** · **[Public data](data/public/snapshot.json)** · Built during
+[Blind Spot](https://www.blindspothack.io/), 12–13 December 2026
+
+<p align="center"><img src="docs/terminal.svg" width="900" alt="An animated terminal summarising one Lapsed run: 50 of 820 outside domains have lapsed; of the 34 registered again, 9 serve gambling"></p>
+
+![An archived usaid.gov page linking to a family planning and HIV tool (left) and the same domain today, an Indonesian lottery site (right)](web/img/readme-before-after.jpg)
 
 *Left: usaid.gov's HIV page on 19 April 2024, linking to the "Family Planning/HIV Integration Quality Assurance Tool"
 (highlight added). Right: the same domain on 12 December 2026, an Indonesian lottery site.*
 
-**[Live site](https://ruby570bocadito.github.io/lapsed/)** · **[Public dataset](data/public/snapshot.json)** ·
-**Demo video:** {{VIDEO}} · Built during [Blind Spot](https://www.blindspothack.io/), 12–13 December 2026.
+## For the judges, in 30 seconds
+
+| | |
+|---|---|
+| **The problem** | After USAID shut down in 2025, the outside web addresses its pages linked to (programs, partners, tools) began to lapse. Whoever registers a lapsed address gets what still points to it: official links, printed addresses, email. |
+| **The evidence** | Of the {{CHECKABLE}} outside domains whose registry answered, **{{LAPSED_K}} have lapsed ({{PCT}} %, 95 % interval {{CI_LO}}–{{CI_HI}} %)**. All {{REREG}} registered again were checked one by one, twice: **{{GAMBLING}} now serve gambling**, including the HIV quality tool linked from usaid.gov's HIV page. |
+| **The tool** | A pipeline that reproduces every number with one command, a live checker anyone can use on an old link, and private warning drafts for the {{FREE}} free and {{RENEWAL}} renewal-due domains (never published, not yet sent). |
+| **Why nobody catches it** | Registrars must send renewal reminders, but to the holder's email, unread once a program closes. Germany's government told parliament in November 2025 that it has no rules for its own disused domains, after 25 of them were registered again by others. We found no monitor of aid programs' domains. |
+| **What it cannot do** | It is a floor (domains caught before February 2024, or sold without lapsing, are missed); it sees where links lead, not who clicks; {{UNKNOWN}} domains in countries without RDAP stay unchecked. All limits are in [METHODS.md](METHODS.md). |
+
+## How it meets the four criteria
+
+**Importance.** Links from usaid.gov, health programs' among them, now open casinos and lotteries: {{GAMBLING}} of the
+{{REREG}} domains registered again serve gambling. {{MAIL}} domains now held by others are set up to receive email meant for the programs; that is
+how a lapsed Dutch youth-care domain delivered thousands of children's case files to the two people who registered it
+([SIDN, 2019](https://www.sidn.nl/en/news-and-blogs/major-data-breach-at-youth-services-organisation-could-have-been-prevented)).
+1 in 16 has already lapsed, and more programs are closing: aid from OECD donors fell by a record 23 % in 2025. Widely
+used, Lapsed hands whoever closes a program the list of domains to renew or hand over; keeping one costs about ten euros
+a year.
+
+**Neglectedness.** Registrars' reminders reach dead inboxes; security research measures the abuse after the fact;
+Wikipedia volunteers clean Wikipedia's own links; the .nl registry warns only for .nl. Germany has no rules
+([Bundestag printed paper 21/3003](https://dserver.bundestag.de/btd/21/030/2103003.pdf)). Details and sources:
+[Who else is working on this](#who-else-is-working-on-this).
+
+**Build.** A working site whose live check asks the registry from the visitor's browser; a pipeline in Python's
+standard library, no keys, that reproduces the measurement (`python -m lapsed scan`, then `verify`); 16 tests; the
+public dataset, the evidence of every check and a second, independent review, all in [`data/public/`](data/public/).
+
+**Honesty.** Every number comes from one saved run and shows its denominator and interval. The one-by-one checks were
+done by an AI assistant and say so; a second, independent review found one error, corrected in the open. Limits,
+sensitivity (5.4–16.4 % if the {{UNKNOWN}} unchecked domains had all or none lapsed) and ethics are in
+[METHODS.md](METHODS.md).
 
 ## After the headlines
 
@@ -170,8 +208,10 @@ Python 3.10+ and the standard library only. No API keys.
 ## Built at the hackathon, and with AI
 
 - Everything in this repository was written during Blind Spot (from 19:00 CET on 12 December 2026), no earlier code.
-- AI: built by Rafa with Claude Code (Anthropic) as a coding and research agent: idea panels, code, measurements and
-  copy were produced with it and reviewed by Rafa. The findings come from the registries and archives, not from a model.
+- Built by Rafa with Claude Code (Anthropic) as a coding and research agent: idea panels, code, measurements, the
+  one-by-one checks of the 34 domains and the copy were produced with it. A second, independent AI review of the same
+  evidence agreed on 33 of 34; the evidence is public so a person can repeat every check. The findings come from the
+  registries and archives, not from a model.
+- The video's narration is a synthetic voice (Kokoro-82M, an open model); its music is generated in code.
 - Photographs: USAID (U.S. Government work, public domain), from the archived usaid.gov pages. Screenshots taken on
-  12 December 2026.
-- License: MIT.
+  12 December 2026; gambling pages cropped to text.

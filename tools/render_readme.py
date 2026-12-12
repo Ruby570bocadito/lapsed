@@ -54,6 +54,7 @@ values = {
     "{{QUIET}}": str(k.get("parked", 0) + k.get("no site", 0)),
     "{{ORIGINAL}}": str(k.get("original", 0)),
     "{{LAPSED_K}}": str(share["k"]),
+    "{{MAIL}}": str(sum(1 for c in snap["cases"] if c.get("receives_mail") and c.get("kind") != "original")),
     "{{FREE}}": str(t["free_to_register"]),
     "{{PCT}}": str(share["pct"]),
     "{{CI_LO}}": str(share["ci95_pct"][0]),

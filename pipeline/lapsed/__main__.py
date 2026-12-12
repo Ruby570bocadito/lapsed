@@ -114,7 +114,7 @@ def scan(args) -> None:
     verified = json.loads(verified_path.read_text(encoding="utf-8")) if verified_path.exists() else {}
     public, private = report.build(args.site, crawls, len(recs), pages_with_result, len(hosts), rows, verified, today)
     report.write(public, private, out)
-    log("lapsed share:", public["lapsed_share"], "| now serving:", public["now_serving"])
+    log("lapsed share:", public["lapsed_share"], "| automatic labels:", public.get("automatic_labels_before_check"))
     log(f"wrote {out / 'public' / 'snapshot.json'} (public) and {out / 'private' / 'watchlist.json'} (private)")
 
 
