@@ -153,7 +153,28 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
 .check-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
 .check { grid-column: 1 / span 6; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; background: var(--surface); border-radius: var(--radius); padding: clamp(1.25rem, 2.5vw, 2rem); }
 .check label { font-size: var(--s-15); color: var(--text); }
-.check-row { display: flex; gap: 0.6rem; }
+.check-row { display: flex; gap: 0.6rem; align-items: end; flex-wrap: wrap; }
+.check textarea {
+  width: 100%; min-height: 5.5rem; resize: vertical; background: var(--bg); color: var(--text); border: 0; border-radius: var(--radius);
+  padding: 0.8rem 0.9rem; font: var(--s-17)/1.45 var(--font-text);
+}
+.check textarea::placeholder { color: var(--muted); }
+.date-field { flex: 1; min-width: 12rem; display: grid; gap: 0.35rem; font-size: var(--s-13); color: var(--text); }
+.date-field input { background: var(--bg); color: var(--text); border: 0; border-radius: var(--radius); padding: 0.65rem 0.8rem; font: var(--s-15) var(--font-text); color-scheme: dark; }
+.results { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: var(--s-15); }
+.results th { text-align: left; font-weight: 500; color: var(--muted); padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.results td { padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.results small { display: block; color: var(--muted); font-size: var(--s-13); }
+.verdict { display: inline-flex; align-items: center; gap: 0.4rem; }
+.verdict i { width: 0.6rem; height: 0.6rem; border-radius: 2px; display: inline-block; flex: none; }
+.v-bad i { background: #ff8a6b; } .v-free i { background: var(--gamble); } .v-due i { background: #b9a3ff; } .v-ok i { background: #8fd3c1; } .v-unk i { background: #5d6790; }
+.result-tools { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.75rem; }
+.linkish { background: none; border: 0; padding: 0; color: var(--ink); font: 500 var(--s-15) var(--font-text); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.linkish:hover { color: #ffd1e0; }
+.table-tools { display: flex; justify-content: flex-end; margin: -0.5rem 0 0.75rem; }
+.evidence { display: block; margin-top: 0.2rem; font-size: var(--s-13); }
+.evidence a { color: var(--muted); }
+.evidence a:hover { color: var(--ink); }
 .check input {
   flex: 1; min-width: 0; background: var(--bg); color: var(--text); border: 0; border-radius: var(--radius);
   padding: 0.8rem 0.9rem; font: var(--s-17) var(--font-text);

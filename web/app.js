@@ -65,6 +65,9 @@
         tr.children[2].textContent = shortDate(c.reregistered_on);
         $('.tag span', tr).textContent = what(c);
         $('small', tr).textContent = c.receives_mail ? 'accepts email' : '';
+        const ev = document.createElement('span'); ev.className = 'evidence';
+        ev.innerHTML = `<a href="https://rdap.org/domain/${encodeURIComponent(c.domain)}" title="The registry's record, live">registry ↗</a> · <a href="${esc(c.before_archived)}" title="The site when usaid.gov linked it">archive ↗</a>`;
+        tr.children[0].append(ev);
         rows.append(tr);
       }
       const counts = { all: s.cases.length, gambling: k.gambling || 0, spam: k.spam || 0, copy: k.copy || 0,
@@ -77,7 +80,7 @@
 
     // before anyone types, what the measurement found for the example domain (no network request)
     const ex = s.cases.find((c) => c.domain === input?.placeholder);
-    if (ex && out && !out.innerHTML) {
+    if (ex && out && !out.innerHTML && !new URLSearchParams(location.search).get('check')) {
       const rec = [['domain', ex.domain], ['registration', ex.reregistered_on], ['registrar', ex.registrar || '—'],
         ['linked since', `${ex.linked_since}, usaid.gov`], ['source', `the measurement of ${longDate(s.measured_on)}`]];
       out.innerHTML = `<span class="soft">Example from the measurement; press Check to ask the registry live.</span>`
@@ -89,6 +92,21 @@
 
   }
   fetch('data/snapshot.json').then((r) => r.json()).then((s) => { snapshot = s; fill(s); }).catch(() => {});
+
+  // CSV
+  function csv(rows) {
+    return rows.map((r) => r.map((v) => { const x = String(v ?? ''); return /[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; }).join(',')).join('\r\n');
+  }
+  function save(name, text, type) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  $('#cases-csv')?.addEventListener('click', () => {
+    if (!snapshot) return;
+    const rows = [['domain', 'linked_by_usaid_gov_since', 'registered_again_on', 'registrar', 'kind', 'label', 'accepts_email', 'usaid_page_archived', 'site_archived_at_link', 'note']]
+      .concat(snapshot.cases.map((c) => [c.domain, c.linked_since, c.reregistered_on, c.registrar, c.kind, c.label, c.receives_mail ? 'yes' : 'no', c.aid_page_archived, c.before_archived, c.verified]));
+    save(`lapsed-34-domains-${snapshot.measured_on}.csv`, csv(rows), 'text/csv');
+  });
 
   // filters
   $$('#filters button').forEach((b) => b.addEventListener('click', () => {
@@ -201,60 +219,110 @@
   function next(abuse) {
     return `If it was yours, warn partners and anyone who prints the address${abuse ? `, and report it to the registrar at <a href="mailto:${esc(abuse)}">${esc(abuse)}</a>` : ''}.`;
   }
-  if (form) form.addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const d = registrable(input.value);
-    if (!d) { out.textContent = 'That does not look like a link or a web address.'; return; }
-    const spin = T ? T.spinner(out, `asking the registry about ${d}`) : null;
-    if (!T) out.textContent = `Asking the registry about ${d}…`;
-    const known = snapshot?.cases.find((c) => c.domain === d);
+  // one domain: ask the registry (RDAP through rdap.org), with DNS as the fallback; never call a domain free unless
+  // the registry and DNS both say so
+  async function dnsState(d) {
+    try {
+      const q = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(d)}&type=NS`, { headers: { accept: 'application/dns-json' } });
+      const j = await q.json(); return j.Status === 3 ? 'nxdomain' : j.Status === 0 ? 'ok' : '';
+    } catch { return ''; }
+  }
+  async function lookup(d) {
     try {
       const r = await fetch(`https://rdap.org/domain/${encodeURIComponent(d)}`, { headers: { accept: 'application/rdap+json' } });
-      spin?.stop();
-      if (r.status === 404) {
-        // rdap.org also answers 404 when a domain's registry has no RDAP service: ask DNS before saying it is free
-        let dns = '';
-        try {
-          const q = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(d)}&type=NS`, { headers: { accept: 'application/dns-json' } });
-          const jd = await q.json(); dns = jd.Status === 3 ? 'nxdomain' : jd.Status === 0 ? 'ok' : '';
-        } catch { /* no DNS answer */ }
-        if (dns === 'nxdomain') {
-          out.innerHTML = `<strong>${d} is not registered</strong> (no registry record and no DNS record). Anyone can take it. If it was yours, register it again before someone else does; otherwise, tell whoever published the link.`;
-        } else {
-          out.innerHTML = `<strong>${d}</strong> ${dns === 'ok' ? 'is registered to someone (DNS has records), but its' : 'could not be checked: its'} registry does not answer RDAP, so this browser cannot see the registration date. Full record: <a href="https://lookup.icann.org/en/lookup?name=${encodeURIComponent(d)}">ICANN Lookup</a>.`;
-        }
-        return;
-      }
+      if (r.status === 404) { const dns = await dnsState(d); return { d, state: dns === 'nxdomain' ? 'free' : 'nordap', dns }; }
       if (!r.ok) throw new Error('rdap ' + r.status);
       const j = await r.json();
       const evs = Object.fromEntries((j.events || []).map((e) => [e.eventAction, (e.eventDate || '').slice(0, 10)]));
-      const reg = evs.registration, exp = evs.expiration;
-      let msg = `<strong>${d}</strong> was registered on ${reg ? longDate(reg) : 'an unknown date'}`;
-      msg += exp ? ` and is paid up until ${longDate(exp)}.` : '.';
-      const soon = exp && (new Date(exp) - Date.now()) / 864e5 < 60;
-      if (known) msg += ` ${found(known, 'found')} ${next(abuseEmail(j) || known.abuse_email)}`;
-      else if (soon) msg += ' It expires within 60 days. If it is yours, renew it for several years.';
-      else msg += ' If that date is later than the document you found the link in, the name was registered again since then, perhaps by someone else.';
-      const rec = [['domain', d], ['registration', reg || '—'], ['expiration', exp || '—'], ['registrar', registrar(j) || '—'],
-        ['status', (j.status || []).join(', ') || '—'], ['source', 'RDAP, via rdap.org, asked by this browser just now']];
-      msg += `<code class="record" role="note">${rec.map(([k2, v]) => `<b>${k2.padEnd(13)}</b>${esc(v)}`).join("\n")}</code>`;
-      out.innerHTML = msg;
-    } catch {
-      spin?.stop();
-      // Some registries throttle RDAP (the .org registry does). Fall back to DNS, and to Lapsed's own measurement,
-      // and say where each fact comes from.
-      let dns = '';
-      try {
-        const q = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(d)}&type=NS`, { headers: { accept: 'application/dns-json' } });
-        const j = await q.json();
-        dns = j.Status === 3 ? 'nxdomain' : j.Status === 0 ? 'ok' : '';
-      } catch { /* no DNS answer either */ }
-      let msg = 'The registry is not answering this browser right now. ';
-      if (dns === 'nxdomain') msg += `<strong>DNS has no record of ${d}:</strong> it is probably not registered, and anyone could take it. `;
-      else if (dns === 'ok') msg += `DNS says <strong>${d}</strong> is registered to someone. `;
-      if (known) msg += `${found(known, `measured on ${longDate(snapshot.measured_on)}`)} ${next(known.abuse_email)} `;
-      msg += `Full record: <a href="https://lookup.icann.org/en/lookup?name=${encodeURIComponent(d)}">ICANN Lookup</a>.`;
-      out.innerHTML = msg;
+      return { d, state: 'registered', reg: evs.registration, exp: evs.expiration, registrar: registrar(j), status: (j.status || []).join(', '), abuse: abuseEmail(j) };
+    } catch { const dns = await dnsState(d); return { d, state: 'unknown', dns }; }
+  }
+  // plain words for one result, given the document's date (the end of its month) if there is one
+  function verdict(res, docEnd) {
+    const days = res.exp ? (new Date(res.exp) - Date.now()) / 864e5 : Infinity;
+    if (res.state === 'free') return { cls: 'v-free', text: 'Not registered: anyone can take it' };
+    if (res.state === 'nordap') return { cls: 'v-unk', text: res.dns === 'ok' ? 'Registered, but its registry gives no dates' : 'Could not be checked' };
+    if (res.state === 'unknown') return { cls: 'v-unk', text: res.dns === 'nxdomain' ? 'Probably not registered (no DNS record)' : 'Registry not answering right now' };
+    if (docEnd && res.reg && new Date(res.reg) > docEnd) return { cls: 'v-bad', text: `Registered again after your document, on ${shortDate(res.reg)}` };
+    if (days < 60) return { cls: 'v-due', text: `Renewal due on ${shortDate(res.exp)}` };
+    if (docEnd) return { cls: 'v-ok', text: 'Same registration since before your document' };
+    return { cls: 'v-ok', text: `Registered on ${shortDate(res.reg)}` };
+  }
+  function ics(d, exp) {
+    const day = new Date(new Date(exp).getTime() - 30 * 864e5), ymd = (x) => x.toISOString().slice(0, 10).replace(/-/g, '');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lapsed//Renewal reminder//EN', 'BEGIN:VEVENT',
+      `UID:${d}-${exp}@lapsed`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+      `DTSTART;VALUE=DATE:${ymd(day)}`, `SUMMARY:Renew ${d} (expires ${exp})`,
+      `DESCRIPTION:${d} expires on ${exp}. Renew it for several years at its registrar\\, or hand it to a partner who will keep it.`,
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  }
+  function domainsIn(text) {
+    const found = new Set();
+    for (const m of text.matchAll(/https?:\/\/[^\s"'<>()]+|(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?:\/[^\s"'<>()]*)?/gi)) {
+      const d = registrable(m[0].replace(/[.,;:]+$/, '')); if (d && !/^(usaid\.gov|web\.archive\.org)$/.test(d)) found.add(d);
     }
-  });
+    return [...found];
+  }
+  function share(list, month) {
+    const u = new URL(location.href); u.search = ''; u.hash = 'check';
+    u.searchParams.set('check', list.join(',')); if (month) u.searchParams.set('date', month);
+    return u.toString();
+  }
+  let lastResults = [];
+  async function runCheck() {
+    const list = domainsIn(input.value), month = $('#check-date')?.value || '';
+    const docEnd = month ? new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0, 23, 59)) : null;
+    if (!list.length) { out.textContent = 'No link or web address found in that text.'; return; }
+    const todo = list.slice(0, 40);
+    if (todo.length === 1) return checkOne(todo[0], docEnd, month);
+    const results = [];
+    for (let i = 0; i < todo.length; i++) {
+      const spin = T ? T.spinner(out, `checking ${i + 1} of ${todo.length}: ${todo[i]}`) : null;
+      results.push(await lookup(todo[i])); spin?.stop();
+      if (i < todo.length - 1) await new Promise((r) => setTimeout(r, 250));
+    }
+    lastResults = results.map((r) => ({ ...r, v: verdict(r, docEnd) }));
+    const order = { 'v-bad': 0, 'v-free': 1, 'v-due': 2, 'v-unk': 3, 'v-ok': 4 };
+    lastResults.sort((a, b) => order[a.v.cls] - order[b.v.cls]);
+    const bad = lastResults.filter((r) => ['v-bad', 'v-free', 'v-due'].includes(r.v.cls)).length;
+    out.innerHTML = `<strong>${todo.length} addresses checked${list.length > 40 ? ` (the first 40 of ${list.length})` : ''}; ${bad} need attention.</strong>`
+      + `<table class="results"><thead><tr><th scope="col">Address</th><th scope="col">What it means</th><th scope="col">Expires</th></tr></thead><tbody>`
+      + lastResults.map((r) => {
+        const known = snapshot?.cases.find((c) => c.domain === r.d);
+        return `<tr><td>${esc(r.d)}${known ? `<small>Lapsed: now ${esc(what(known).toLowerCase())}</small>` : ''}</td><td><span class="verdict ${r.v.cls}"><i></i>${esc(r.v.text)}</span></td><td>${r.exp ? esc(shortDate(r.exp)) : '—'}</td></tr>`;
+      }).join('') + '</tbody></table>'
+      + `<div class="result-tools"><button type="button" class="linkish" id="res-csv">Download these results (CSV)</button><a href="${esc(share(todo, month))}">Link to this check</a></div>`;
+    $('#res-csv')?.addEventListener('click', () => save('lapsed-check.csv', csv([['address', 'state', 'what_it_means', 'registered', 'expires', 'registrar']]
+      .concat(lastResults.map((r) => [r.d, r.state, r.v.text, r.reg || '', r.exp || '', r.registrar || '']))), 'text/csv'));
+  }
+  async function checkOne(d, docEnd, month) {
+    const spin = T ? T.spinner(out, `asking the registry about ${d}`) : null;
+    if (!T) out.textContent = `Asking the registry about ${d}…`;
+    const res = await lookup(d); spin?.stop();
+    const known = snapshot?.cases.find((c) => c.domain === d), v = verdict(res, docEnd);
+    let msg = `<span class="verdict ${v.cls}"><i></i><strong>${esc(d)}: ${esc(v.text)}.</strong></span> `;
+    if (res.state === 'free') msg += 'If it was yours, register it again before someone else does; otherwise, tell whoever published the link.';
+    else if (res.state === 'nordap') msg += `This browser cannot see its registration date. Full record: <a href="https://lookup.icann.org/en/lookup?name=${encodeURIComponent(d)}">ICANN Lookup</a>.`;
+    else if (res.state === 'unknown') msg += (known ? `${found(known, `measured on ${longDate(snapshot.measured_on)}`)} ${next(known.abuse_email)} ` : '') + `Full record: <a href="https://lookup.icann.org/en/lookup?name=${encodeURIComponent(d)}">ICANN Lookup</a>.`;
+    else {
+      msg += res.exp ? `Paid up until ${longDate(res.exp)}. ` : '';
+      if (known) msg += `${found(known, 'found')} ${next(res.abuse || known.abuse_email)}`;
+      else if (!docEnd) msg += 'Add the date of the document you found the link in, and Lapsed will tell you whether the name was registered again since.';
+      const rec = [['domain', d], ['registration', res.reg || '—'], ['expiration', res.exp || '—'], ['registrar', res.registrar || '—'],
+        ['status', res.status || '—'], ['source', 'RDAP, via rdap.org, asked by this browser just now']];
+      msg += `<code class="record" role="note">${rec.map(([k2, val]) => `<b>${k2.padEnd(13)}</b>${esc(val)}`).join('\n')}</code>`;
+    }
+    msg += `<div class="result-tools">${res.exp && res.state === 'registered' && !known ? '<button type="button" class="linkish" id="res-ics">Add a renewal reminder to my calendar</button>' : ''}<a href="${esc(share([d], month))}">Link to this check</a></div>`;
+    out.innerHTML = msg;
+    $('#res-ics')?.addEventListener('click', () => save(`renew-${d}.ics`, ics(d, res.exp), 'text/calendar'));
+  }
+  if (form) form.addEventListener('submit', (ev) => { ev.preventDefault(); runCheck(); });
+  // a shared link fills the form and runs the check once
+  const params = new URLSearchParams(location.search);
+  if (form && params.get('check')) {
+    input.value = params.get('check').split(',').join('\n');
+    if (params.get('date') && $('#check-date')) $('#check-date').value = params.get('date');
+    if (out) out.textContent = '';
+    setTimeout(() => { $('#check')?.scrollIntoView({ block: 'center' }); runCheck(); }, 300);
+  }
 })();

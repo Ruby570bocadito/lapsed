@@ -39,7 +39,9 @@ Wikipedia volunteers clean Wikipedia's own links; the .nl registry warns only fo
 ([Bundestag printed paper 21/3003](https://dserver.bundestag.de/btd/21/030/2103003.pdf)). Details and sources:
 [Who else is working on this](#who-else-is-working-on-this).
 
-**Build.** A working site whose live check asks the registry from the visitor's browser; a pipeline in Python's
+**Build.** A working site whose live check asks the registry from the visitor's browser, for one link or a whole
+old document at once: give the document's date and it says which addresses were registered again since, which are
+free and which are due for renewal, with a CSV export, a shareable link and a calendar reminder to renew; a pipeline in Python's
 standard library, no keys, that reproduces the measurement (`python -m lapsed scan`, then `verify`); 16 tests; the
 public dataset, the evidence of every check and a second, independent review, all in [`data/public/`](data/public/).
 

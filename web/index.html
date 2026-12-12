@@ -160,9 +160,11 @@ linked since  2024-04-19, usaid.gov</pre></figure>
         </div>
         <div class="check-grid">
           <form id="check" class="check" autocomplete="off">
-            <label for="check-input">Link or web address</label>
+            <label for="check-input">Paste a link, a list of links, or the text of an old document</label>
+            <textarea id="check-input" name="q" rows="3" placeholder="advancingpartners.org" spellcheck="false"></textarea>
             <div class="check-row">
-              <input id="check-input" name="q" type="text" inputmode="url" placeholder="advancingpartners.org" required>
+              <label class="date-field" for="check-date"><span>Date of the document <span class="soft">(optional)</span></span>
+                <input id="check-date" name="date" type="month" min="1995-01" max="2030-12"></label>
               <button class="button" type="submit">Check</button>
             </div>
             <output id="check-result" class="check-result" aria-live="polite"></output>
@@ -196,6 +198,7 @@ linked since  2024-04-19, usaid.gov</pre></figure>
           <button type="button" data-kind="quiet" aria-pressed="false">For sale or no website</button>
           <button type="button" data-kind="original" aria-pressed="false">Original group</button>
         </div>
+        <div class="table-tools"><button type="button" class="linkish" id="cases-csv">Download the 34 as CSV</button></div>
         <div class="table-wrap">
           <table class="cases">
             <thead><tr><th scope="col">Domain</th><th scope="col">Linked from usaid.gov as</th><th scope="col">Registered again</th><th scope="col">Now</th></tr></thead>
