@@ -45,13 +45,17 @@ def build(out: Path) -> list[Path]:
                      f"renew it or redirect it to an archived copy before it drops.\n", encoding="utf-8")
         written.append(p)
     for case in public.get("cases", []):
-        if not set(case["now"].get("labels") or []) & {"gambling", "pharma", "loans/crypto", "adult"}:
+        # after the individual check, report what it found; before it, fall back to the keyword labels
+        kind = case.get("kind")
+        if kind is not None and kind not in ("gambling", "spam"):
             continue
+        if kind is None and not set(case["now"].get("labels") or []) & {"gambling", "pharma", "loans/crypto", "adult"}:
+            continue
+        what = (case.get("label") or "").lower() or ", ".join(case["now"]["labels"])
         p = folder / f"abuse-{case['domain']}.md"
         p.write_text(HEADER + f"To: the abuse contact of {case.get('registrar') or 'the registrar'}"
                      f"{' (' + case['abuse_email'] + ')' if case.get('abuse_email') else ''}\n"
-                     f"Subject: {case['domain']}: expired aid-program domain re-registered to serve "
-                     f"{', '.join(case['now']['labels'])}\n\n"
+                     f"Subject: {case['domain']}: expired aid-program domain re-registered, now {what}\n\n"
                      f"{case['domain']} was linked from usaid.gov as \"{case['anchor']}\" "
                      f"({case['aid_page_archived']}). It was registered again on {case['reregistered_on']} and now "
                      f"serves: {case['now'].get('title') or 'see attached capture'} "
