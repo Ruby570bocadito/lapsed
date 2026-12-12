@@ -30,18 +30,35 @@
     if (title) title.textContent = `${n < WORDS.length ? WORDS[n][0].toUpperCase() + WORDS[n].slice(1) : n} domains`;
     const list = $('#case-list');
     list.innerHTML = '';
-    for (const c of s.cases) {
+    const row = (c) => {
       const li = document.createElement('li');
-      const kind = c.now.labels.length ? c.now.labels[0][0].toUpperCase() + c.now.labels[0].slice(1)
-        : c.now.reachable ? 'Unclear' : 'No page';
+      const label = c.now.labels[0];
+      const kind = label ? label[0].toUpperCase() + label.slice(1) : c.receives_mail ? 'Gets email' : c.now.reachable ? 'Unclear' : 'No page';
       li.innerHTML = `<span class="kind"></span><span class="place"><a></a><small></small></span><span class="value"></span>`;
-      li.querySelector('.kind').textContent = kind + (c.verified ? ', verified' : '');
+      li.querySelector('.kind').textContent = kind;
       const a = li.querySelector('a');
       a.textContent = c.domain; a.href = c.aid_page_archived; a.title = 'The archived usaid.gov page that linked it';
       li.querySelector('small').textContent = (c.health ? 'Health · ' : '') + (c.anchor || 'linked from usaid.gov');
       li.querySelector('.value').textContent = shortDate(c.reregistered_on);
-      list.append(li);
+      return li;
+    };
+    // the cases checked by hand first; the rest folded, still one click away
+    const checked = s.cases.filter((c) => c.verified), rest = s.cases.filter((c) => !c.verified);
+    checked.forEach((c) => list.append(row(c)));
+    const note = $('#case-more');
+    if (note && rest.length) {
+      note.querySelector('summary').textContent = `${rest.length} more registered again, not yet checked by hand`;
+      const p = note.querySelector('p'); p.innerHTML = '';
+      rest.forEach((c, i) => {
+        const a = document.createElement('a');
+        a.href = c.aid_page_archived; a.textContent = c.domain;
+        a.title = `Registered again on ${shortDate(c.reregistered_on)}${c.health ? ', health-related' : ''}`;
+        p.append(a, document.createTextNode(` (${shortDate(c.reregistered_on)})${i < rest.length - 1 ? ', ' : '.'}`));
+      });
+      note.hidden = false;
     }
+    const lead = $('#case-lead');
+    if (lead) lead.textContent = `Checked by hand: ${checked.length} of ${s.cases.length}.`;
   }
   fetch('data/snapshot.json').then((r) => r.json()).then((s) => { snapshot = s; fill(s); }).catch(() => {});
 
