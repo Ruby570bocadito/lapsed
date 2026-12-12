@@ -38,6 +38,12 @@ of the old site; {{QUIET}} are for sale, parked or show nothing; {{ORIGINAL}} lo
 
 {{CASES_TABLE}}
 
+The live check on the site, recorded on 12 December 2026: the browser asked the registry about `trueeswatini.com`
+(linked by usaid.gov as a service that "provides STI education and scheduling") and got its new registration date;
+Lapsed adds what the hand check found and the registrar's abuse address.
+
+![The live check on the Lapsed site answering for trueeswatini.com: registered on 8 March 2026, now slots, report to the registrar's abuse address](web/img/live-check.jpg)
+
 ## Why it matters
 
 - **People trust these links.** They sit on official pages and in PDFs. A link that promised the "Family

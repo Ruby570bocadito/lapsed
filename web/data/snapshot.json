@@ -222,6 +222,28 @@
    "label": "Slots"
   },
   {
+   "domain": "stoppingassuccess.org",
+   "health": false,
+   "anchor": "Stopping As Success+ (SAS+)",
+   "aid_page": "https://www.usaid.gov/news-information/press-releases/jan-19-2023-usaid-commits-8-point-8-million-research-advance-diverse-locally-led-development",
+   "aid_page_archived": "https://web.archive.org/web/20241016/https://www.usaid.gov/news-information/press-releases/jan-19-2023-usaid-commits-8-point-8-million-research-advance-diverse-locally-led-development",
+   "before_archived": "https://web.archive.org/web/20241016/https://www.stoppingassuccess.org/",
+   "linked_since": "2024-10-16",
+   "reregistered_on": "2025-11-24",
+   "registrar": "TurnCommerce, Inc. DBA NameBright.com",
+   "abuse_email": "abuse@NameBright.com",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": "Stopping As Success+, USAID-funded research on locally led development. Registered again on 2025-11-24; it now redirects, through several hops, to an Indonesian online lottery site (togel). Checked by hand on 2026-12-12.",
+   "kind": "gambling",
+   "label": "Lottery"
+  },
+  {
    "domain": "vayotsdzorwineroute.com",
    "health": false,
    "anchor": "Va",
@@ -287,9 +309,9 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Linked as the Chhattisgarh Renewable Energy Development Agency, a state agency in India. Registered again on 2026-08-31; now a 'sarkari result' government-jobs clickbait site. Checked by hand on 2026-12-12.",
+   "verified": "Linked as the Chhattisgarh Renewable Energy Development Agency, a state agency in India. Registered again on 2026-08-31; now an unofficial 'sarkari result' government-jobs site. Checked by hand on 2026-12-12.",
    "kind": "spam",
-   "label": "Clickbait"
+   "label": "Exam-results site"
   },
   {
    "domain": "ewmi-cgp.org",
@@ -311,7 +333,7 @@
    "receives_mail": false,
    "verified": "East-West Management Institute's Collaborative Governance Program in Kyrgyzstan. Registered again on 2025-01-12; now a generic blog carrying links to unrelated Indonesian businesses. Checked by hand on 2026-12-12.",
    "kind": "spam",
-   "label": "Link farm"
+   "label": "Unrelated blog"
   },
   {
    "domain": "jordankmportal.com",
@@ -338,28 +360,6 @@
    "label": "Game top-up shop"
   },
   {
-   "domain": "stoppingassuccess.org",
-   "health": false,
-   "anchor": "Stopping As Success+ (SAS+)",
-   "aid_page": "https://www.usaid.gov/news-information/press-releases/jan-19-2023-usaid-commits-8-point-8-million-research-advance-diverse-locally-led-development",
-   "aid_page_archived": "https://web.archive.org/web/20241016/https://www.usaid.gov/news-information/press-releases/jan-19-2023-usaid-commits-8-point-8-million-research-advance-diverse-locally-led-development",
-   "before_archived": "https://web.archive.org/web/20241016/https://www.stoppingassuccess.org/",
-   "linked_since": "2024-10-16",
-   "reregistered_on": "2025-11-24",
-   "registrar": "TurnCommerce, Inc. DBA NameBright.com",
-   "abuse_email": "abuse@NameBright.com",
-   "now": {
-    "reachable": false,
-    "final_host": null,
-    "title": "",
-    "labels": []
-   },
-   "receives_mail": false,
-   "verified": "Stopping As Success+, USAID-funded research on locally led development. Registered again on 2025-11-24; it now redirects to a cruise travel blog. Checked by hand on 2026-12-12.",
-   "kind": "spam",
-   "label": "Redirect"
-  },
-  {
    "domain": "usaidwildlifeasia.org",
    "health": false,
    "anchor": "Research on Consumer Demand for Ivory and Tiger Products in Thailand",
@@ -379,7 +379,7 @@
    "receives_mail": true,
    "verified": "USAID Wildlife Asia. Registered again on 2025-12-19 at a Japanese registrar; now a Thai lifestyle blog linking to unrelated sites. It has mail servers. Checked by hand on 2026-12-12.",
    "kind": "spam",
-   "label": "Link farm"
+   "label": "Unrelated blog"
   },
   {
    "domain": "womenconnectindia.com",
@@ -643,7 +643,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "GVEP International, an energy-access charity whose mini-grid briefing USAID cited. Caught on 2026-05-30 through DropCatch.com; the site returns a server error. Checked by hand on 2026-12-12.",
+   "verified": "GVEP International, an energy-access charity whose mini-grid briefing USAID cited. Caught on 2026-05-30 through DropCatch.com; it redirects to an unrelated Russian site that returns a server error. Checked by hand on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
   },
@@ -829,8 +829,8 @@
   "checked": 34,
   "of": 34,
   "by_kind": {
-   "gambling": 8,
-   "spam": 7,
+   "gambling": 9,
+   "spam": 6,
    "copy": 3,
    "parked": 2,
    "no site": 11,

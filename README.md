@@ -33,7 +33,7 @@ people still send. Gambling and spam sites are catching some of them.
 
 A new registration date only says that the old registration ended and the name was registered again. So every one
 of the 34 was checked by hand on the measurement day: what it serves, which registrar caught it, and whether it
-copies the old site. 15 now serve gambling, spam, piracy or unrelated redirects (8 of them gambling); 3 show a copy
+copies the old site. 15 now serve gambling, spam, piracy or unrelated redirects (9 of them gambling); 3 show a copy
 of the old site; 13 are for sale, parked or show nothing; 3 look like the original group again.
 
 | Domain | Linked from usaid.gov as | Registered again | What it serves now (checked by hand) |
@@ -45,13 +45,13 @@ of the old site; 13 are for sale, parked or show nothing; 3 look like the origin
 | `usaidrdw.org` | [five interrelated studies](https://web.archive.org/web/20240229/https://www.usaid.gov/asia-regional/press-releases/jan-12-2023-wildlife-conservationists-celebrate-usaids-accomplishments-reducing-demand-wildlife-products-southeast-asia) | 2026-03-26 | Slots |
 | `marketlinks.org` | [blog](https://web.archive.org/web/20240414/https://www.usaid.gov/innovation/competitions/equitable-ai-challenge) | 2025-09-24 | Crypto casinos; receives email |
 | `nigeriasolarcapitalpartners.com` | [link](https://web.archive.org/web/20240810/https://www.usaid.gov/powerafrica/privatesector) | 2026-06-29 | Slots |
+| `stoppingassuccess.org` | [Stopping As Success+ (SAS+)](https://web.archive.org/web/20241016/https://www.usaid.gov/news-information/press-releases/jan-19-2023-usaid-commits-8-point-8-million-research-advance-diverse-locally-led-development) | 2025-11-24 | Lottery |
 | `vayotsdzorwineroute.com` | [Va](https://web.archive.org/web/20250114/https://www.usaid.gov/armenia/program-updates) | 2025-05-02 | Casino |
 | `africa-rising.net` | [Africa RISING](https://web.archive.org/web/20241202/https://www.usaid.gov/biodiversity/stories/human-health-environment) | 2025-06-03 | Piracy; receives email |
-| `creda.in` | [Chattisgarh Renewable Energy Development Agency](https://web.archive.org/web/20241106/https://www.usaid.gov/energy/mini-grids/ownership/models) | 2026-08-31 | Clickbait |
-| `ewmi-cgp.org` | [http://www.ewmi-cgp.org/en/&quot;&gt;Collaborative](https://web.archive.org/web/20240615/https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click) | 2025-01-12 | Link farm |
+| `creda.in` | [Chattisgarh Renewable Energy Development Agency](https://web.archive.org/web/20241106/https://www.usaid.gov/energy/mini-grids/ownership/models) | 2026-08-31 | Exam-results site |
+| `ewmi-cgp.org` | [http://www.ewmi-cgp.org/en/&quot;&gt;Collaborative](https://web.archive.org/web/20240615/https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click) | 2025-01-12 | Unrelated blog |
 | `jordankmportal.com` | [https://jordankmportal.com/](https://web.archive.org/web/20250118/https://www.usaid.gov/Jordan) | 2025-06-05 | Game top-up shop |
-| `stoppingassuccess.org` | [Stopping As Success+ (SAS+)](https://web.archive.org/web/20241016/https://www.usaid.gov/news-information/press-releases/jan-19-2023-usaid-commits-8-point-8-million-research-advance-diverse-locally-led-development) | 2025-11-24 | Redirect |
-| `usaidwildlifeasia.org` | [Research on Consumer Demand for Ivory and Tiger Products in Thailand](https://web.archive.org/web/20241102/https://www.usaid.gov/asia-regional/press-releases/jul-21-2021-usaid-engages-100-buddhist-leaders-counter-spiritual) | 2025-12-19 | Link farm; receives email |
+| `usaidwildlifeasia.org` | [Research on Consumer Demand for Ivory and Tiger Products in Thailand](https://web.archive.org/web/20241102/https://www.usaid.gov/asia-regional/press-releases/jul-21-2021-usaid-engages-100-buddhist-leaders-counter-spiritual) | 2025-12-19 | Unrelated blog; receives email |
 | `womenconnectindia.com` | [www.womenconnectindia.com](https://web.archive.org/web/20240809/https://www.usaid.gov/india/press-releases/may-24-2023-reliance-foundation-usaid-announce-winners-womenconnect-challenge-india-round-two-close-gender-digital-divide) | 2025-12-29 | Redirect |
 | `civicspace.tech` | [CivicSpace.Tech](https://web.archive.org/web/20241214/https://www.usaid.gov/democracy/technical-publications) | 2026-11-23 | Copy of old site |
 | `digitalfrontiersdai.com` | [newsletter landing page](https://web.archive.org/web/20240414/https://www.usaid.gov/innovation/competitions/equitable-ai-challenge) | 2026-09-03 | Copy of old site |
@@ -62,6 +62,12 @@ of the old site; 13 are for sale, parked or show nothing; 3 look like the origin
 **The original group again (3):** `atiprogram.com`, `internetca.info`, `womeninenergy.or.tz` (receives email).
 
 Each note, with what was seen and when, is in [`data/public/verified.json`](data/public/verified.json).
+
+The live check on the site, recorded on 12 December 2026: the browser asked the registry about `trueeswatini.com`
+(linked by usaid.gov as a service that "provides STI education and scheduling") and got its new registration date;
+Lapsed adds what the hand check found and the registrar's abuse address.
+
+![The live check on the Lapsed site answering for trueeswatini.com: registered on 8 March 2026, now slots, report to the registrar's abuse address](web/img/live-check.jpg)
 
 ## Why it matters
 

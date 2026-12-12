@@ -55,19 +55,19 @@
   "label": "Casino"
  },
  "creda.in": {
-  "note": "Linked as the Chhattisgarh Renewable Energy Development Agency, a state agency in India. Registered again on 2026-08-31; now a 'sarkari result' government-jobs clickbait site. Checked by hand on 2026-12-12.",
+  "note": "Linked as the Chhattisgarh Renewable Energy Development Agency, a state agency in India. Registered again on 2026-08-31; now an unofficial 'sarkari result' government-jobs site. Checked by hand on 2026-12-12.",
   "kind": "spam",
-  "label": "Clickbait"
+  "label": "Exam-results site"
  },
  "ewmi-cgp.org": {
   "note": "East-West Management Institute's Collaborative Governance Program in Kyrgyzstan. Registered again on 2025-01-12; now a generic blog carrying links to unrelated Indonesian businesses. Checked by hand on 2026-12-12.",
   "kind": "spam",
-  "label": "Link farm"
+  "label": "Unrelated blog"
  },
  "usaidwildlifeasia.org": {
   "note": "USAID Wildlife Asia. Registered again on 2025-12-19 at a Japanese registrar; now a Thai lifestyle blog linking to unrelated sites. It has mail servers. Checked by hand on 2026-12-12.",
   "kind": "spam",
-  "label": "Link farm"
+  "label": "Unrelated blog"
  },
  "womenconnectindia.com": {
   "note": "WomenConnect Challenge India, run by USAID and Reliance Foundation. Registered again on 2025-12-29; it redirects to digital-arrival-card.com, a non-government portal for travel arrival cards. Checked by hand on 2026-12-12.",
@@ -75,9 +75,9 @@
   "label": "Redirect"
  },
  "stoppingassuccess.org": {
-  "note": "Stopping As Success+, USAID-funded research on locally led development. Registered again on 2025-11-24; it now redirects to a cruise travel blog. Checked by hand on 2026-12-12.",
-  "kind": "spam",
-  "label": "Redirect"
+  "kind": "gambling",
+  "label": "Lottery",
+  "note": "Stopping As Success+, USAID-funded research on locally led development. Registered again on 2025-11-24; it now redirects, through several hops, to an Indonesian online lottery site (togel). Checked by hand on 2026-12-12."
  },
  "digitalfrontiersdai.com": {
   "note": "Digital Frontiers, a USAID project run by DAI. Registered again on 2026-09-03 through Gname 499 Inc; it shows a copy of the old resource library. Who holds it is unknown. Checked by hand on 2026-12-12.",
@@ -125,7 +125,7 @@
   "label": "No website"
  },
  "gvepinternational.org": {
-  "note": "GVEP International, an energy-access charity whose mini-grid briefing USAID cited. Caught on 2026-05-30 through DropCatch.com; the site returns a server error. Checked by hand on 2026-12-12.",
+  "note": "GVEP International, an energy-access charity whose mini-grid briefing USAID cited. Caught on 2026-05-30 through DropCatch.com; it redirects to an unrelated Russian site that returns a server error. Checked by hand on 2026-12-12.",
   "kind": "no site",
   "label": "No website"
  },
