@@ -1,140 +1,145 @@
-/* Lapsed — page behaviour: data from data/snapshot.json, the pinned reel and zoom, entrances, the live check. */
+/* Lapsed — page behaviour: every number from data/snapshot.json, the ASCII before/after, the table of the 34,
+   the live check (RDAP from the visitor's browser), the wordmark drawn with the domains. */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = (n) => Number(n).toLocaleString('en-US');
-  const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
-    'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two',
-    'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven', 'twenty-eight', 'twenty-nine', 'thirty'];
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const shortDate = (iso) => { if (!iso) return 'unknown'; const [y, m, d] = iso.split('-'); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
   const longDate = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  let snapshot = null;
-  const form = document.querySelector('#check'), out = document.querySelector('#check-result');
-
-  // ---------- data ----------
   const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-  // What the hand check found, in plain words; unchecked domains fall back to the automatic label.
-  const what = (c) => c.label || (c.now.labels[0] ? c.now.labels[0][0].toUpperCase() + c.now.labels[0].slice(1) + ' (not checked)' : 'Not checked yet');
+  const KIND = {
+    gambling: { cls: 'k-gambling', name: 'Gambling' }, spam: { cls: 'k-spam', name: 'Spam, piracy or redirects' },
+    copy: { cls: 'k-copy', name: 'Copy of the old site' }, parked: { cls: 'k-quiet', name: 'For sale, parked or no website' },
+    'no site': { cls: 'k-quiet', name: 'For sale, parked or no website' }, original: { cls: 'k-original', name: 'The original group again' },
+  };
+  const what = (c) => c.label || (c.now.labels[0] ? c.now.labels[0] + ' (not checked)' : 'Not checked yet');
+  const form = $('#check'), out = $('#check-result'), input = $('#check-input');
+  let snapshot = null;
+
+  // ---------- numbers, the hand-check bar, the table ----------
+  function anchorText(a) {
+    const t = String(a || '').replace(/&quot;|&gt;|&lt;|&amp;|&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!t || t.length < 4) return 'a link on the page';
+    if (/^https?:\/\//.test(t)) { try { return new URL(t.split(' ')[0]).hostname.replace(/^www\./, ''); } catch { return 'a link to the site'; } }
+    return t.length > 90 ? t.slice(0, 88) + '…' : t;
+  }
   function fill(s) {
     const t = s.totals, share = s.lapsed_share;
     const h = s.hand_check || { checked: 0, of: s.cases.length, by_kind: {} }, k = h.by_kind || {};
     const again = t.registered_again ?? t.reregistered_by_someone_else;
     const oneIn = share.k ? Math.round(share.n / share.k) : 0;
-    const [whole, dec = '0'] = String(share.pct.toFixed(1)).split('.');
+    const mail = s.cases.filter((c) => c.receives_mail && c.kind !== 'original').length;
     const values = {
-      aid_pages_read: fmt(t.aid_pages_read), candidate_domains: fmt(t.candidate_domains),
-      pct_whole: whole, pct_dec: '.' + dec, ci: `${share.ci95_pct[0]}–${share.ci95_pct[1]}`,
-      lapsed_k: fmt(share.k), checkable: fmt(share.n),
-      reregistered: fmt(again), free: fmt(t.free_to_register),
-      renewal: fmt(t.renewal_due_60_days), unknown: fmt(t.no_rdap_or_error),
-      hand_checked: fmt(h.checked), hc_bad: fmt((k.gambling || 0) + (k.spam || 0)), hc_original: fmt(k.original || 0),
-      hc_quiet: fmt((k.parked || 0) + (k['no site'] || 0)),
-      measured_on: longDate(s.measured_on), one_in: `1 in ${oneIn}`, one_in_words: WORDS[oneIn] || String(oneIn),
+      aid_pages_read: fmt(t.aid_pages_read), candidate_domains: fmt(t.candidate_domains), checkable: fmt(share.n),
+      lapsed_k: fmt(share.k), pct: `${share.pct} %`, ci: `${share.ci95_pct[0]}–${share.ci95_pct[1]}`,
+      reregistered: fmt(again), free: fmt(t.free_to_register), renewal: fmt(t.renewal_due_60_days), unknown: fmt(t.no_rdap_or_error),
+      hc_gambling: fmt(k.gambling || 0), mail: fmt(mail), measured_on: longDate(s.measured_on), one_in: `1 in ${oneIn}`,
+      key_lapsed: `outside sites linked from usaid.gov have lapsed: ${fmt(share.k)} of the ${fmt(share.n)} that could be checked`,
     };
     $$('[data-num]').forEach((el) => { const v = values[el.dataset.num]; if (v != null) el.textContent = v; });
-    const title = $('#cases-title span');
-    if (title) title.textContent = `${again < WORDS.length ? WORDS[again][0].toUpperCase() + WORDS[again].slice(1) : again} domains`;
-    const link = (c) => {
-      const a = document.createElement('a');
-      a.textContent = c.domain; a.href = c.aid_page_archived;
-      a.title = c.verified || 'The archived usaid.gov page that linked it';
-      return a;
-    };
-    const row = (c) => {
-      const li = document.createElement('li');
-      li.innerHTML = `<span class="kind"></span><span class="place"><small></small></span><span class="value"></span>`;
-      li.querySelector('.kind').textContent = what(c) + (c.receives_mail ? ', gets email' : '');
-      li.querySelector('.place').prepend(link(c));
-      li.querySelector('small').textContent = (c.health ? 'Health · ' : '') + (c.anchor || 'linked from usaid.gov');
-      li.querySelector('.value').textContent = shortDate(c.reregistered_on);
-      return li;
-    };
-    // The ones that serve something else get a row each; the quiet ones and the original groups read as sentences.
-    const list = $('#case-list');
-    list.innerHTML = '';
-    s.cases.filter((c) => !['parked', 'no site', 'original'].includes(c.kind)).forEach((c) => list.append(row(c)));
-    const sentence = (el, intro, items) => {
-      if (!el) return;
-      if (!items.length) { el.hidden = true; return; }
-      el.innerHTML = `<strong>${esc(intro)}</strong> `;
-      items.forEach((c, i) => {
-        const notes = [c.kind === 'parked' ? c.label.toLowerCase() : '', c.receives_mail ? 'gets email' : ''].filter(Boolean);
-        el.append(link(c), document.createTextNode((notes.length ? ` (${notes.join(', ')})` : '') + (i < items.length - 1 ? ', ' : '.')));
+
+    // the bar and its legend
+    const parts = [['gambling', k.gambling || 0], ['spam', k.spam || 0], ['copy', k.copy || 0],
+      ['parked', (k.parked || 0) + (k['no site'] || 0)], ['original', k.original || 0]];
+    const total = parts.reduce((a, [, n]) => a + n, 0) || 1, bar = $('#bar'), legend = $('#legend');
+    if (bar) {
+      bar.innerHTML = '';
+      parts.forEach(([kind, n]) => { const sp = document.createElement('span'); sp.className = KIND[kind].cls; sp.style.width = `${(100 * n) / total}%`; bar.append(sp); });
+      bar.setAttribute('aria-label', parts.map(([kind, n]) => `${n} ${KIND[kind].name.toLowerCase()}`).join(', '));
+    }
+    if (legend) legend.innerHTML = parts.map(([kind, n]) => `<li><i class="${KIND[kind].cls}"></i>${esc(KIND[kind].name)} ${n}</li>`).join('');
+
+    // the table of every domain registered again
+    const rows = $('#case-rows');
+    if (rows) {
+      rows.innerHTML = '';
+      for (const c of s.cases) {
+        const kd = KIND[c.kind] || { cls: 'k-quiet', name: 'Not checked' };
+        const tr = document.createElement('tr');
+        tr.dataset.kind = c.kind === 'parked' || c.kind === 'no site' ? 'quiet' : (c.kind || 'quiet');
+        tr.innerHTML = `<td><a></a></td><td></td><td class="when"></td><td><span class="tag"><i class="${kd.cls}"></i><span></span></span><small></small></td>`;
+        const a = $('a', tr); a.textContent = c.domain; a.href = c.aid_page_archived; a.title = c.verified || 'The archived usaid.gov page that linked it';
+        tr.children[1].textContent = anchorText(c.anchor);
+        tr.children[2].textContent = shortDate(c.reregistered_on);
+        $('.tag span', tr).textContent = what(c);
+        $('small', tr).textContent = c.receives_mail ? 'accepts email' : '';
+        rows.append(tr);
+      }
+      const counts = { all: s.cases.length, gambling: k.gambling || 0, spam: k.spam || 0, copy: k.copy || 0,
+        quiet: (k.parked || 0) + (k['no site'] || 0), original: k.original || 0 };
+      $$('#filters button').forEach((b) => {
+        const n = counts[b.dataset.kind];
+        if (b.dataset.kind !== 'all' && n != null) b.textContent = `${b.textContent.replace(/\s\d+$/, '')} ${n}`;
       });
-    };
-    const quiet = s.cases.filter((c) => c.kind === 'parked' || c.kind === 'no site');
-    const original = s.cases.filter((c) => c.kind === 'original');
-    sentence($('#case-quiet'), `For sale, parked or no website (${quiet.length}):`, quiet);
-    sentence($('#case-original'), `The original group again (${original.length}):`, original);
-    const lead = $('#case-lead');
-    if (lead) lead.textContent = `Checked by hand: ${h.checked === h.of ? 'all ' + h.of : h.checked + ' of ' + h.of}. Each domain links to the usaid.gov page that pointed to it.`;
-    // Before anyone types, show what the measurement found for the example domain (no network request).
-    const ex = s.cases.find((c) => c.domain === $('#check-input')?.placeholder);
-    if (ex && out && !out.innerHTML) out.innerHTML = `<span class="soft">Example, from the measurement:</span> ${found(ex, 'measured')} ${next(ex.abuse_email)}`;
+    }
+
+    // before anyone types, what the measurement found for the example domain (no network request)
+    const ex = s.cases.find((c) => c.domain === input?.placeholder);
+    if (ex && out && !out.innerHTML) out.innerHTML = `<span class="soft">Example from the measurement.</span> ${found(ex, 'measured')} ${next(ex.abuse_email)}`;
+
+    // the footer wordmark, drawn with the names of the domains registered again
+    const wm = $('#wordmark');
+    if (wm && window.LapsedAscii) {
+      const draw = () => window.LapsedAscii.wordmark(wm, 'Lapsed', s.cases.map((c) => c.domain).join(' · ') + ' · ', '#f9a3c0');
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+      let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
+    }
   }
   fetch('data/snapshot.json').then((r) => r.json()).then((s) => { snapshot = s; fill(s); }).catch(() => {});
 
-  // ---------- pinned hero reel ----------
-  const hero = $('.hero'), track = $('.reel-track');
-  const frames = track ? track.children.length : 0;
-  function progress(el) {
-    const r = el.getBoundingClientRect();
-    const total = el.offsetHeight - innerHeight;
-    return total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-  }
-  const showcase = $('.showcase'), zoom = $('.zoom-frame');
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      if (innerWidth > 760) {
-        if (hero && track) track.style.setProperty('--step', Math.min(frames - 1, Math.floor(progress(hero) * frames * 0.999)));
-        if (showcase && zoom) {
-          const st = Math.min(2, Math.floor(progress(showcase) * 3 * 0.999));
-          zoom.dataset.stage = st; showcase.dataset.stage = st;
-        }
-      }
-    });
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+  // filters
+  $$('#filters button').forEach((b) => b.addEventListener('click', () => {
+    $$('#filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $$('#case-rows tr').forEach((tr) => { tr.hidden = b.dataset.kind !== 'all' && tr.dataset.kind !== b.dataset.kind; });
+  }));
 
-  // ---------- entrances: heading, then text, then picture ----------
-  const groups = [
-    ['.method', ['.method-title']],
-    ['.cases', ['.cases-title span']],
-  ];
-  // CSS scroll-driven entrances (styles.css: .reveal): the element's own position drives it, so nothing is ever
-  // left hidden, and browsers without scroll timelines simply show the content.
-  for (const [scope, sels] of groups) {
-    const root = $(scope); if (!root) continue;
-    let i = 0;
-    for (const sel of sels) for (const el of $$(sel, root)) { el.classList.add('reveal'); el.style.setProperty('--i', Math.min(i++, 4)); }
+  // ---------- the ASCII before/after ----------
+  const stage = $('#stage'), cv = $('#ascii'), caption = $('#stage-caption');
+  const CAPTIONS = ["<strong>usaid.gov's HIV page, 2024.</strong> It linked to an HIV quality tool on advancingpartners.org.",
+    '<strong>The same link, 12 December 2026:</strong> OLXTOTO, an Indonesian lottery.'];
+  // the lottery's own name and words, set large in its colours (the real screenshot is one click away)
+  function lotteryPicture() {
+    const c = document.createElement('canvas'); c.width = 1600; c.height = 1000;
+    const x = c.getContext('2d'); x.fillStyle = '#08080c'; x.fillRect(0, 0, c.width, c.height);
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = '#ffcf5a'; x.font = '900 330px Impact, "Arial Black", system-ui, sans-serif'; x.fillText('OLXTOTO', 800, 420);
+    x.fillStyle = '#ff5a5a'; x.font = '900 165px Impact, "Arial Black", system-ui, sans-serif'; x.fillText('SITUS TOTO 4D', 800, 735);
+    return c;
   }
-  if (!reduce && 'IntersectionObserver' in window) {
-    const pio = new IntersectionObserver((entries) => {
-      for (const e of entries) e.target.classList.toggle('is-in', e.isIntersecting);
-    }, { threshold: 0.35 });
-    $$('.panel').forEach((p) => pio.observe(p));
+  let st = null, showing = 0;
+  function show(to, animate = true) {
+    showing = to;
+    $$('.toggle [data-to]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.to === to)));
+    $$('#stage img').forEach((im) => im.classList.toggle('on', +im.dataset.pic === to));
+    if (caption) caption.innerHTML = CAPTIONS[to];
+    if (st) { if (animate && !reduce) st.go(to); else st.frame(to); }
   }
-
-  // ---------- proof: one name lit at a time ----------
-  const names = $$('.names .name');
-  if (names.length) {
-    let k = 0; names[0].classList.add('lit');
-    if (!reduce) setInterval(() => { names[k].classList.remove('lit'); k = (k + 1) % names.length; names[k].classList.add('lit'); }, 2000);
+  if (stage && cv && window.LapsedAscii) {
+    st = new window.LapsedAscii.AsciiStage(cv, { cell: 7, ink: '#f9a3c0', origin: [0.45, 0.55] });
+    st.set({ src: 'img/usaid-hiv-square.jpg', mode: 'ink', focus: 0.62 }, { canvas: lotteryPicture(), mode: 'light' }).then(() => {
+      st.frame(0); show(0, false);
+      // the link lapses once, when the picture is first seen
+      const io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(() => show(1), reduce ? 0 : 1600); }
+      }, { threshold: 0.6 });
+      io.observe(stage);
+    }).catch(() => { stage.dataset.real = '1'; show(0, false); });
   }
+  $$('.toggle [data-to]').forEach((b) => b.addEventListener('click', () => show(+b.dataset.to)));
+  const real = $('#real');
+  if (real) real.addEventListener('click', () => {
+    const on = stage.dataset.real !== '1'; stage.dataset.real = on ? '1' : '0'; real.setAttribute('aria-pressed', String(on));
+    $$('#stage img').forEach((im) => im.classList.toggle('on', +im.dataset.pic === showing));
+  });
 
   // ---------- the live check ----------
   const TWO_LEVEL = new Set(['co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'com.au', 'org.au', 'co.ke', 'or.ke', 'ac.ke', 'go.ke',
     'com.ng', 'org.ng', 'gov.ng', 'co.za', 'org.za', 'com.br', 'org.br', 'gov.br', 'co.in', 'org.in', 'com.pk', 'org.pk',
     'co.tz', 'or.tz', 'co.ug', 'or.ug', 'com.gh', 'org.gh', 'com.ph', 'org.ph', 'co.id', 'or.id', 'go.id', 'com.bd', 'org.bd']);
-  function registrable(input) {
-    let host = input.trim().toLowerCase();
+  function registrable(text) {
+    let host = text.trim().toLowerCase();
     try { host = new URL(host.includes('://') ? host : 'http://' + host).hostname; } catch { return null; }
     host = host.replace(/\.$/, '');
     const p = host.split('.');
@@ -154,6 +159,11 @@
     walk(j.entities);
     return /^[^\s@<>"]+@[^\s@<>"]+$/.test(mail) ? mail : '';
   }
+  function registrar(j) {
+    const r = (j.entities || []).find((e) => (e.roles || []).includes('registrar'));
+    const fn = (r?.vcardArray?.[1] || []).find((x) => x[0] === 'fn');
+    return fn ? String(fn[3]) : '';
+  }
   function found(c, how) {
     return `<strong>Lapsed ${how} this one:</strong> linked by usaid.gov since ${shortDate(c.linked_since)}, registered again on ${shortDate(c.reregistered_on)}, now: ${esc(what(c).toLowerCase())}.`;
   }
@@ -162,26 +172,29 @@
   }
   if (form) form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
-    const d = registrable($('#check-input').value);
-    if (!d) { out.textContent = 'That does not look like a link or a domain.'; return; }
+    const d = registrable(input.value);
+    if (!d) { out.textContent = 'That does not look like a link or a web address.'; return; }
     out.textContent = `Asking the registry about ${d}…`;
     const known = snapshot?.cases.find((c) => c.domain === d);
     try {
       const r = await fetch(`https://rdap.org/domain/${encodeURIComponent(d)}`, { headers: { accept: 'application/rdap+json' } });
       if (r.status === 404) {
-        out.innerHTML = `<strong>${d} is not registered.</strong> Anyone can buy it. If it was yours, register it again before someone else does; otherwise, tell whoever published the link.`;
+        out.innerHTML = `<strong>${d} is not registered.</strong> Anyone can take it. If it was yours, register it again before someone else does; otherwise, tell whoever published the link.`;
         return;
       }
       if (!r.ok) throw new Error('rdap ' + r.status);
       const j = await r.json();
-      const ev2 = Object.fromEntries((j.events || []).map((e) => [e.eventAction, (e.eventDate || '').slice(0, 10)]));
-      const reg = ev2.registration, exp = ev2.expiration;
+      const evs = Object.fromEntries((j.events || []).map((e) => [e.eventAction, (e.eventDate || '').slice(0, 10)]));
+      const reg = evs.registration, exp = evs.expiration;
       let msg = `<strong>${d}</strong> was registered on ${reg ? longDate(reg) : 'an unknown date'}`;
       msg += exp ? ` and is paid up until ${longDate(exp)}.` : '.';
       const soon = exp && (new Date(exp) - Date.now()) / 864e5 < 60;
       if (known) msg += ` ${found(known, 'found')} ${next(abuseEmail(j) || known.abuse_email)}`;
       else if (soon) msg += ' It expires within 60 days. If it is yours, renew it for several years.';
       else msg += ' If that date is later than the document you found the link in, the name was registered again since then, perhaps by someone else.';
+      const rec = [['domain', d], ['registration', reg || '—'], ['expiration', exp || '—'], ['registrar', registrar(j) || '—'],
+        ['status', (j.status || []).join(', ') || '—'], ['source', 'RDAP, via rdap.org, asked by this browser just now']];
+      msg += `<code class="record" role="note">${rec.map(([k2, v]) => `<b>${k2.padEnd(13)}</b>${esc(v)}`).join("\n")}</code>`;
       out.innerHTML = msg;
     } catch {
       // Some registries throttle RDAP (the .org registry does). Fall back to DNS, and to Lapsed's own measurement,
@@ -193,7 +206,7 @@
         dns = j.Status === 3 ? 'nxdomain' : j.Status === 0 ? 'ok' : '';
       } catch { /* no DNS answer either */ }
       let msg = 'The registry is not answering this browser right now. ';
-      if (dns === 'nxdomain') msg += `<strong>DNS has no record of ${d}:</strong> it is probably not registered, and anyone could buy it. `;
+      if (dns === 'nxdomain') msg += `<strong>DNS has no record of ${d}:</strong> it is probably not registered, and anyone could take it. `;
       else if (dns === 'ok') msg += `DNS says <strong>${d}</strong> is registered to someone. `;
       if (known) msg += `${found(known, `measured on ${longDate(snapshot.measured_on)}`)} ${next(known.abuse_email)} `;
       msg += `Full record: <a href="https://lookup.icann.org/en/lookup?name=${encodeURIComponent(d)}">ICANN Lookup</a>.`;

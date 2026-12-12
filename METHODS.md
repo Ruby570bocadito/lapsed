@@ -1,0 +1,105 @@
+# Lapsed: method, validation and limits
+
+This document says exactly what Lapsed measures, how, how it was checked, and what it cannot see. Every number comes
+from one saved run: [`data/public/snapshot.json`](data/public/snapshot.json) (generated 2026-12-12 21:31 UTC) and the
+hand checks in [`data/public/verified.json`](data/public/verified.json). Anything not in those files is not claimed.
+
+## The question
+
+Of the outside domains that archived usaid.gov pages linked to, how many have **lapsed** since USAID linked them, and
+what do the ones registered again serve today?
+
+## Definitions
+
+| Term | Meaning in this project |
+|---|---|
+| Outside domain | The registrable domain (ICANN section of the [Public Suffix List](https://publicsuffix.org/), private section excluded) of a link on an archived usaid.gov page, excluding the Tranco top 100,000 and the official TLDs .gov, .mil, .edu, .int |
+| Linked since | The earliest Common Crawl capture, among the crawls read, of a usaid.gov page linking the domain |
+| Registered again | The registry's RDAP `registration` event is later than "linked since". A registration date only changes when the old registration ends (the domain is deleted) and the name is registered anew, so this means the old registration lapsed. It does **not** say who holds the name now |
+| Free | The registry answers that the domain is not registered (RDAP 404, or WHOIS "not found" for .org) |
+| Lapsed | Registered again or free |
+| Checkable | The registry answered (RDAP, or WHOIS port 43 for .org, whose RDAP service throttles bulk queries) |
+| Renewal due | Still registered to someone, with an expiration date within 60 days of the measurement (or already in the grace period) |
+| Hand check | A person opened the domain on 12 December 2026 (homepage followed through every redirect with a browser user agent, DNS records, the registrar of record, and an archived copy from before the link) and wrote what it serves |
+
+## Pipeline
+
+```
+Common Crawl CDX index (9 crawls, CC-MAIN-2024-10 … CC-MAIN-2025-05)
+  → WARC byte ranges of 4,419 usaid.gov pages selected (4,364 read)
+  → every outbound link → registrable domain (PSL, ICANN section)
+  → filter: Tranco top 100k; .gov .mil .edu .int        → 921 candidate domains
+  → RDAP at each registry, found through the IANA bootstrap; one paced queue per registry;
+    WHOIS port 43 for .org                               → 820 checkable, 101 not
+  → status: registered / registered again / free / renewal due
+  → today's homepage (one request, labels) + MX records (DNS over HTTPS)
+  → hand check of every domain registered again          → verified.json
+  → public snapshot (counts, domains already taken) | private watchlist (free and renewal due)
+```
+
+Run it: `python -m lapsed scan`, then `python -m lapsed verify` to merge the hand checks. Python 3.10+, standard library
+only, no keys. Tests: `python -m unittest discover -s tests`.
+
+## Results (12 December 2026)
+
+| | |
+|---|---|
+| Archived usaid.gov pages read | 4,364 of 4,419 selected |
+| Outside domains linked | 921 |
+| Checkable | 820 (101 country domains have no public RDAP service) |
+| Lapsed | 50 = 34 registered again + 16 free: **6.1 %**, 95 % Wilson interval 4.7–7.9 % (about 1 in 16) |
+| Renewal due within 60 days | 84 |
+
+**Sensitivity to the 101 that could not be checked:** if none of them had lapsed, the share of all 921 would be 5.4 %;
+if all had, 16.4 %. The 6.1 % is the share of the checkable ones.
+
+## Validation
+
+1. **Every domain registered again was checked by hand (34 of 34, not a sample).** Found: 9 serve gambling; 6 serve
+   spam, piracy or unrelated redirects; 3 show a copy of the old site, holder unknown; 13 are for sale, parked or show
+   no working website; 3 look like the original group again (internetca.info, womeninenergy.or.tz, atiprogram.com).
+   The last three are why the public wording is "registered again", never "changed hands".
+2. **The earlier registration is confirmed by the archive for 33 of 34:** the Internet Archive holds a working page of
+   the old site from before the new registration date. The exception, internetca.info, is one of the original groups.
+3. **The free domains were real sites, not typos:** 15 of 16 have a working homepage in the archive from before the link
+   date.
+4. **The automatic labels against the hand check:** the automatic "gambling" label was right for 8 of the 9 gambling
+   sites; it missed one that reaches a lottery only after several redirects (stoppingassuccess.org), and it marked one
+   game top-up shop as gambling (jordankmportal.com). Pages with no automatic label held 3 copies of the old site, 3
+   original groups and 4 spam sites: the hand check is what makes the breakdown publishable.
+5. **Corrections found during the checks are kept in the history:** a "travel blog" that turned out to be a lottery
+   behind redirects, and a "no website" that redirects to an unrelated Russian site (see the repository's commits).
+
+## What this method cannot see
+
+- **It is a floor.** "Linked since" is the first crawl read that shows the link (February 2024 at the earliest). A
+  domain caught before that date has a registration date earlier than "linked since" and is not counted.
+- **A domain sold without lapsing keeps its old registration date** (a transfer is not a new registration), so it is
+  invisible here.
+- **Pages Common Crawl never archived,** and links that sat only in PDFs or printed material.
+- **Who holds a domain.** Registrant data is redacted in RDAP; the hand check says what a domain serves and which
+  registrar caught it, not who paid.
+- **Traffic and email.** It sees that 7 of the domains registered again (not counting the original groups) accept email
+  (MX records), not what mail arrives or who clicks the links.
+- **Time.** Sites change; each label is what was seen on 12 December 2026.
+
+## Ethics and disclosure
+
+- Passive only: public archives, DNS over HTTPS, each registry's RDAP record, and one normal request to each public
+  homepage. Nothing was registered, bought, logged into or scanned.
+- **Free domains and domains with a renewal due are never published.** They stay in a private, git-ignored watchlist
+  with alert drafts for whoever can still renew them. Anyone could find them with the same public data; keeping the
+  list private is a policy, not a lock.
+- Alert drafts and abuse-report drafts (to the registrar of each domain already taken over) are written but **not sent**:
+  sending is a human decision, with the evidence attached.
+- Screenshots of gambling sites are cropped to text; uncropped captures are not in the repository.
+- Corrections and requests for review: [open an issue](https://github.com/Ruby570bocadito/lapsed/issues). Each
+  correction goes into `verified.json` with a note.
+
+## Sources for the context
+
+- USAID's closure on 1 July 2025: [NPR, 1 July 2025](https://www.npr.org/2025/07/01/nx-s1-5451372/usaid-officially-shuts-down-and-merges-remaining-operations-with-state-department).
+- Gambling sites buying expired domains: [Backlinking.com audit, reported by Casino.org](https://www.casino.org/news/report-offshore-gambling-sites-spent-millions-expired-domains/);
+  [Infoblox, reported by The Hacker News](https://thehackernews.com/2026/08/hackers-spend-nearly-7-million-on.html).
+- Google's "expired domain abuse" policy: [Google Search spam policies](https://developers.google.com/search/docs/essentials/spam-policies#expired-domains).
+- Old domains still receiving email and logins: [Truffle Security's finding, TechCrunch, January 2025](https://techcrunch.com/2025/01/19/employees-of-failed-startups-are-at-special-risk-of-stolen-personal-data-through-old-google-logins).
