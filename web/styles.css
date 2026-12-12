@@ -116,12 +116,15 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
 .timeline p { font-size: var(--s-17); }
 
 /* ---------- one link, followed ---------- */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem var(--gap); }
 .steps li { display: grid; gap: 0.75rem; align-content: start; }
-.steps figure { aspect-ratio: 4 / 3; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.steps figure { aspect-ratio: 16 / 9; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.card-fig { display: grid; align-items: center; }
+.regcard { margin: 0; padding: clamp(1rem, 2.5vw, 2rem); font: var(--s-17)/1.7 var(--font-mono); color: var(--text); white-space: pre; overflow-x: auto; }
+.regcard b { color: var(--gamble); font-weight: 400; }
 .steps figure img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .steps h3 { font-size: var(--s-26); }
-.steps p { font-size: var(--s-15); line-height: 1.5; }
+.steps p { font-size: var(--s-17); line-height: 1.5; max-width: 52ch; }
 .steps-after { margin-top: 2rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
 .steps-after p { grid-column: 1 / span 8; font-size: var(--s-17); max-width: 68ch; }
 
@@ -159,6 +162,10 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
 .record b { color: var(--ink); font-weight: 400; }
 .check-side { grid-column: 8 / -1; display: grid; gap: 1rem; }
 .check-side p { font-size: var(--s-17); }
+.todo { display: grid; gap: 0.75rem; counter-reset: todo; }
+.todo li { position: relative; padding-left: 2rem; font-size: var(--s-17); }
+.todo li::before { counter-increment: todo; content: counter(todo); position: absolute; left: 0; top: 0.1rem; width: 1.4rem; height: 1.4rem; border-radius: 3px; background: var(--surface-2); color: var(--ink); font: 500 var(--s-13)/1.4rem var(--font-text); text-align: center; }
+.todo strong { color: var(--ink); font-weight: 500; }
 
 /* ---------- all 34 ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
@@ -239,7 +246,8 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
 @media (max-width: 1000px) {
   .hero-copy, .hero-figure { grid-column: 1 / -1; }
   .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .timeline, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
   .section-head h2, .section-head p { grid-column: 1 / -1; }
   .check, .check-side, .pipe, .limits, .would h3, .would ul, .before h3, .before ul { grid-column: 1 / -1; }
   .three { grid-template-columns: minmax(0, 1fr); }
@@ -252,6 +260,7 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
   .funnel td { padding: 0.9rem 1rem; font-size: var(--s-17); }
   .funnel td.n { width: 40%; font-size: var(--s-34); }
   .pipe { font-size: 0.75rem; }
+  .regcard { font-size: var(--s-13); }
   .cases thead { display: none; }
   .cases tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
   .cases td { border: 0; padding: 0.15rem 0; }
@@ -268,12 +277,8 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
   * { transition-duration: 1ms !important; }
 }
 
-/* scroll-driven entrances: they start at a quarter of their opacity, so nothing is ever blank */
-@keyframes rise { from { opacity: 0.25; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .section-head, .timeline li, .steps li, .keys > div, .three li, .funnel tr, .faq details {
-      animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%;
-    }
-  }
-}
+/* entrances: added when an element first comes into view; they start at a quarter of their opacity and always end
+   fully visible, so nothing is ever blank and screenshots show the final state */
+.js .rise { opacity: 0.25; transform: translateY(14px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+.js .rise.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rise { opacity: 1; transform: none; transition: none; } }

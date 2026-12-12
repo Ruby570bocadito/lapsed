@@ -20,7 +20,7 @@ what do the ones registered again serve today?
 | Lapsed | Registered again or free |
 | Checkable | The registry answered (RDAP, or WHOIS port 43 for .org, whose RDAP service throttles bulk queries) |
 | Renewal due | Still registered to someone, with an expiration date within 60 days of the measurement (or already in the grace period) |
-| Hand check | A person opened the domain on 12 December 2026 (homepage followed through every redirect with a browser user agent, DNS records, the registrar of record, and an archived copy from before the link) and wrote what it serves |
+| Individual check | Each domain was opened on 12 December 2026 (homepage followed through every redirect with a browser user agent, DNS records, the registrar of record, and an archived copy from before the link) and a note says what it serves. The checks were done by an AI assistant (Claude) working for the author; every note is public in `verified.json` and the evidence can be re-collected by anyone |
 
 ## Pipeline
 
@@ -33,7 +33,7 @@ Common Crawl CDX index (9 crawls, CC-MAIN-2024-10 … CC-MAIN-2025-05)
     WHOIS port 43 for .org                               → 820 checkable, 101 not
   → status: registered / registered again / free / renewal due
   → today's homepage (one request, labels) + MX records (DNS over HTTPS)
-  → hand check of every domain registered again          → verified.json
+  → individual check of every domain registered again    → verified.json
   → public snapshot (counts, domains already taken) | private watchlist (free and renewal due)
 ```
 
@@ -55,19 +55,25 @@ if all had, 16.4 %. The 6.1 % is the share of the checkable ones.
 
 ## Validation
 
-1. **Every domain registered again was checked by hand (34 of 34, not a sample).** Found: 9 serve gambling; 6 serve
-   spam, piracy or unrelated redirects; 3 show a copy of the old site, holder unknown; 13 are for sale, parked or show
-   no working website; 3 look like the original group again (internetca.info, womeninenergy.or.tz, atiprogram.com).
-   The last three are why the public wording is "registered again", never "changed hands".
+1. **Every domain registered again was checked one by one (34 of 34, not a sample).** Found: 9 serve gambling; 6 serve
+   spam, piracy or unrelated redirects; 4 show a copy of the old site, holder unknown (one with a link to a betting
+   site woven into the copied text); 13 are for sale, parked or show no working website; 2 look like the original group
+   again (internetca.info, womeninenergy.or.tz). Those two are why the public wording is "registered again", never
+   "changed hands".
 2. **The earlier registration is confirmed by the archive for 33 of 34:** the Internet Archive holds a working page of
    the old site from before the new registration date. The exception, internetca.info, is one of the original groups.
 3. **The free domains were real sites, not typos:** 15 of 16 have a working homepage in the archive from before the link
    date.
-4. **The automatic labels against the hand check:** the automatic "gambling" label was right for 8 of the 9 gambling
+4. **The automatic labels against the individual check:** the automatic "gambling" label was right for 8 of the 9 gambling
    sites; it missed one that reaches a lottery only after several redirects (stoppingassuccess.org), and it marked one
-   game top-up shop as gambling (jordankmportal.com). Pages with no automatic label held 3 copies of the old site, 3
-   original groups and 4 spam sites: the hand check is what makes the breakdown publishable.
-5. **Corrections found during the checks are kept in the history:** a "travel blog" that turned out to be a lottery
+   game top-up shop as gambling (jordankmportal.com). Pages with no automatic label held 4 copies of the old site, 2
+   original groups and 4 spam sites: the individual check is what makes the breakdown publishable.
+5. **A second, independent review agreed on 33 of 34.** A separate AI model was given only the evidence
+   ([`data/public/review_evidence.json`](data/public/review_evidence.json)) and the category definitions, without the
+   first labels ([`second_review.json`](data/public/second_review.json)). The one disagreement was right: atiprogram.com,
+   first read as the original program's site, carries a link to the 1xbet betting site woven into its copied text. It is
+   now counted as a copy. Both reviews are AI-assisted; the evidence is public so a person can repeat them.
+6. **Corrections found during the checks are kept in the history:** a "travel blog" that turned out to be a lottery
    behind redirects, and a "no website" that redirects to an unrelated Russian site (see the repository's commits).
 
 ## What this method cannot see
@@ -77,7 +83,7 @@ if all had, 16.4 %. The 6.1 % is the share of the checkable ones.
 - **A domain sold without lapsing keeps its old registration date** (a transfer is not a new registration), so it is
   invisible here.
 - **Pages Common Crawl never archived,** and links that sat only in PDFs or printed material.
-- **Who holds a domain.** Registrant data is redacted in RDAP; the hand check says what a domain serves and which
+- **Who holds a domain.** Registrant data is redacted in RDAP; the individual check says what a domain serves and which
   registrar caught it, not who paid.
 - **Traffic and email.** It sees that 7 of the domains registered again (not counting the original groups) accept email
   (MX records), not what mail arrives or who clicks the links.

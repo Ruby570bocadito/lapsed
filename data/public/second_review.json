@@ -1,0 +1,51 @@
+{
+ "what": "A second, independent review of the 34 domains registered again: a separate AI model (Claude) was given only the evidence in review_evidence.json (homepage after every redirect, DNS, registrar, archived copy) and the six category definitions, without the first labels, and classified each domain.",
+ "date": "2026-12-13",
+ "labels": {
+  "advancingpartners.org": "gambling",
+  "azecovid19.org": "gambling",
+  "digitalinvestmentprinciples.org": "gambling",
+  "trueeswatini.com": "gambling",
+  "usaidrdw.org": "gambling",
+  "marketlinks.org": "gambling",
+  "nigeriasolarcapitalpartners.com": "gambling",
+  "stoppingassuccess.org": "gambling",
+  "vayotsdzorwineroute.com": "gambling",
+  "africa-rising.net": "spam",
+  "creda.in": "spam",
+  "ewmi-cgp.org": "spam",
+  "jordankmportal.com": "spam",
+  "usaidwildlifeasia.org": "spam",
+  "womenconnectindia.com": "spam",
+  "civicspace.tech": "copy",
+  "digitalfrontiersdai.com": "copy",
+  "unepdtu.org": "copy",
+  "afgdiasporahub.com": "parked",
+  "devergy.com": "parked",
+  "ghstar.org": "no site",
+  "savinglivesatbirth.net": "no site",
+  "tbcare2.org": "no site",
+  "afcorpinvestments.com": "no site",
+  "astae.net": "no site",
+  "gvepinternational.org": "no site",
+  "janathakshan.com": "no site",
+  "oshcity.kg": "no site",
+  "sovinfra.com": "no site",
+  "startpathempodera.com": "no site",
+  "wadi-mea.com": "no site",
+  "atiprogram.com": "copy",
+  "internetca.info": "original",
+  "womeninenergy.or.tz": "original"
+ },
+ "agreed_with_first_labels": 33,
+ "of": 34,
+ "disagreements": [
+  {
+   "domain": "atiprogram.com",
+   "first": "original",
+   "second": "copy",
+   "resolution": "The second review was right: a link to the 1xbet betting site had been woven into the copied text. Corrected in verified.json."
+  }
+ ],
+ "text": "A second, independent review (another AI model, given the same evidence without the first labels) agreed on 33 of 34; the one disagreement was right and is corrected."
+}

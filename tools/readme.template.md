@@ -26,13 +26,13 @@ people still send. Gambling and spam sites are catching some of them.
 | Archived usaid.gov pages read | **{{PAGES}}** (Common Crawl, February 2024 to January 2025) |
 | Outside domains they link to | **{{DOMAINS}}** (leaving out the 100,000 most visited sites and .gov, .mil, .edu, .int) |
 | Checkable with the registry (RDAP) | {{CHECKABLE}} |
-| **Registered again after usaid.gov linked them** | **{{REREG}}** (all {{CHECKED}} checked by hand, below) |
+| **Registered again after usaid.gov linked them** | **{{REREG}}** (all {{CHECKED}} checked one by one, below) |
 | **Free for anyone to register today** (kept private) | **{{FREE}}** |
 | Lapsed share (registered again or free) | **{{PCT}} %**: {{LAPSED_K}} of {{CHECKABLE}} checkable domains, 95 % interval {{CI_LO}}–{{CI_HI}} % (Wilson) |
 | Reach their renewal date within 60 days (kept private) | {{RENEWAL}} |
 
 A new registration date only says that the old registration ended and the name was registered again. So every one
-of the {{REREG}} was checked by hand on the measurement day: what it serves, which registrar caught it, and whether it
+of the {{REREG}} was checked one by one on the measurement day (by an AI assistant, Claude, with every note public): what it serves, which registrar caught it, and whether it
 copies the old site. {{BAD}} now serve gambling, spam, piracy or unrelated redirects ({{GAMBLING}} of them gambling); {{COPY}} show a copy
 of the old site; {{QUIET}} are for sale, parked or show nothing; {{ORIGINAL}} look like the original group again.
 
@@ -79,7 +79,7 @@ Five steps, all passive (public archives, DNS, the registries' RDAP records and 
 2. **Follow** every outbound link and keep the registrable domain (ICANN section of the Public Suffix List).
 3. **Ask** each domain's registry through RDAP when it was registered. A registration date later than the first time
    usaid.gov linked the domain means the old registration ended and the name was registered again.
-4. **Look** at today's homepage like any visitor and label what it serves; then **check by hand** every domain
+4. **Look** at today's homepage like any visitor and label what it serves; then **check one by one** every domain
    registered again (`python -m lapsed verify` merges the notes in `data/public/verified.json`).
 5. **Warn**: free domains and domains close to renewal go into a private watchlist with alert drafts; abuse reports are
    drafted for the registrars of the domains already taken over. Nothing is sent automatically.
@@ -99,14 +99,15 @@ Common Crawl (CDX + WARC) ──► outbound links ──► registrable domain 
 - Every number above comes from one run of `python -m lapsed scan`, saved as
   [`data/public/snapshot.json`](data/public/snapshot.json) ({{GENERATED}}).
 - "Registered again" is a fact from the registry record, not a judgement: the old registration ended. It does not say
-  who holds the name now; the hand check does, and three of the {{REREG}} look like the original group.
+  who holds the name now; the individual check does, and {{ORIGINAL}} of the {{REREG}} look like the original group.
 - The share is a sample with a 95 % Wilson interval, not a census of every USAID link.
 - It is a floor: "linked since" is the first crawl that shows the link (February 2024 at the earliest), so a domain
   caught before that date is not counted.
-- Validation: all {{REREG}} domains registered again were checked by hand; for 33 of them the Internet Archive holds a
+- Validation: all {{REREG}} domains registered again were checked one by one; for 33 of them the Internet Archive holds a
   working page of the old site from before the new registration date; 15 of the 16 free domains had a working
   homepage in the archive (they are not typos). The automatic "gambling" label was right for 8 of 9 and flagged one
-  game top-up shop. Details, definitions and sensitivity in [**METHODS.md**](METHODS.md).
+  game top-up shop. A second, independent review (another AI model, blind to the first labels) agreed on 33 of 34;
+  the one disagreement was right and is corrected. Details, definitions and sensitivity in [**METHODS.md**](METHODS.md).
 
 ## Limits we know about
 

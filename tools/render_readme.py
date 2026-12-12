@@ -17,7 +17,7 @@ def long_date(iso: str) -> str:
 
 esc = lambda x: x.replace("|", "\\|").replace("\n", " ").strip()  # noqa: E731
 loud = [c for c in snap["cases"] if c.get("kind") in ("gambling", "spam", "copy")]
-rows = ["| Domain | Linked from usaid.gov as | Registered again | What it serves now (checked by hand) |", "|---|---|---|---|"]
+rows = ["| Domain | Linked from usaid.gov as | Registered again | What it serves now (checked one by one) |", "|---|---|---|---|"]
 for c in loud:
     now = c["label"] + ("; receives email" if c.get("receives_mail") else "")
     rows.append(f"| `{c['domain']}` | [{esc(c['anchor'] or 'link')}]({c['aid_page_archived']}) | {c['reregistered_on']} | {now} |")
@@ -35,7 +35,7 @@ no, original = sentence(("original",))
 unchecked = [c["domain"] for c in snap["cases"] if not c.get("kind")]
 cases = ("\n".join(rows) + f"\n\n**For sale, parked or no website ({nq}):** {quiet}.\n\n"
          f"**The original group again ({no}):** {original}."
-         + (f"\n\nNot checked by hand yet: {', '.join(unchecked)}." if unchecked else "")
+         + (f"\n\nNot checked yet: {', '.join(unchecked)}." if unchecked else "")
          + "\n\nEach note, with what was seen and when, is in [`data/public/verified.json`](data/public/verified.json).")
 h = snap.get("hand_check", {"checked": 0, "of": len(snap["cases"]), "by_kind": {}})
 k = h["by_kind"]

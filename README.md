@@ -26,17 +26,17 @@ people still send. Gambling and spam sites are catching some of them.
 | Archived usaid.gov pages read | **4,364** (Common Crawl, February 2024 to January 2025) |
 | Outside domains they link to | **921** (leaving out the 100,000 most visited sites and .gov, .mil, .edu, .int) |
 | Checkable with the registry (RDAP) | 820 |
-| **Registered again after usaid.gov linked them** | **34** (all 34 checked by hand, below) |
+| **Registered again after usaid.gov linked them** | **34** (all 34 checked one by one, below) |
 | **Free for anyone to register today** (kept private) | **16** |
 | Lapsed share (registered again or free) | **6.1 %**: 50 of 820 checkable domains, 95 % interval 4.7–7.9 % (Wilson) |
 | Reach their renewal date within 60 days (kept private) | 84 |
 
 A new registration date only says that the old registration ended and the name was registered again. So every one
-of the 34 was checked by hand on the measurement day: what it serves, which registrar caught it, and whether it
-copies the old site. 15 now serve gambling, spam, piracy or unrelated redirects (9 of them gambling); 3 show a copy
-of the old site; 13 are for sale, parked or show nothing; 3 look like the original group again.
+of the 34 was checked one by one on the measurement day (by an AI assistant, Claude, with every note public): what it serves, which registrar caught it, and whether it
+copies the old site. 15 now serve gambling, spam, piracy or unrelated redirects (9 of them gambling); 4 show a copy
+of the old site; 13 are for sale, parked or show nothing; 2 look like the original group again.
 
-| Domain | Linked from usaid.gov as | Registered again | What it serves now (checked by hand) |
+| Domain | Linked from usaid.gov as | Registered again | What it serves now (checked one by one) |
 |---|---|---|---|
 | `advancingpartners.org` | [Family Planning/HIV Integration: Important Contributions to the Global HIV Goals](https://web.archive.org/web/20240419/https://www.usaid.gov/global-health/health-areas/hiv-and-aids/what-we-do/family-planning-and-hiv) | 2026-06-13 | Lottery |
 | `azecovid19.org` | [https://azecovid19.org](https://web.archive.org/web/20241202/https://www.usaid.gov/azerbaijan/news/azerbaijani-doctor-returns-her-home-country-help-fight-covid-19) | 2026-09-16 | Bookmaker |
@@ -53,13 +53,14 @@ of the old site; 13 are for sale, parked or show nothing; 3 look like the origin
 | `jordankmportal.com` | [https://jordankmportal.com/](https://web.archive.org/web/20250118/https://www.usaid.gov/Jordan) | 2025-06-05 | Game top-up shop |
 | `usaidwildlifeasia.org` | [Research on Consumer Demand for Ivory and Tiger Products in Thailand](https://web.archive.org/web/20241102/https://www.usaid.gov/asia-regional/press-releases/jul-21-2021-usaid-engages-100-buddhist-leaders-counter-spiritual) | 2025-12-19 | Unrelated blog; receives email |
 | `womenconnectindia.com` | [www.womenconnectindia.com](https://web.archive.org/web/20240809/https://www.usaid.gov/india/press-releases/may-24-2023-reliance-foundation-usaid-announce-winners-womenconnect-challenge-india-round-two-close-gender-digital-divide) | 2025-12-29 | Redirect |
+| `atiprogram.com` | [atiprogram.com](https://web.archive.org/web/20240809/https://www.usaid.gov/prosperafrica) | 2026-07-24 | Copy, with a betting link |
 | `civicspace.tech` | [CivicSpace.Tech](https://web.archive.org/web/20241214/https://www.usaid.gov/democracy/technical-publications) | 2026-11-23 | Copy of old site |
 | `digitalfrontiersdai.com` | [newsletter landing page](https://web.archive.org/web/20240414/https://www.usaid.gov/innovation/competitions/equitable-ai-challenge) | 2026-09-03 | Copy of old site |
 | `unepdtu.org` | [cluster approach](https://web.archive.org/web/20241106/https://www.usaid.gov/energy/mini-grids/ownership/models) | 2025-09-14 | Copy of old site |
 
 **For sale, parked or no website (13):** `afgdiasporahub.com` (for sale), `devergy.com` (parked, receives email), `ghstar.org`, `savinglivesatbirth.net`, `tbcare2.org` (receives email), `afcorpinvestments.com` (receives email), `astae.net`, `gvepinternational.org`, `janathakshan.com`, `oshcity.kg`, `sovinfra.com`, `startpathempodera.com`, `wadi-mea.com`.
 
-**The original group again (3):** `atiprogram.com`, `internetca.info`, `womeninenergy.or.tz` (receives email).
+**The original group again (2):** `internetca.info`, `womeninenergy.or.tz` (receives email).
 
 Each note, with what was seen and when, is in [`data/public/verified.json`](data/public/verified.json).
 
@@ -104,7 +105,7 @@ Five steps, all passive (public archives, DNS, the registries' RDAP records and 
 2. **Follow** every outbound link and keep the registrable domain (ICANN section of the Public Suffix List).
 3. **Ask** each domain's registry through RDAP when it was registered. A registration date later than the first time
    usaid.gov linked the domain means the old registration ended and the name was registered again.
-4. **Look** at today's homepage like any visitor and label what it serves; then **check by hand** every domain
+4. **Look** at today's homepage like any visitor and label what it serves; then **check one by one** every domain
    registered again (`python -m lapsed verify` merges the notes in `data/public/verified.json`).
 5. **Warn**: free domains and domains close to renewal go into a private watchlist with alert drafts; abuse reports are
    drafted for the registrars of the domains already taken over. Nothing is sent automatically.
@@ -124,14 +125,15 @@ Common Crawl (CDX + WARC) ──► outbound links ──► registrable domain 
 - Every number above comes from one run of `python -m lapsed scan`, saved as
   [`data/public/snapshot.json`](data/public/snapshot.json) (2026-12-12T21:31:58+00:00).
 - "Registered again" is a fact from the registry record, not a judgement: the old registration ended. It does not say
-  who holds the name now; the hand check does, and three of the 34 look like the original group.
+  who holds the name now; the individual check does, and 2 of the 34 look like the original group.
 - The share is a sample with a 95 % Wilson interval, not a census of every USAID link.
 - It is a floor: "linked since" is the first crawl that shows the link (February 2024 at the earliest), so a domain
   caught before that date is not counted.
-- Validation: all 34 domains registered again were checked by hand; for 33 of them the Internet Archive holds a
+- Validation: all 34 domains registered again were checked one by one; for 33 of them the Internet Archive holds a
   working page of the old site from before the new registration date; 15 of the 16 free domains had a working
   homepage in the archive (they are not typos). The automatic "gambling" label was right for 8 of 9 and flagged one
-  game top-up shop. Details, definitions and sensitivity in [**METHODS.md**](METHODS.md).
+  game top-up shop. A second, independent review (another AI model, blind to the first labels) agreed on 33 of 34;
+  the one disagreement was right and is corrected. Details, definitions and sensitivity in [**METHODS.md**](METHODS.md).
 
 ## Limits we know about
 

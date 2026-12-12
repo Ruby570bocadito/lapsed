@@ -147,9 +147,15 @@ def main() -> None:
         snap = Path(args.out) / "public" / "snapshot.json"
         public = apply_verified(json.loads(snap.read_text(encoding="utf-8")),
                                 json.loads((Path(args.out) / "public" / "verified.json").read_text(encoding="utf-8")))
+        second = Path(args.out) / "public" / "second_review.json"
+        if second.exists():  # an independent second review of the same evidence, with its agreement
+            sr = json.loads(second.read_text(encoding="utf-8"))
+            now = sum(sr["labels"].get(c["domain"]) == c["kind"] for c in public["cases"])
+            public["second_review"] = {"agreed_with_first_labels": sr["agreed_with_first_labels"], "of": sr["of"],
+                                       "agrees_now": now, "text": sr["text"]}
         snap.write_text(json.dumps(public, ensure_ascii=False, indent=1), encoding="utf-8")
         h = public["hand_check"]
-        log(f"checked by hand: {h['checked']} of {h['of']}; " + ", ".join(f"{k} {n}" for k, n in h["by_kind"].items()))
+        log(f"checked one by one: {h['checked']} of {h['of']}; " + ", ".join(f"{k} {n}" for k, n in h["by_kind"].items()))
 
 
 if __name__ == "__main__":

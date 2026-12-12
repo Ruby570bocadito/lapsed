@@ -68,7 +68,7 @@
     ]
    },
    "receives_mail": false,
-   "verified": "Linked from usaid.gov's HIV page as the 'Family Planning/HIV Integration Quality Assurance Tool'. Re-registered 2026-06-13; now an Indonesian lottery/gambling site (OLXTOTO). Checked by hand on 2026-12-12.",
+   "verified": "Linked from usaid.gov's HIV page as the 'Family Planning/HIV Integration Quality Assurance Tool'. Re-registered 2026-06-13; now an Indonesian lottery/gambling site (OLXTOTO). Checked one by one on 2026-12-12.",
    "kind": "gambling",
    "label": "Lottery"
   },
@@ -92,7 +92,7 @@
     ]
    },
    "receives_mail": false,
-   "verified": "A COVID-19 site for Azerbaijan linked from usaid.gov. Registered again on 2026-09-16; now promotes Pin-Up bookmakers. Checked by hand on 2026-12-12.",
+   "verified": "A COVID-19 site for Azerbaijan linked from usaid.gov. Registered again on 2026-09-16; now promotes Pin-Up bookmakers. Checked one by one on 2026-12-12.",
    "kind": "gambling",
    "label": "Bookmaker"
   },
@@ -116,7 +116,7 @@
     ]
    },
    "receives_mail": false,
-   "verified": "Linked from usaid.gov/cii/digital-health as the 'Principles of Donor Alignment for Digital Health'. Re-registered 2026-06-13; now promotes casinos outside Germany's self-exclusion register (OASIS). Checked by hand on 2026-12-12.",
+   "verified": "Linked from usaid.gov/cii/digital-health as the 'Principles of Donor Alignment for Digital Health'. Re-registered 2026-06-13; now promotes casinos outside Germany's self-exclusion register (OASIS). Checked one by one on 2026-12-12.",
    "kind": "gambling",
    "label": "Casinos"
   },
@@ -142,7 +142,7 @@
     ]
    },
    "receives_mail": true,
-   "verified": "Linked from usaid.gov as a service that 'provides STI education and scheduling' in Eswatini. Registered again on 2026-03-08; now an Indonesian slot-gambling page (JOHORTOTO). Receives email. Checked by hand on 2026-12-12.",
+   "verified": "Linked from usaid.gov as a service that 'provides STI education and scheduling' in Eswatini. Registered again on 2026-03-08; now an Indonesian slot-gambling page (JOHORTOTO). Receives email. Checked one by one on 2026-12-12.",
    "kind": "gambling",
    "label": "Slots"
   },
@@ -168,7 +168,7 @@
     ]
    },
    "receives_mail": false,
-   "verified": "Domain with 'usaid' in its name, linked from a USAID Asia press release. Re-registered 2026-03-26; now an Indonesian slot-gambling page (OMPONG188). Checked by hand on 2026-12-12.",
+   "verified": "Domain with 'usaid' in its name, linked from a USAID Asia press release. Re-registered 2026-03-26; now an Indonesian slot-gambling page (OMPONG188). Checked one by one on 2026-12-12.",
    "kind": "gambling",
    "label": "Slots"
   },
@@ -193,7 +193,7 @@
     ]
    },
    "receives_mail": true,
-   "verified": "MarketLinks, linked from usaid.gov. Registered again on 2025-09-24; now 'Best Crypto Casinos (2026)'. Checked by hand on 2026-12-12.",
+   "verified": "MarketLinks, linked from usaid.gov. Registered again on 2025-09-24; now 'Best Crypto Casinos (2026)'. Checked one by one on 2026-12-12.",
    "kind": "gambling",
    "label": "Crypto casinos"
   },
@@ -217,7 +217,7 @@
     ]
    },
    "receives_mail": false,
-   "verified": "Linked from USAID's Power Africa private-sector page. Re-registered 2026-06-29; now a Chinese online slots platform ('PG'). Checked by hand on 2026-12-12.",
+   "verified": "Linked from USAID's Power Africa private-sector page. Re-registered 2026-06-29; now a Chinese online slots platform ('PG'). Checked one by one on 2026-12-12.",
    "kind": "gambling",
    "label": "Slots"
   },
@@ -239,7 +239,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Stopping As Success+, USAID-funded research on locally led development. Registered again on 2025-11-24; it now redirects, through several hops, to an Indonesian online lottery site (togel). Checked by hand on 2026-12-12.",
+   "verified": "Stopping As Success+, USAID-funded research on locally led development. Registered again on 2025-11-24; it now redirects, through several hops, to an Indonesian online lottery site (togel). Checked one by one on 2026-12-12.",
    "kind": "gambling",
    "label": "Lottery"
   },
@@ -263,7 +263,7 @@
     ]
    },
    "receives_mail": false,
-   "verified": "The Vayots Dzor wine route in Armenia, linked from USAID Armenia's program updates. Registered again on 2025-05-02; now 'Pin Up Casino Bangladesh'. Checked by hand on 2026-12-12.",
+   "verified": "The Vayots Dzor wine route in Armenia, linked from USAID Armenia's program updates. Registered again on 2025-05-02; now 'Pin Up Casino Bangladesh'. Checked one by one on 2026-12-12.",
    "kind": "gambling",
    "label": "Casino"
   },
@@ -287,7 +287,7 @@
     ]
    },
    "receives_mail": true,
-   "verified": "Africa RISING (agricultural research program) linked from usaid.gov. Registered again on 2025-06-03; now redirects to a pirated PC games site (Ocean of Games). Receives email. Checked by hand on 2026-12-12.",
+   "verified": "Africa RISING (agricultural research program) linked from usaid.gov. Registered again on 2025-06-03; now redirects to a pirated PC games site (Ocean of Games). Receives email. Checked one by one on 2026-12-12.",
    "kind": "spam",
    "label": "Piracy"
   },
@@ -309,7 +309,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Linked as the Chhattisgarh Renewable Energy Development Agency, a state agency in India. Registered again on 2026-08-31; now an unofficial 'sarkari result' government-jobs site. Checked by hand on 2026-12-12.",
+   "verified": "Linked as the Chhattisgarh Renewable Energy Development Agency, a state agency in India. Registered again on 2026-08-31; now an unofficial 'sarkari result' government-jobs site. Checked one by one on 2026-12-12.",
    "kind": "spam",
    "label": "Exam-results site"
   },
@@ -331,7 +331,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "East-West Management Institute's Collaborative Governance Program in Kyrgyzstan. Registered again on 2025-01-12; now a generic blog carrying links to unrelated Indonesian businesses. Checked by hand on 2026-12-12.",
+   "verified": "East-West Management Institute's Collaborative Governance Program in Kyrgyzstan. Registered again on 2025-01-12; now a generic blog carrying links to unrelated Indonesian businesses. Checked one by one on 2026-12-12.",
    "kind": "spam",
    "label": "Unrelated blog"
   },
@@ -355,7 +355,7 @@
     ]
    },
    "receives_mail": false,
-   "verified": "Jordan Knowledge Management Portal linked from usaid.gov. Registered again on 2025-06-05; now redirects to a game top-up shop (DAGET77). Checked by hand on 2026-12-12.",
+   "verified": "Jordan Knowledge Management Portal linked from usaid.gov. Registered again on 2025-06-05; now redirects to a game top-up shop (DAGET77). Checked one by one on 2026-12-12.",
    "kind": "spam",
    "label": "Game top-up shop"
   },
@@ -377,7 +377,7 @@
     "labels": []
    },
    "receives_mail": true,
-   "verified": "USAID Wildlife Asia. Registered again on 2025-12-19 at a Japanese registrar; now a Thai lifestyle blog linking to unrelated sites. It has mail servers. Checked by hand on 2026-12-12.",
+   "verified": "USAID Wildlife Asia. Registered again on 2025-12-19 at a Japanese registrar; now a Thai lifestyle blog linking to unrelated sites. It has mail servers. Checked one by one on 2026-12-12.",
    "kind": "spam",
    "label": "Unrelated blog"
   },
@@ -399,9 +399,31 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "WomenConnect Challenge India, run by USAID and Reliance Foundation. Registered again on 2025-12-29; it redirects to digital-arrival-card.com, a non-government portal for travel arrival cards. Checked by hand on 2026-12-12.",
+   "verified": "WomenConnect Challenge India, run by USAID and Reliance Foundation. Registered again on 2025-12-29; it redirects to digital-arrival-card.com, a non-government portal for travel arrival cards. Checked one by one on 2026-12-12.",
    "kind": "spam",
    "label": "Redirect"
+  },
+  {
+   "domain": "atiprogram.com",
+   "health": false,
+   "anchor": "atiprogram.com",
+   "aid_page": "https://www.usaid.gov/prosperafrica",
+   "aid_page_archived": "https://web.archive.org/web/20240809/https://www.usaid.gov/prosperafrica",
+   "before_archived": "https://web.archive.org/web/20240809/https://www.atiprogram.com/",
+   "linked_since": "2024-08-09",
+   "reregistered_on": "2026-07-24",
+   "registrar": "NameCheap, Inc.",
+   "abuse_email": "abuse@namecheap.com",
+   "now": {
+    "reachable": true,
+    "final_host": "atiprogram.com",
+    "title": "USAID Africa Trade & Investment Program",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": "USAID Africa Trade & Investment Program. Registered again on 2026-07-24; it shows a copy of the old Squarespace site whose text now reads 'In support of the 1xbet Somalia initiative' with a link to the 1xbet betting site. Checked one by one on 2026-12-12; corrected on 2026-12-13 after the second, independent review flagged the betting link.",
+   "kind": "copy",
+   "label": "Copy, with a betting link"
   },
   {
    "domain": "civicspace.tech",
@@ -421,7 +443,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "CivicSpace.Tech, linked from usaid.gov's democracy publications. Registered again on 2026-11-23; it shows the old site rebuilt, with links into the Internet Archive. Who holds it is unknown. Checked by hand on 2026-12-12.",
+   "verified": "CivicSpace.Tech, linked from usaid.gov's democracy publications. Registered again on 2026-11-23; it shows the old site rebuilt, with links into the Internet Archive. Who holds it is unknown. Checked one by one on 2026-12-12.",
    "kind": "copy",
    "label": "Copy of old site"
   },
@@ -443,7 +465,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Digital Frontiers, a USAID project run by DAI. Registered again on 2026-09-03 through Gname 499 Inc; it shows a copy of the old resource library. Who holds it is unknown. Checked by hand on 2026-12-12.",
+   "verified": "Digital Frontiers, a USAID project run by DAI. Registered again on 2026-09-03 through Gname 499 Inc; it shows a copy of the old resource library. Who holds it is unknown. Checked one by one on 2026-12-12.",
    "kind": "copy",
    "label": "Copy of old site"
   },
@@ -465,7 +487,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "UNEP DTU Partnership, cited on a USAID mini-grid page. Registered again on 2025-09-14 through Gname.com; it shows a copy of the old site. Who holds it is unknown. Checked by hand on 2026-12-12.",
+   "verified": "UNEP DTU Partnership, cited on a USAID mini-grid page. Registered again on 2025-09-14 through Gname.com; it shows a copy of the old site. Who holds it is unknown. Checked one by one on 2026-12-12.",
    "kind": "copy",
    "label": "Copy of old site"
   },
@@ -489,7 +511,7 @@
     ]
    },
    "receives_mail": false,
-   "verified": "Afghan Diaspora Hub, linked from usaid.gov's page on support for Afghan allies. Registered again on 2024-11-01 and listed for sale. An archived copy from 29 September 2023 already shows a slot-gambling page. Checked by hand on 2026-12-12.",
+   "verified": "Afghan Diaspora Hub, linked from usaid.gov's page on support for Afghan allies. Registered again on 2024-11-01 and listed for sale. An archived copy from 29 September 2023 already shows a slot-gambling page. Checked one by one on 2026-12-12.",
    "kind": "parked",
    "label": "For sale"
   },
@@ -511,7 +533,7 @@
     "labels": []
    },
    "receives_mail": true,
-   "verified": "Devergy, a Tanzanian solar mini-grid company in a USAID case study. Caught on 2026-01-24 through DropCatch.com and parked as 'coming soon'. It has mail servers. Checked by hand on 2026-12-12.",
+   "verified": "Devergy, a Tanzanian solar mini-grid company in a USAID case study. Caught on 2026-01-24 through DropCatch.com and parked as 'coming soon'. It has mail servers. Checked one by one on 2026-12-12.",
    "kind": "parked",
    "label": "Parked"
   },
@@ -533,7 +555,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Sustaining Technical and Analytic Resources (STAR), a global health program linked from usaid.gov's tuberculosis page. Registered again on 2025-03-05 through Gname.com; no website. Checked by hand on 2026-12-12.",
+   "verified": "Sustaining Technical and Analytic Resources (STAR), a global health program linked from usaid.gov's tuberculosis page. Registered again on 2025-03-05 through Gname.com; no website. Checked one by one on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
   },
@@ -555,7 +577,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Saving Lives at Birth, a maternal and newborn health challenge linked from usaid.gov. Registered again on 2025-05-21; the server behind it returns an error. Checked by hand on 2026-12-12.",
+   "verified": "Saving Lives at Birth, a maternal and newborn health challenge linked from usaid.gov. Registered again on 2025-05-21; the server behind it returns an error. Checked one by one on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
   },
@@ -577,7 +599,7 @@
     "labels": []
    },
    "receives_mail": true,
-   "verified": "TB CARE II (tuberculosis program) linked from usaid.gov. Registered again on 2025-12-17; shows no page but has mail servers, so it can receive email sent to the old program. Checked by hand on 2026-12-12.",
+   "verified": "TB CARE II (tuberculosis program) linked from usaid.gov. Registered again on 2025-12-17; shows no page but has mail servers, so it can receive email sent to the old program. Checked one by one on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
   },
@@ -599,7 +621,7 @@
     "labels": []
    },
    "receives_mail": true,
-   "verified": "Linked from Power Africa's private-sector page. Registered again on 2026-10-07; no working website, but it has mail servers. Checked by hand on 2026-12-12.",
+   "verified": "Linked from Power Africa's private-sector page. Registered again on 2026-10-07; no working website, but it has mail servers. Checked one by one on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
   },
@@ -621,7 +643,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Asia Sustainable and Alternative Energy Program (World Bank), cited in a USAID mini-grid case study. Registered again on 2025-12-27; the server refuses visitors. Checked by hand on 2026-12-12.",
+   "verified": "Asia Sustainable and Alternative Energy Program (World Bank), cited in a USAID mini-grid case study. Registered again on 2025-12-27; the server refuses visitors. Checked one by one on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
   },
@@ -643,7 +665,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "GVEP International, an energy-access charity whose mini-grid briefing USAID cited. Caught on 2026-05-30 through DropCatch.com; it redirects to an unrelated Russian site that returns a server error. Checked by hand on 2026-12-12.",
+   "verified": "GVEP International, an energy-access charity whose mini-grid briefing USAID cited. Caught on 2026-05-30 through DropCatch.com; it redirects to an unrelated Russian site that returns a server error. Checked one by one on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
   },
@@ -665,7 +687,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Janathakshan, a Sri Lankan sustainable-energy organisation on a USAID mini-grid page. Registered again on 2026-08-05 through Alibaba Cloud; no website. Checked by hand on 2026-12-12.",
+   "verified": "Janathakshan, a Sri Lankan sustainable-energy organisation on a USAID mini-grid page. Registered again on 2026-08-05 through Alibaba Cloud; no website. Checked one by one on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
   },
@@ -687,7 +709,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Osh city's map site, linked from a USAID Kyrgyz Republic story. Registered again on 2026-06-16; no website. Checked by hand on 2026-12-12.",
+   "verified": "Osh city's map site, linked from a USAID Kyrgyz Republic story. Registered again on 2026-06-16; no website. Checked one by one on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
   },
@@ -709,7 +731,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Linked from Power Africa's private-sector page. Registered again on 2025-11-20; no website. Checked by hand on 2026-12-12.",
+   "verified": "Linked from Power Africa's private-sector page. Registered again on 2025-11-20; no website. Checked one by one on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
   },
@@ -731,7 +753,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Mastercard Start Path Empodera, linked from usaid.gov's digital finance page. Caught on 2026-09-03 through DropCatch.com; no website. Checked by hand on 2026-12-12.",
+   "verified": "Mastercard Start Path Empodera, linked from usaid.gov's digital finance page. Caught on 2026-09-03 through DropCatch.com; no website. Checked one by one on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
   },
@@ -753,31 +775,9 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "A project site of Mendez England & Associates, linked from USAID Armenia. Registered again on 2026-04-23; the server refuses visitors. Checked by hand on 2026-12-12.",
+   "verified": "A project site of Mendez England & Associates, linked from USAID Armenia. Registered again on 2026-04-23; the server refuses visitors. Checked one by one on 2026-12-12.",
    "kind": "no site",
    "label": "No website"
-  },
-  {
-   "domain": "atiprogram.com",
-   "health": false,
-   "anchor": "atiprogram.com",
-   "aid_page": "https://www.usaid.gov/prosperafrica",
-   "aid_page_archived": "https://web.archive.org/web/20240809/https://www.usaid.gov/prosperafrica",
-   "before_archived": "https://web.archive.org/web/20240809/https://www.atiprogram.com/",
-   "linked_since": "2024-08-09",
-   "reregistered_on": "2026-07-24",
-   "registrar": "NameCheap, Inc.",
-   "abuse_email": "abuse@namecheap.com",
-   "now": {
-    "reachable": true,
-    "final_host": "atiprogram.com",
-    "title": "USAID Africa Trade & Investment Program",
-    "labels": []
-   },
-   "receives_mail": false,
-   "verified": "USAID Africa Trade & Investment Program. Registered again on 2026-07-24; it serves the same Squarespace site seen in the archive in 2022, so it looks like the original holder. Checked by hand on 2026-12-12.",
-   "kind": "original",
-   "label": "Same site as before"
   },
   {
    "domain": "internetca.info",
@@ -797,7 +797,7 @@
     "labels": []
    },
    "receives_mail": false,
-   "verified": "Central Asian Internet Forum. Registered again on 2025-10-16 at a Kazakh registrar; it serves the forum's own 2026 edition, so it looks like the original organisers. Checked by hand on 2026-12-12.",
+   "verified": "Central Asian Internet Forum. Registered again on 2025-10-16 at a Kazakh registrar; it serves the forum's own 2026 edition, so it looks like the original organisers. Checked one by one on 2026-12-12.",
    "kind": "original",
    "label": "Original group"
   },
@@ -819,7 +819,7 @@
     "labels": []
    },
    "receives_mail": true,
-   "verified": "Tanzania Women in Energy Network (TaWoE), linked from Power Africa. Registered again on 2025-03-15; it serves the network's own site, so it looks like the original group. Checked by hand on 2026-12-12.",
+   "verified": "Tanzania Women in Energy Network (TaWoE), linked from Power Africa. Registered again on 2025-03-15; it serves the network's own site, so it looks like the original group. Checked one by one on 2026-12-12.",
    "kind": "original",
    "label": "Original group"
   }
@@ -831,10 +831,16 @@
   "by_kind": {
    "gambling": 9,
    "spam": 6,
-   "copy": 3,
+   "copy": 4,
    "parked": 2,
    "no site": 11,
-   "original": 3
+   "original": 2
   }
+ },
+ "second_review": {
+  "agreed_with_first_labels": 33,
+  "of": 34,
+  "agrees_now": 34,
+  "text": "A second, independent review (another AI model, given the same evidence without the first labels) agreed on 33 of 34; the one disagreement was right and is corrected."
  }
 }

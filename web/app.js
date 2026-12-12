@@ -77,7 +77,14 @@
 
     // before anyone types, what the measurement found for the example domain (no network request)
     const ex = s.cases.find((c) => c.domain === input?.placeholder);
-    if (ex && out && !out.innerHTML) out.innerHTML = `<span class="soft">Example from the measurement.</span> ${found(ex, 'measured')} ${next(ex.abuse_email)}`;
+    if (ex && out && !out.innerHTML) {
+      const rec = [['domain', ex.domain], ['registration', ex.reregistered_on], ['registrar', ex.registrar || '—'],
+        ['linked since', `${ex.linked_since}, usaid.gov`], ['source', `the measurement of ${longDate(s.measured_on)}`]];
+      out.innerHTML = `<span class="soft">Example from the measurement; press Check to ask the registry live.</span> ${found(ex, 'measured')} ${next(ex.abuse_email)}`
+        + `<code class="record" role="note">${rec.map(([k2, v]) => `<b>${k2.padEnd(13)}</b>${esc(v)}`).join('\n')}</code>`;
+    }
+    const agree = $('#agree-note');
+    if (agree && s.second_review) agree.textContent = s.second_review.text;
 
     // the footer wordmark, drawn with the names of the domains registered again
     const wm = $('#wordmark');
@@ -133,6 +140,14 @@
     const on = stage.dataset.real !== '1'; stage.dataset.real = on ? '1' : '0'; real.setAttribute('aria-pressed', String(on));
     $$('#stage img').forEach((im) => im.classList.toggle('on', +im.dataset.pic === showing));
   });
+
+  // ---------- entrances ----------
+  const risers = $$('.section-head, .timeline li, .steps li, .keys > div, .three li, .faq details, .before li, .would li, .funnel, .split');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    risers.forEach((el, i) => { el.classList.add('rise'); el.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(el); });
+    setTimeout(() => risers.forEach((el) => el.classList.add('in')), 4000); // never leave anything faded
+  }
 
   // ---------- the live check ----------
   const TWO_LEVEL = new Set(['co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'com.au', 'org.au', 'co.ke', 'or.ke', 'ac.ke', 'go.ke',
