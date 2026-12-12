@@ -133,6 +133,8 @@ def main() -> None:
     s.add_argument("--out", default=str(HERE.parent / "data"))
     a = sub.add_parser("alerts", help="write private alert drafts from the last scan (never sent, never published)")
     a.add_argument("--out", default=str(HERE.parent / "data"))
+    v = sub.add_parser("verify", help="merge the hand checks in data/public/verified.json into the last snapshot")
+    v.add_argument("--out", default=str(HERE.parent / "data"))
     args = p.parse_args()
     if args.cmd == "scan":
         scan(args)
@@ -140,6 +142,14 @@ def main() -> None:
         from . import alerts
         written = alerts.build(Path(args.out))
         log(f"{len(written)} alert drafts in {Path(args.out) / 'private' / 'alerts'} (private, not sent)")
+    elif args.cmd == "verify":
+        from .report import apply_verified
+        snap = Path(args.out) / "public" / "snapshot.json"
+        public = apply_verified(json.loads(snap.read_text(encoding="utf-8")),
+                                json.loads((Path(args.out) / "public" / "verified.json").read_text(encoding="utf-8")))
+        snap.write_text(json.dumps(public, ensure_ascii=False, indent=1), encoding="utf-8")
+        h = public["hand_check"]
+        log(f"checked by hand: {h['checked']} of {h['of']}; " + ", ".join(f"{k} {n}" for k, n in h["by_kind"].items()))
 
 
 if __name__ == "__main__":

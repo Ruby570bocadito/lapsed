@@ -11,54 +11,68 @@
   const shortDate = (iso) => { if (!iso) return 'unknown'; const [y, m, d] = iso.split('-'); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
   const longDate = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   let snapshot = null;
+  const form = document.querySelector('#check'), out = document.querySelector('#check-result');
 
   // ---------- data ----------
+  const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  // What the hand check found, in plain words; unchecked domains fall back to the automatic label.
+  const what = (c) => c.label || (c.now.labels[0] ? c.now.labels[0][0].toUpperCase() + c.now.labels[0].slice(1) + ' (not checked)' : 'Not checked yet');
   function fill(s) {
     const t = s.totals, share = s.lapsed_share;
+    const h = s.hand_check || { checked: 0, of: s.cases.length, by_kind: {} }, k = h.by_kind || {};
+    const again = t.registered_again ?? t.reregistered_by_someone_else;
     const oneIn = share.k ? Math.round(share.n / share.k) : 0;
     const [whole, dec = '0'] = String(share.pct.toFixed(1)).split('.');
     const values = {
       aid_pages_read: fmt(t.aid_pages_read), candidate_domains: fmt(t.candidate_domains),
       pct_whole: whole, pct_dec: '.' + dec, ci: `${share.ci95_pct[0]}–${share.ci95_pct[1]}`,
-      reregistered: fmt(t.reregistered_by_someone_else), free: fmt(t.free_to_register),
+      lapsed_k: fmt(share.k), checkable: fmt(share.n),
+      reregistered: fmt(again), free: fmt(t.free_to_register),
       renewal: fmt(t.renewal_due_60_days), unknown: fmt(t.no_rdap_or_error),
+      hand_checked: fmt(h.checked), hc_bad: fmt((k.gambling || 0) + (k.spam || 0)), hc_original: fmt(k.original || 0),
+      hc_quiet: fmt((k.parked || 0) + (k['no site'] || 0)),
       measured_on: longDate(s.measured_on), one_in: `1 in ${oneIn}`, one_in_words: WORDS[oneIn] || String(oneIn),
     };
     $$('[data-num]').forEach((el) => { const v = values[el.dataset.num]; if (v != null) el.textContent = v; });
-    const n = t.reregistered_by_someone_else;
     const title = $('#cases-title span');
-    if (title) title.textContent = `${n < WORDS.length ? WORDS[n][0].toUpperCase() + WORDS[n].slice(1) : n} domains`;
-    const list = $('#case-list');
-    list.innerHTML = '';
+    if (title) title.textContent = `${again < WORDS.length ? WORDS[again][0].toUpperCase() + WORDS[again].slice(1) : again} domains`;
+    const link = (c) => {
+      const a = document.createElement('a');
+      a.textContent = c.domain; a.href = c.aid_page_archived;
+      a.title = c.verified || 'The archived usaid.gov page that linked it';
+      return a;
+    };
     const row = (c) => {
       const li = document.createElement('li');
-      const label = c.now.labels[0];
-      const kind = label ? label[0].toUpperCase() + label.slice(1) : c.receives_mail ? 'Gets email' : c.now.reachable ? 'Unclear' : 'No page';
-      li.innerHTML = `<span class="kind"></span><span class="place"><a></a><small></small></span><span class="value"></span>`;
-      li.querySelector('.kind').textContent = kind;
-      const a = li.querySelector('a');
-      a.textContent = c.domain; a.href = c.aid_page_archived; a.title = 'The archived usaid.gov page that linked it';
+      li.innerHTML = `<span class="kind"></span><span class="place"><small></small></span><span class="value"></span>`;
+      li.querySelector('.kind').textContent = what(c) + (c.receives_mail ? ', gets email' : '');
+      li.querySelector('.place').prepend(link(c));
       li.querySelector('small').textContent = (c.health ? 'Health · ' : '') + (c.anchor || 'linked from usaid.gov');
       li.querySelector('.value').textContent = shortDate(c.reregistered_on);
       return li;
     };
-    // the cases checked by hand first; the rest folded, still one click away
-    const checked = s.cases.filter((c) => c.verified), rest = s.cases.filter((c) => !c.verified);
-    checked.forEach((c) => list.append(row(c)));
-    const note = $('#case-more');
-    if (note && rest.length) {
-      note.querySelector('summary').textContent = `${rest.length} more registered again, not yet checked by hand`;
-      const p = note.querySelector('p'); p.innerHTML = '';
-      rest.forEach((c, i) => {
-        const a = document.createElement('a');
-        a.href = c.aid_page_archived; a.textContent = c.domain;
-        a.title = `Registered again on ${shortDate(c.reregistered_on)}${c.health ? ', health-related' : ''}`;
-        p.append(a, document.createTextNode(` (${shortDate(c.reregistered_on)})${i < rest.length - 1 ? ', ' : '.'}`));
+    // The ones that serve something else get a row each; the quiet ones and the original groups read as sentences.
+    const list = $('#case-list');
+    list.innerHTML = '';
+    s.cases.filter((c) => !['parked', 'no site', 'original'].includes(c.kind)).forEach((c) => list.append(row(c)));
+    const sentence = (el, intro, items) => {
+      if (!el) return;
+      if (!items.length) { el.hidden = true; return; }
+      el.innerHTML = `<strong>${esc(intro)}</strong> `;
+      items.forEach((c, i) => {
+        const notes = [c.kind === 'parked' ? c.label.toLowerCase() : '', c.receives_mail ? 'gets email' : ''].filter(Boolean);
+        el.append(link(c), document.createTextNode((notes.length ? ` (${notes.join(', ')})` : '') + (i < items.length - 1 ? ', ' : '.')));
       });
-      note.hidden = false;
-    }
+    };
+    const quiet = s.cases.filter((c) => c.kind === 'parked' || c.kind === 'no site');
+    const original = s.cases.filter((c) => c.kind === 'original');
+    sentence($('#case-quiet'), `For sale, parked or no website (${quiet.length}):`, quiet);
+    sentence($('#case-original'), `The original group again (${original.length}):`, original);
     const lead = $('#case-lead');
-    if (lead) lead.textContent = `Checked by hand: ${checked.length} of ${s.cases.length}.`;
+    if (lead) lead.textContent = `Checked by hand: ${h.checked === h.of ? 'all ' + h.of : h.checked + ' of ' + h.of}. Each domain links to the usaid.gov page that pointed to it.`;
+    // Before anyone types, show what the measurement found for the example domain (no network request).
+    const ex = s.cases.find((c) => c.domain === $('#check-input')?.placeholder);
+    if (ex && out && !out.innerHTML) out.innerHTML = `<span class="soft">Example, from the measurement:</span> ${found(ex, 'measured')} ${next(ex.abuse_email)}`;
   }
   fetch('data/snapshot.json').then((r) => r.json()).then((s) => { snapshot = s; fill(s); }).catch(() => {});
 
@@ -92,7 +106,7 @@
   // ---------- entrances: heading, then text, then picture ----------
   const groups = [
     ['.method', ['.method-title']],
-    ['.cases', ['.cases-title span', '.check']],
+    ['.cases', ['.cases-title span']],
   ];
   // CSS scroll-driven entrances (styles.css: .reveal): the element's own position drives it, so nothing is ever
   // left hidden, and browsers without scroll timelines simply show the content.
@@ -128,7 +142,24 @@
     const last2 = p.slice(-2).join('.');
     return TWO_LEVEL.has(last2) && p.length >= 3 ? p.slice(-3).join('.') : last2;
   }
-  const form = $('#check'), out = $('#check-result');
+  function abuseEmail(j) {
+    let mail = '';
+    const walk = (ents = []) => ents.forEach((e) => {
+      if (!mail && (e.roles || []).includes('abuse')) {
+        const v = (e.vcardArray?.[1] || []).find((x) => x[0] === 'email');
+        if (v) mail = String(v[3] || '');
+      }
+      walk(e.entities);
+    });
+    walk(j.entities);
+    return /^[^\s@<>"]+@[^\s@<>"]+$/.test(mail) ? mail : '';
+  }
+  function found(c, how) {
+    return `<strong>Lapsed ${how} this one:</strong> linked by usaid.gov since ${shortDate(c.linked_since)}, registered again on ${shortDate(c.reregistered_on)}, now: ${esc(what(c).toLowerCase())}.`;
+  }
+  function next(abuse) {
+    return `If it was yours, warn partners and anyone who prints the address${abuse ? `, and report it to the registrar at <a href="mailto:${esc(abuse)}">${esc(abuse)}</a>` : ''}.`;
+  }
   if (form) form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const d = registrable($('#check-input').value);
@@ -138,7 +169,7 @@
     try {
       const r = await fetch(`https://rdap.org/domain/${encodeURIComponent(d)}`, { headers: { accept: 'application/rdap+json' } });
       if (r.status === 404) {
-        out.innerHTML = `<strong>${d} is not registered.</strong> Anyone can buy it. Do not follow links or QR codes that point there, and tell whoever published them.`;
+        out.innerHTML = `<strong>${d} is not registered.</strong> Anyone can buy it. If it was yours, register it again before someone else does; otherwise, tell whoever published the link.`;
         return;
       }
       if (!r.ok) throw new Error('rdap ' + r.status);
@@ -147,8 +178,10 @@
       const reg = ev2.registration, exp = ev2.expiration;
       let msg = `<strong>${d}</strong> was registered on ${reg ? longDate(reg) : 'an unknown date'}`;
       msg += exp ? ` and is paid up until ${longDate(exp)}.` : '.';
-      msg += ' If that registration date is later than the document you found the link in, the domain has changed hands since.';
-      if (known) msg += ` <strong>Lapsed found this one:</strong> linked by usaid.gov since ${shortDate(known.linked_since)}, registered again on ${shortDate(known.reregistered_on)}${known.now.labels.length ? ', now ' + known.now.labels[0] : ''}.`;
+      const soon = exp && (new Date(exp) - Date.now()) / 864e5 < 60;
+      if (known) msg += ` ${found(known, 'found')} ${next(abuseEmail(j) || known.abuse_email)}`;
+      else if (soon) msg += ' It expires within 60 days. If it is yours, renew it for several years.';
+      else msg += ' If that date is later than the document you found the link in, the name was registered again since then, perhaps by someone else.';
       out.innerHTML = msg;
     } catch {
       // Some registries throttle RDAP (the .org registry does). Fall back to DNS, and to Lapsed's own measurement,
@@ -162,7 +195,7 @@
       let msg = 'The registry is not answering this browser right now. ';
       if (dns === 'nxdomain') msg += `<strong>DNS has no record of ${d}:</strong> it is probably not registered, and anyone could buy it. `;
       else if (dns === 'ok') msg += `DNS says <strong>${d}</strong> is registered to someone. `;
-      if (known) msg += `<strong>Lapsed measured this one on ${longDate(snapshot.measured_on)}:</strong> linked by usaid.gov since ${shortDate(known.linked_since)}, registered again on ${shortDate(known.reregistered_on)}${known.now.labels.length ? ', now ' + known.now.labels[0] : ''}. `;
+      if (known) msg += `${found(known, `measured on ${longDate(snapshot.measured_on)}`)} ${next(known.abuse_email)} `;
       msg += `Full record: <a href="https://lookup.icann.org/en/lookup?name=${encodeURIComponent(d)}">ICANN Lookup</a>.`;
       out.innerHTML = msg;
     }

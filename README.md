@@ -8,14 +8,14 @@
 (highlight added). Right: the same domain on 12 December 2026, an Indonesian lottery site.*
 
 **[Live site](https://ruby570bocadito.github.io/lapsed/)** · **[Public dataset](data/public/snapshot.json)** ·
-**Demo video:** coming soon · Built in 24 hours for [Blind Spot](https://www.blindspothack.io/), 12–13 December 2026.
+**Demo video:** coming soon · Built during [Blind Spot](https://www.blindspothack.io/), 12–13 December 2026.
 
 ## After the headlines
 
 USAID's shutdown was one of the biggest headlines of 2025: on 10 March the U.S. cancelled about 5,200 of its 6,200
-programs. After the headlines, nobody renewed the websites those programs ran, and gambling and scam networks are
-buying the expired domains to inherit their trust: the links on official pages, the QR codes on printed posters, and
-the email people still send.
+programs. After the headlines, many of the domains those programs used were left to expire. Whoever registers one
+next inherits its trust: the links on official pages, the address printed on reports and posters, and the email
+people still send. Gambling and spam sites are catching some of them.
 
 **Lapsed measures this from public archives, and warns before more domains fall.**
 
@@ -26,37 +26,53 @@ the email people still send.
 | Archived usaid.gov pages read | **4,364** (Common Crawl, February 2024 to January 2025) |
 | Outside domains they link to | **921** (leaving out the 100,000 most visited sites and .gov, .mil, .edu, .int) |
 | Checkable with the registry (RDAP) | 820 |
-| **Registered again by someone new after USAID linked them** | **34** |
+| **Registered again after usaid.gov linked them** | **34** (all 34 checked by hand, below) |
 | **Free for anyone to register today** (kept private) | **16** |
-| Lapsed share | **6.1 %** of checkable domains, 95 % interval 4.7–7.9 % (Wilson) |
+| Lapsed share (registered again or free) | **6.1 %**: 50 of 820 checkable domains, 95 % interval 4.7–7.9 % (Wilson) |
 | Reach their renewal date within 60 days (kept private) | 84 |
 
-Cases checked by hand:
+A new registration date only says that the old registration ended and the name was registered again. So every one
+of the 34 was checked by hand on the measurement day: what it serves, which registrar caught it, and whether it
+copies the old site. 15 now serve gambling, spam, piracy or unrelated redirects (8 of them gambling); 3 show a copy
+of the old site; 13 are for sale, parked or show nothing; 3 look like the original group again.
 
-| Domain | Linked from usaid.gov as | Registered again | What it serves now |
+| Domain | Linked from usaid.gov as | Registered again | What it serves now (checked by hand) |
 |---|---|---|---|
-| `advancingpartners.org` | [Family Planning/HIV Integration: Important Contributions to the Global HIV Goals](https://web.archive.org/web/20240419/https://www.usaid.gov/global-health/health-areas/hiv-and-aids/what-we-do/family-planning-and-hiv) | 2026-06-13 | gambling: OLXTOTO \| Pengamat Angka Situs Toto 4D Banyak Pilihan Bon |
-| `africa-rising.net` | [Africa RISING](https://web.archive.org/web/20241202/https://www.usaid.gov/biodiversity/stories/human-health-environment) | 2025-06-03 | piracy: Ocean of Games- Free Download PC Games |
-| `azecovid19.org` | [https://azecovid19.org](https://web.archive.org/web/20241202/https://www.usaid.gov/azerbaijan/news/azerbaijani-doctor-returns-her-home-country-help-fight-covid-19) | 2026-09-16 | gambling: Pinup Azərbaycanda: Ən Yaxşı Bukmeker Platformaları |
-| `digitalinvestmentprinciples.org` | [Principles of Donor Alignment for Digital Health](https://web.archive.org/web/20240421/https://www.usaid.gov/policy/digital-health-vision) | 2026-06-13 | gambling: Casino ohne OASIS: Mein Vergleich zu Zahlungen und Recht |
-| `tbcare2.org` | [TB CARE II](https://web.archive.org/web/20250124/https://www.usaid.gov/global-health/health-areas/tuberculosis/partnerships-and-projects) | 2025-12-17 | no page; still receives email |
-| `trueeswatini.com` | [provides STI education and scheduling](https://web.archive.org/web/20240414/https://www.usaid.gov/global-health/health-areas/hiv-and-aids/information-center/blog/lessons-learned-telehealth-interventions) | 2026-03-08 | gambling: JOHORTOTO - Raih Acara maxwin gampang dengan main di situs |
-| `usaidrdw.org` | [five interrelated studies](https://web.archive.org/web/20240229/https://www.usaid.gov/asia-regional/press-releases/jan-12-2023-wildlife-conservationists-celebrate-usaids-accomplishments-reducing-demand-wildlife-products-southeast-asia) | 2026-03-26 | gambling: OMPONG188: Menyingkap Makna Link Alternatif Slot dan Label |
-| `jordankmportal.com` | [https://jordankmportal.com/](https://web.archive.org/web/20250118/https://www.usaid.gov/Jordan) | 2025-06-05 | gambling: DAGET77 – Top Up Diamond ML, UC PUBG & Game Murah 24 Jam |
-| `marketlinks.org` | [blog](https://web.archive.org/web/20240414/https://www.usaid.gov/innovation/competitions/equitable-ai-challenge) | 2025-09-24 | gambling: Best Crypto Casinos (2026): Independent Research & Reviews |
-| `nigeriasolarcapitalpartners.com` | [link](https://web.archive.org/web/20240810/https://www.usaid.gov/powerafrica/privatesector) | 2026-06-29 | gambling: 胜天国际pg-胜天国际 |
+| `advancingpartners.org` | [Family Planning/HIV Integration: Important Contributions to the Global HIV Goals](https://web.archive.org/web/20240419/https://www.usaid.gov/global-health/health-areas/hiv-and-aids/what-we-do/family-planning-and-hiv) | 2026-06-13 | Lottery |
+| `azecovid19.org` | [https://azecovid19.org](https://web.archive.org/web/20241202/https://www.usaid.gov/azerbaijan/news/azerbaijani-doctor-returns-her-home-country-help-fight-covid-19) | 2026-09-16 | Bookmaker |
+| `digitalinvestmentprinciples.org` | [Principles of Donor Alignment for Digital Health](https://web.archive.org/web/20240421/https://www.usaid.gov/policy/digital-health-vision) | 2026-06-13 | Casinos |
+| `trueeswatini.com` | [provides STI education and scheduling](https://web.archive.org/web/20240414/https://www.usaid.gov/global-health/health-areas/hiv-and-aids/information-center/blog/lessons-learned-telehealth-interventions) | 2026-03-08 | Slots; receives email |
+| `usaidrdw.org` | [five interrelated studies](https://web.archive.org/web/20240229/https://www.usaid.gov/asia-regional/press-releases/jan-12-2023-wildlife-conservationists-celebrate-usaids-accomplishments-reducing-demand-wildlife-products-southeast-asia) | 2026-03-26 | Slots |
+| `marketlinks.org` | [blog](https://web.archive.org/web/20240414/https://www.usaid.gov/innovation/competitions/equitable-ai-challenge) | 2025-09-24 | Crypto casinos; receives email |
+| `nigeriasolarcapitalpartners.com` | [link](https://web.archive.org/web/20240810/https://www.usaid.gov/powerafrica/privatesector) | 2026-06-29 | Slots |
+| `vayotsdzorwineroute.com` | [Va](https://web.archive.org/web/20250114/https://www.usaid.gov/armenia/program-updates) | 2025-05-02 | Casino |
+| `africa-rising.net` | [Africa RISING](https://web.archive.org/web/20241202/https://www.usaid.gov/biodiversity/stories/human-health-environment) | 2025-06-03 | Piracy; receives email |
+| `creda.in` | [Chattisgarh Renewable Energy Development Agency](https://web.archive.org/web/20241106/https://www.usaid.gov/energy/mini-grids/ownership/models) | 2026-08-31 | Clickbait |
+| `ewmi-cgp.org` | [http://www.ewmi-cgp.org/en/&quot;&gt;Collaborative](https://web.archive.org/web/20240615/https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click) | 2025-01-12 | Link farm |
+| `jordankmportal.com` | [https://jordankmportal.com/](https://web.archive.org/web/20250118/https://www.usaid.gov/Jordan) | 2025-06-05 | Game top-up shop |
+| `stoppingassuccess.org` | [Stopping As Success+ (SAS+)](https://web.archive.org/web/20241016/https://www.usaid.gov/news-information/press-releases/jan-19-2023-usaid-commits-8-point-8-million-research-advance-diverse-locally-led-development) | 2025-11-24 | Redirect |
+| `usaidwildlifeasia.org` | [Research on Consumer Demand for Ivory and Tiger Products in Thailand](https://web.archive.org/web/20241102/https://www.usaid.gov/asia-regional/press-releases/jul-21-2021-usaid-engages-100-buddhist-leaders-counter-spiritual) | 2025-12-19 | Link farm; receives email |
+| `womenconnectindia.com` | [www.womenconnectindia.com](https://web.archive.org/web/20240809/https://www.usaid.gov/india/press-releases/may-24-2023-reliance-foundation-usaid-announce-winners-womenconnect-challenge-india-round-two-close-gender-digital-divide) | 2025-12-29 | Redirect |
+| `civicspace.tech` | [CivicSpace.Tech](https://web.archive.org/web/20241214/https://www.usaid.gov/democracy/technical-publications) | 2026-11-23 | Copy of old site |
+| `digitalfrontiersdai.com` | [newsletter landing page](https://web.archive.org/web/20240414/https://www.usaid.gov/innovation/competitions/equitable-ai-challenge) | 2026-09-03 | Copy of old site |
+| `unepdtu.org` | [cluster approach](https://web.archive.org/web/20241106/https://www.usaid.gov/energy/mini-grids/ownership/models) | 2025-09-14 | Copy of old site |
 
-Also registered again, not yet checked by hand: `ghstar.org`, `savinglivesatbirth.net`, `afcorpinvestments.com`, `afgdiasporahub.com`, `astae.net`, `atiprogram.com`, `civicspace.tech`, `creda.in`, `devergy.com`, `digitalfrontiersdai.com`, `ewmi-cgp.org`, `gvepinternational.org`, `internetca.info`, `janathakshan.com`, `oshcity.kg`, `sovinfra.com`, `startpathempodera.com`, `stoppingassuccess.org`, `unepdtu.org`, `usaidwildlifeasia.org`, `vayotsdzorwineroute.com`, `wadi-mea.com`, `womenconnectindia.com`, `womeninenergy.or.tz`.
+**For sale, parked or no website (13):** `afgdiasporahub.com` (for sale), `devergy.com` (parked, receives email), `ghstar.org`, `savinglivesatbirth.net`, `tbcare2.org` (receives email), `afcorpinvestments.com` (receives email), `astae.net`, `gvepinternational.org`, `janathakshan.com`, `oshcity.kg`, `sovinfra.com`, `startpathempodera.com`, `wadi-mea.com`.
+
+**The original group again (3):** `atiprogram.com`, `internetca.info`, `womeninenergy.or.tz` (receives email).
+
+Each note, with what was seen and when, is in [`data/public/verified.json`](data/public/verified.json).
 
 ## Why it matters
 
-- **People trust these links.** They sit on official pages, in PDFs and on posters in clinics. Someone looking for HIV
-  guidance or a maternal-health tool now lands on illegal gambling.
+- **People trust these links.** They sit on official pages and in PDFs. A link that promised the "Family
+  Planning/HIV Integration Quality Assurance Tool" now leads to an Indonesian lottery.
 - **The new owner inherits more than traffic.** Email still sent to the old addresses goes to them, and so can the
   logins of cloud accounts tied to that domain: in January 2025 Truffle Security bought a closed startup's domain and
   got into its former staff's Slack, Zoom and HR accounts this way
   ([TechCrunch](https://techcrunch.com/2025/01/19/employees-of-failed-startups-are-at-special-risk-of-stolen-personal-data-through-old-google-logins)).
-- **Nobody is left to act.** The program is gone, so nobody renews the domain or notices when it changes hands.
+- **Often nobody is left to act.** When a program is gone, there may be no one to renew its domain or to notice when
+  someone else registers it.
 - **It is happening now.** Domains renew every year; programs cut in early 2025 expire through 2025 to 2027. Infoblox
   counted about 65,000 expired domains registered again every day in the first half of 2026.
 
@@ -67,9 +83,9 @@ Five steps, all passive (public archives, DNS, the registries' RDAP records and 
 1. **Read** archived usaid.gov pages from [Common Crawl](https://commoncrawl.org/) (CDX index + WARC byte ranges).
 2. **Follow** every outbound link and keep the registrable domain (ICANN section of the Public Suffix List).
 3. **Ask** each domain's registry through RDAP when it was registered. A registration date later than the first time
-   usaid.gov linked the domain means it changed hands.
-4. **Look** at today's homepage like any visitor and label what it serves (gambling, pirated software, adult content,
-   loans or crypto, a parking page, nothing).
+   usaid.gov linked the domain means the old registration ended and the name was registered again.
+4. **Look** at today's homepage like any visitor and label what it serves; then **check by hand** every domain
+   registered again (`python -m lapsed verify` merges the notes in `data/public/verified.json`).
 5. **Warn**: free domains and domains close to renewal go into a private watchlist with alert drafts; abuse reports are
    drafted for the registrars of the domains already taken over. Nothing is sent automatically.
 
@@ -87,9 +103,11 @@ Common Crawl (CDX + WARC) ──► outbound links ──► registrable domain 
 
 - Every number above comes from one run of `python -m lapsed scan`, saved as
   [`data/public/snapshot.json`](data/public/snapshot.json) (2026-12-12T21:31:58+00:00).
-- "Registered again" is a fact from the registry record, not a judgement: it means the domain changed hands. We only
-  call a case *verified* after opening it by hand (see `data/public/verified.json`).
+- "Registered again" is a fact from the registry record, not a judgement: the old registration ended. It does not say
+  who holds the name now; the hand check does, and three of the 34 look like the original group.
 - The share is a sample with a 95 % Wilson interval, not a census of every USAID link.
+- It is a floor: "linked since" is the first crawl that shows the link (February 2024 at the earliest), so a domain
+  caught before that date is not counted.
 
 ## Limits we know about
 
@@ -107,9 +125,9 @@ domains left by closed aid programs.
 |---|---|---|
 | [Backlinking.com audit](https://www.casino.org/news/report-offshore-gambling-sites-spent-millions-expired-domains/) (2026) | Counted 448+ government, charity and campaign domains sold at auction that became gambling sites | A one-off study of auctions; no aid programs, no warning before a domain drops |
 | [Infoblox: Sable Squirrel](https://thehackernews.com/2026/08/hackers-spend-nearly-7-million-on.html) (2026) | Tracks an actor that bought 10,000+ expired domains for gambling and malware | Threat intelligence about the buyer, not protection for the original owner |
-| Google Search spam policy | Demotes "expired domain abuse" in search results | Does not touch direct links, printed QR codes or email |
-| End of Term Web Archive, Data Rescue Project | Preserve the content of U.S. government sites | Preserve pages, not control of the domains those pages link to |
-| NetBeacon (DNS Abuse Institute) | A channel to report abusive domains | After the fact, one domain at a time |
+| [Google Search spam policy](https://developers.google.com/search/docs/essentials/spam-policies#expired-domains) | Demotes "expired domain abuse" in search results | Does not touch direct links, printed addresses or email |
+| [End of Term Web Archive](https://eotarchive.org/), [Data Rescue Project](https://www.datarescueproject.org/) | Preserve the content of U.S. government sites | Preserve pages, not control of the domains those pages link to |
+| [NetBeacon](https://netbeacon.org/) (DNS Abuse Institute) | A channel to report abusive domains | After the fact, one domain at a time |
 
 We found no monitor of the domains left behind by closed aid programs, and nothing that warns before they drop.
 
@@ -119,6 +137,9 @@ We found no monitor of the domains left behind by closed aid programs, and nothi
 - Domains that are free or close to renewal are **never published**. Only aggregate numbers and domains already
   taken over are public.
 - Screenshots of gambling sites are cropped to text; uncropped captures are not in this repository.
+- Free domains could be found by anyone in the same public data; keeping them private is a policy, not a lock.
+- Errors and requests for review: [open an issue](https://github.com/Ruby570bocadito/lapsed/issues). Corrections go
+  into `verified.json` with a note.
 
 ## Run it
 

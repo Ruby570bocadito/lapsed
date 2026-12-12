@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from lapsed import classify, domains  # noqa: E402
+from lapsed import classify, domains, report  # noqa: E402
 
 PSL_SAMPLE = """
 // ===BEGIN ICANN DOMAINS===
@@ -92,6 +92,29 @@ class TestWilson(unittest.TestCase):
 
     def test_zero(self):
         self.assertEqual(classify.wilson(0, 0), (0.0, 0.0))
+
+
+class TestHandCheck(unittest.TestCase):
+    """A registration date says a domain was registered again, not who holds it: the hand check adds that."""
+
+    def snapshot(self):
+        case = lambda d, h: {"domain": d, "health": h}  # noqa: E731
+        return {"totals": {"reregistered_by_someone_else": 3},
+                "cases": [case("same.org", True), case("casino.org", False), case("unchecked.com", True)]}
+
+    def test_old_total_is_renamed(self):
+        out = report.apply_verified(self.snapshot(), {})
+        self.assertEqual(out["totals"], {"registered_again": 3})
+
+    def test_cases_ordered_by_what_was_found(self):
+        verified = {"same.org": {"note": "n", "kind": "original", "label": "Original group"},
+                    "casino.org": {"note": "n", "kind": "gambling", "label": "Casino"}}
+        out = report.apply_verified(self.snapshot(), verified)
+        self.assertEqual([c["domain"] for c in out["cases"]], ["casino.org", "same.org", "unchecked.com"])
+        self.assertEqual(out["hand_check"]["checked"], 2)
+        self.assertEqual(out["hand_check"]["of"], 3)
+        self.assertEqual(out["hand_check"]["by_kind"]["original"], 1)
+        self.assertIsNone(out["cases"][2]["kind"])
 
 
 if __name__ == "__main__":

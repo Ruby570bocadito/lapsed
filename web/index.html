@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lapsed — when aid ends, its trust goes up for sale</title>
-  <meta name="description" content="USAID shut down in 2025 and nobody renewed its programs' websites. Lapsed measures, from public archives, how many of the domains usaid.gov linked to have been bought by someone else — and warns before more fall.">
+  <meta name="description" content="USAID shut down in 2025. Lapsed measures, from public archives, how many of the domains usaid.gov linked to have lapsed and been registered again, some now by gambling sites, and warns before more fall.">
   <meta property="og:title" content="Lapsed: USAID's links now sell bets">
-  <meta property="og:description" content="The websites of shut-down aid programs are expiring and being bought by gambling networks. Lapsed measures it and warns before more fall.">
+  <meta property="og:description" content="The domains of shut-down aid programs are lapsing, and gambling sites are catching some of them. Lapsed measures it and warns before more fall.">
   <meta property="og:image" content="img/before-hiv-link.jpg">
   <meta name="theme-color" content="#1a2039">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +58,7 @@
             </figure>
           </div>
         </div>
-        <p class="hero-sub">USAID shut down in 2025 and nobody renewed its programs' websites. Lapsed read <span data-num="aid_pages_read">4,364</span> archived usaid.gov pages: <span data-num="one_in">1 in 16</span> of the outside domains they link to has changed hands or is free to buy.</p>
+        <p class="hero-sub">USAID shut down in 2025. Lapsed read <span data-num="aid_pages_read">4,364</span> of its archived pages and checked the outside domains they link to: <span data-num="one_in">1 in 16</span> has lapsed, registered again by someone or free to buy.</p>
       </div>
     </section>
 
@@ -68,12 +68,12 @@
       <div class="ledger" role="list">
         <div class="row" role="listitem"><span class="whole" data-num="aid_pages_read">4,364</span><span class="dec"></span><span class="cap">archived usaid.gov pages read, from Common Crawl's crawls of February 2024 to January 2025</span></div>
         <div class="row" role="listitem"><span class="whole" data-num="candidate_domains">921</span><span class="dec"></span><span class="cap">outside domains they link to, leaving out the 100,000 most visited sites and official .gov, .mil, .edu and .int</span></div>
-        <div class="row" role="listitem"><span class="whole" data-num="pct_whole">6</span><span class="dec" data-num="pct_dec">.1</span><span class="cap">per cent of the checkable ones are now registered to someone else or free to buy (95% interval <span data-num="ci">4.7–7.9</span>)</span></div>
-        <div class="row" role="listitem"><span class="whole" data-num="reregistered">34</span><span class="dec"></span><span class="cap">registered again by someone new after USAID linked them</span></div>
+        <div class="row" role="listitem"><span class="whole" data-num="pct_whole">6</span><span class="dec" data-num="pct_dec">.1</span><span class="cap">per cent: <span data-num="lapsed_k">50</span> of the <span data-num="checkable">820</span> domains whose registry answered have lapsed since usaid.gov linked them (95% interval <span data-num="ci">4.7–7.9</span>)</span></div>
+        <div class="row" role="listitem"><span class="whole" data-num="reregistered">34</span><span class="dec"></span><span class="cap">registered again after usaid.gov linked them. Checked by hand: <span data-num="hc_bad">15</span> now serve gambling, spam or piracy, and <span data-num="hc_original">3</span> look like the original group</span></div>
         <div class="row" role="listitem"><span class="whole" data-num="free">16</span><span class="dec"></span><span class="cap">free for anyone to register today: kept private, only named in alert drafts</span></div>
-        <div class="row" role="listitem"><span class="whole" data-num="renewal">84</span><span class="dec"></span><span class="cap">reach their renewal date within 60 days, with no program left to pay for them</span></div>
+        <div class="row" role="listitem"><span class="whole" data-num="renewal">84</span><span class="dec"></span><span class="cap">reach their renewal date within 60 days: the next ones to watch</span></div>
       </div>
-      <p class="stats-note">Measured on <span data-num="measured_on">12 December 2026</span>. A domain counts as checkable when its registry answers RDAP; <span data-num="unknown">101</span> did not.</p>
+      <p class="stats-note">Measured on <span data-num="measured_on">12 December 2026</span> in one run, and <a href="data/snapshot.json">the data is public</a>. A domain counts as checkable when its registry answers RDAP; <span data-num="unknown">101</span> did not. A domain caught before the first crawl that shows its link is not counted, so these numbers are a floor.</p>
     </section>
 
     <!-- SHOWCASE: one frame, three distances -->
@@ -99,11 +99,11 @@
         <li><strong>65,000 a day</strong> expired domains registered again, worldwide (Infoblox, 2026)</li>
       </ul>
       <div class="about-text">
-        <h2 id="about-title" class="about-title">After the headlines, nobody renews</h2>
-        <p class="statement"><img class="dropcap" src="img/usaid-hiv-square.jpg" width="720" height="720" alt="A mother kisses her baby in a clinic; photograph from usaid.gov's HIV and family planning page">When a program was cut, nobody paid to renew its domain. It lapsed, someone caught it the day it dropped, and inherited its trust.</p>
+        <h2 id="about-title" class="about-title">After the headlines, domains lapse</h2>
+        <p class="statement"><img class="dropcap" src="img/usaid-hiv-square.jpg" width="720" height="720" alt="A mother kisses her baby in a clinic; photograph from usaid.gov's HIV and family planning page">When a program is cut, its domain can go unpaid. It lapses, and whoever registers it next inherits its trust.</p>
         <div class="about-body">
-          <p>Each USAID program had a website, a shelf of PDFs, posters in clinics and an inbox people still write to. Whoever owns the domain now receives all of it: the links on official pages, the printed QR codes, the email.</p>
-          <p class="soft">Gambling networks pay for exactly that, because links from government pages lift them in search results. The people who followed those links were looking for HIV guidance, maternal-health tools and nutrition data.</p>
+          <p>Each program had a website, a shelf of PDFs and an address printed on its materials. Whoever holds the domain next receives everything that still points at it: links on official pages, printed addresses, email.</p>
+          <p class="soft">Gambling sites <a href="https://www.casino.org/news/report-offshore-gambling-sites-spent-millions-expired-domains/">spend millions</a> on expired domains for the standing they carry in search; Google's spam rules call it <a href="https://developers.google.com/search/docs/essentials/spam-policies#expired-domains">expired domain abuse</a>. The links on usaid.gov promised HIV guidance, tuberculosis programs, newborn health and a COVID-19 site.</p>
         </div>
       </div>
     </section>
@@ -124,12 +124,12 @@
       <div class="panel">
         <img src="img/rdap-record.jpg" width="1440" height="810" alt="" loading="lazy">
         <h3 class="verb">Ask</h3>
-        <p class="panel-text">We ask each domain's official registry, through RDAP, when it was registered. A domain registered after USAID linked it has changed hands.</p>
+        <p class="panel-text">We ask each domain's official registry, through RDAP, when it was registered. A date later than USAID's link means the old registration ended and the name was registered again.</p>
       </div>
       <div class="panel">
         <img src="img/now-advancingpartners.jpg" width="900" height="506" alt="" loading="lazy">
         <h3 class="verb">Look</h3>
-        <p class="panel-text">We open today's homepage like any visitor would and label what it serves: gambling, adult content, loans, a parking page, or nothing at all.</p>
+        <p class="panel-text">We open today's homepage like any visitor would, then check every domain registered again by hand: what it serves, which registrar caught it, and whether it copies the old site.</p>
       </div>
       <div class="panel">
         <img src="img/usaid-hiv-photo.jpg" width="1440" height="528" alt="" loading="lazy">
@@ -140,10 +140,10 @@
 
     <!-- LIST: the cases, table pushed right; the live check on the left -->
     <section id="cases" class="cases" aria-labelledby="cases-title">
-      <h2 id="cases-title" class="cases-title"><span>Thirty-four domains</span> <span>changed hands.</span></h2>
+      <h2 id="cases-title" class="cases-title"><span>Thirty-four domains</span> <span>registered again.</span></h2>
       <div class="cases-body">
         <form id="check" class="check" autocomplete="off">
-          <h3 class="check-title">Check a link</h3>
+          <h3 class="check-title">Check an old link</h3>
           <label for="check-input">Paste a link or a domain from an old aid document</label>
           <div class="check-row">
             <input id="check-input" name="q" type="text" inputmode="url" placeholder="advancingpartners.org" required>
@@ -155,14 +155,12 @@
         <div class="table">
           <p class="table-name">Domains</p>
           <div>
-            <p id="case-lead" class="case-lead">Checked by hand: 10 of 34.</p>
+            <p id="case-lead" class="case-lead">Checked by hand: all 34. Each domain links to the usaid.gov page that pointed to it.</p>
             <ol id="case-list" class="case-list">
-              <li><span class="kind">Gambling</span><span class="place">advancingpartners.org<small>Family Planning/HIV Integration Quality Assurance Tool</small></span><span class="value">13 Jun 2026</span></li>
+              <li><span class="kind">Lottery</span><span class="place">advancingpartners.org<small>Family Planning/HIV Integration Quality Assurance Tool</small></span><span class="value">13 Jun 2026</span></li>
             </ol>
-            <details id="case-more" class="case-more" hidden>
-              <summary>More registered again, not yet checked by hand</summary>
-              <p class="case-rest"></p>
-            </details>
+            <p id="case-quiet" class="case-group"><strong>For sale, parked or no website (13).</strong> The full list is in the public dataset.</p>
+            <p id="case-original" class="case-group"><strong>The original group again (3).</strong> internetca.info, womeninenergy.or.tz, atiprogram.com.</p>
           </div>
         </div>
       </div>
@@ -171,19 +169,21 @@
     <!-- PROOF: who else is working on this, as one sentence -->
     <section class="proof" aria-labelledby="proof-title">
       <h2 id="proof-title" class="proof-title">Others are counting</h2>
-      <p class="names"><span class="name">Backlinking.com's auction audit</span>, <span class="name">Infoblox</span>, <span class="name">Google Search</span>, <span class="name">the End of Term Web Archive</span>, <span class="name">the Data Rescue Project</span>, <span class="name">NetBeacon</span>.</p>
-      <p class="proof-coda">They count domains after they are sold, or save the pages. None of them watches what aid programs left behind, or warns before a domain drops.</p>
+      <p class="names"><span class="name"><a href="https://www.casino.org/news/report-offshore-gambling-sites-spent-millions-expired-domains/">Backlinking.com's auction audit</a></span>, <span class="name"><a href="https://thehackernews.com/2026/08/hackers-spend-nearly-7-million-on.html">Infoblox</a></span>, <span class="name"><a href="https://developers.google.com/search/docs/essentials/spam-policies#expired-domains">Google Search</a></span>, <span class="name"><a href="https://eotarchive.org/">the End of Term Web Archive</a></span>, <span class="name"><a href="https://www.datarescueproject.org/">the Data Rescue Project</a></span>, <span class="name"><a href="https://netbeacon.org/">NetBeacon</a></span>.</p>
+      <p class="proof-coda">They count domains after they are sold, or save the pages. As far as we could find, none of them watches what aid programs left behind or warns before a domain drops.</p>
     </section>
 
     <!-- FAQ: large questions, answers beside -->
     <section class="faq" aria-labelledby="faq-title">
       <div class="qa"><h2 id="faq-title" class="q soft">Fair questions</h2><div></div></div>
-      <div class="qa"><h3 class="q">Isn't this just casino spam?</h3><p class="a">The casino is what you see. What changed hands is the trust of a health program: its links on official pages, its printed QR codes and any email still sent to it. The people clicking were looking for HIV and maternal-health guidance.</p></div>
-      <div class="qa"><h3 class="q">Is every new owner a criminal?</h3><p class="a">No. A domain registered after USAID linked it has changed hands, nothing more. We label what each one serves today and call a case verified only after checking it by hand.</p></div>
-      <div class="qa"><h3 class="q">Do you publish free domains?</h3><p class="a">Never. Free domains and domains close to renewal stay in a private list, with alert drafts for whoever can still renew them. This page shows counts and domains that are already taken.</p></div>
-      <div class="qa"><h3 class="q">What can't Lapsed see?</h3><p class="a">Pages Common Crawl never archived, country domains without RDAP, email traffic and what visitors actually did. The numbers are a sample, with a 95% interval, measured on <span data-num="measured_on">12 December 2026</span>.</p></div>
+      <div class="qa"><h3 class="q">Isn't this just casino spam?</h3><p class="a">The casino is what you see. What it took over is a health program's standing: its links on official pages, the address printed on its materials and any email still sent there. Those links promised HIV and maternal-health guidance.</p></div>
+      <div class="qa"><h3 class="q">Is every new holder a criminal?</h3><p class="a">No. A new registration date only says the old registration ended and the name was registered again. We checked all <span data-num="hand_checked">34</span> by hand: <span data-num="hc_original">3</span> look like the original group, <span data-num="hc_quiet">13</span> show nothing or are for sale, and the rest serve gambling, spam or a copy of the old site.</p></div>
+      <div class="qa"><h3 class="q">Do you publish free domains?</h3><p class="a">Never. Free domains and domains close to renewal stay in a private list, with alert drafts for whoever can still renew them. Anyone could find them in the same public data; this page just does not hand out the list.</p></div>
+      <div class="qa"><h3 class="q">What can't Lapsed see?</h3><p class="a">Pages Common Crawl never archived, country domains without RDAP, email traffic and what visitors actually did. A domain caught before the first crawl that shows its link is missed, so the counts are a floor, measured on <span data-num="measured_on">12 December 2026</span>.</p></div>
       <div class="qa"><h3 class="q">How do you measure safely?</h3><p class="a">Public archives, DNS-over-HTTPS, each registry's RDAP record and a normal visit to public homepages. Nothing was registered, bought or logged into.</p></div>
+      <div class="qa"><h3 class="q">Was it your program's domain?</h3><p class="a">If it is still yours, renew it for several years or hand it to a partner who will keep it: an unused domain still receives links and email. If it lapsed, warn partners and anyone who prints the address, and report abuse to the registrar the check names. Old pages can be saved at the <a href="https://web.archive.org/save">Internet Archive</a>.</p></div>
       <div class="qa"><h3 class="q">Can I run it myself?</h3><p class="a">Yes. One command, Python's standard library, no API keys. The code and the public dataset are on <a href="https://github.com/Ruby570bocadito/lapsed">GitHub</a>.</p></div>
+      <div class="qa"><h3 class="q">Found an error?</h3><p class="a">Open an issue on <a href="https://github.com/Ruby570bocadito/lapsed/issues">GitHub</a>. Corrections go into the public dataset with a note, and whoever holds one of these domains now can ask for a review.</p></div>
     </section>
   </main>
 
@@ -201,7 +201,7 @@
       </ul>
     </div>
     <div class="legal">
-      <span>Built in 24 hours for the Blind Spot hackathon, December 2026. MIT licence.</span>
+      <span>Built during the Blind Spot hackathon, 12–13 December 2026, by Ruby570bocadito. MIT licence.</span>
       <span>Photographs: USAID (U.S. Government work, public domain), via the Internet Archive. Screenshots taken 12 December 2026.</span>
     </div>
     <p class="giant" aria-hidden="true">Lapsed</p>

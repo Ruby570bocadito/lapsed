@@ -1,32 +1,172 @@
 {
  "advancingpartners.org": {
-  "note": "Linked from usaid.gov's HIV page as the 'Family Planning/HIV Integration Quality Assurance Tool'. Re-registered 2026-06-13; now an Indonesian lottery/gambling site (OLXTOTO). Checked by hand on 2026-12-12."
+  "note": "Linked from usaid.gov's HIV page as the 'Family Planning/HIV Integration Quality Assurance Tool'. Re-registered 2026-06-13; now an Indonesian lottery/gambling site (OLXTOTO). Checked by hand on 2026-12-12.",
+  "kind": "gambling",
+  "label": "Lottery"
  },
  "digitalinvestmentprinciples.org": {
-  "note": "Linked from usaid.gov/cii/digital-health as the 'Principles of Donor Alignment for Digital Health'. Re-registered 2026-06-13; now promotes casinos outside Germany's self-exclusion register (OASIS). Checked by hand on 2026-12-12."
+  "note": "Linked from usaid.gov/cii/digital-health as the 'Principles of Donor Alignment for Digital Health'. Re-registered 2026-06-13; now promotes casinos outside Germany's self-exclusion register (OASIS). Checked by hand on 2026-12-12.",
+  "kind": "gambling",
+  "label": "Casinos"
  },
  "usaidrdw.org": {
-  "note": "Domain with 'usaid' in its name, linked from a USAID Asia press release. Re-registered 2026-03-26; now an Indonesian slot-gambling page (OMPONG188). Checked by hand on 2026-12-12."
+  "note": "Domain with 'usaid' in its name, linked from a USAID Asia press release. Re-registered 2026-03-26; now an Indonesian slot-gambling page (OMPONG188). Checked by hand on 2026-12-12.",
+  "kind": "gambling",
+  "label": "Slots"
  },
  "nigeriasolarcapitalpartners.com": {
-  "note": "Linked from USAID's Power Africa private-sector page. Re-registered 2026-06-29; now a Chinese online slots platform ('PG'). Checked by hand on 2026-12-12."
+  "note": "Linked from USAID's Power Africa private-sector page. Re-registered 2026-06-29; now a Chinese online slots platform ('PG'). Checked by hand on 2026-12-12.",
+  "kind": "gambling",
+  "label": "Slots"
  },
  "marketlinks.org": {
-  "note": "MarketLinks, linked from usaid.gov. Registered again on 2025-09-24; now 'Best Crypto Casinos (2026)'. Checked by hand on 2026-12-12."
+  "note": "MarketLinks, linked from usaid.gov. Registered again on 2025-09-24; now 'Best Crypto Casinos (2026)'. Checked by hand on 2026-12-12.",
+  "kind": "gambling",
+  "label": "Crypto casinos"
  },
  "trueeswatini.com": {
-  "note": "Linked from usaid.gov as a service that 'provides STI education and scheduling' in Eswatini. Registered again on 2026-03-08; now an Indonesian slot-gambling page (JOHORTOTO). Receives email. Checked by hand on 2026-12-12."
+  "note": "Linked from usaid.gov as a service that 'provides STI education and scheduling' in Eswatini. Registered again on 2026-03-08; now an Indonesian slot-gambling page (JOHORTOTO). Receives email. Checked by hand on 2026-12-12.",
+  "kind": "gambling",
+  "label": "Slots"
  },
  "azecovid19.org": {
-  "note": "A COVID-19 site for Azerbaijan linked from usaid.gov. Registered again on 2026-09-16; now promotes Pin-Up bookmakers. Checked by hand on 2026-12-12."
+  "note": "A COVID-19 site for Azerbaijan linked from usaid.gov. Registered again on 2026-09-16; now promotes Pin-Up bookmakers. Checked by hand on 2026-12-12.",
+  "kind": "gambling",
+  "label": "Bookmaker"
  },
  "jordankmportal.com": {
-  "note": "Jordan Knowledge Management Portal linked from usaid.gov. Registered again on 2025-06-05; now redirects to a game top-up shop (DAGET77). Checked by hand on 2026-12-12."
+  "note": "Jordan Knowledge Management Portal linked from usaid.gov. Registered again on 2025-06-05; now redirects to a game top-up shop (DAGET77). Checked by hand on 2026-12-12.",
+  "kind": "spam",
+  "label": "Game top-up shop"
  },
  "africa-rising.net": {
-  "note": "Africa RISING (agricultural research program) linked from usaid.gov. Registered again on 2025-06-03; now redirects to a pirated PC games site (Ocean of Games). Receives email. Checked by hand on 2026-12-12."
+  "note": "Africa RISING (agricultural research program) linked from usaid.gov. Registered again on 2025-06-03; now redirects to a pirated PC games site (Ocean of Games). Receives email. Checked by hand on 2026-12-12.",
+  "kind": "spam",
+  "label": "Piracy"
  },
  "tbcare2.org": {
-  "note": "TB CARE II (tuberculosis program) linked from usaid.gov. Registered again on 2025-12-17; shows no page but has mail servers, so it can receive email sent to the old program. Checked by hand on 2026-12-12."
+  "note": "TB CARE II (tuberculosis program) linked from usaid.gov. Registered again on 2025-12-17; shows no page but has mail servers, so it can receive email sent to the old program. Checked by hand on 2026-12-12.",
+  "kind": "no site",
+  "label": "No website"
+ },
+ "vayotsdzorwineroute.com": {
+  "note": "The Vayots Dzor wine route in Armenia, linked from USAID Armenia's program updates. Registered again on 2025-05-02; now 'Pin Up Casino Bangladesh'. Checked by hand on 2026-12-12.",
+  "kind": "gambling",
+  "label": "Casino"
+ },
+ "creda.in": {
+  "note": "Linked as the Chhattisgarh Renewable Energy Development Agency, a state agency in India. Registered again on 2026-08-31; now a 'sarkari result' government-jobs clickbait site. Checked by hand on 2026-12-12.",
+  "kind": "spam",
+  "label": "Clickbait"
+ },
+ "ewmi-cgp.org": {
+  "note": "East-West Management Institute's Collaborative Governance Program in Kyrgyzstan. Registered again on 2025-01-12; now a generic blog carrying links to unrelated Indonesian businesses. Checked by hand on 2026-12-12.",
+  "kind": "spam",
+  "label": "Link farm"
+ },
+ "usaidwildlifeasia.org": {
+  "note": "USAID Wildlife Asia. Registered again on 2025-12-19 at a Japanese registrar; now a Thai lifestyle blog linking to unrelated sites. It has mail servers. Checked by hand on 2026-12-12.",
+  "kind": "spam",
+  "label": "Link farm"
+ },
+ "womenconnectindia.com": {
+  "note": "WomenConnect Challenge India, run by USAID and Reliance Foundation. Registered again on 2025-12-29; it redirects to digital-arrival-card.com, a non-government portal for travel arrival cards. Checked by hand on 2026-12-12.",
+  "kind": "spam",
+  "label": "Redirect"
+ },
+ "stoppingassuccess.org": {
+  "note": "Stopping As Success+, USAID-funded research on locally led development. Registered again on 2025-11-24; it now redirects to a cruise travel blog. Checked by hand on 2026-12-12.",
+  "kind": "spam",
+  "label": "Redirect"
+ },
+ "digitalfrontiersdai.com": {
+  "note": "Digital Frontiers, a USAID project run by DAI. Registered again on 2026-09-03 through Gname 499 Inc; it shows a copy of the old resource library. Who holds it is unknown. Checked by hand on 2026-12-12.",
+  "kind": "copy",
+  "label": "Copy of old site"
+ },
+ "unepdtu.org": {
+  "note": "UNEP DTU Partnership, cited on a USAID mini-grid page. Registered again on 2025-09-14 through Gname.com; it shows a copy of the old site. Who holds it is unknown. Checked by hand on 2026-12-12.",
+  "kind": "copy",
+  "label": "Copy of old site"
+ },
+ "civicspace.tech": {
+  "note": "CivicSpace.Tech, linked from usaid.gov's democracy publications. Registered again on 2026-11-23; it shows the old site rebuilt, with links into the Internet Archive. Who holds it is unknown. Checked by hand on 2026-12-12.",
+  "kind": "copy",
+  "label": "Copy of old site"
+ },
+ "afgdiasporahub.com": {
+  "note": "Afghan Diaspora Hub, linked from usaid.gov's page on support for Afghan allies. Registered again on 2024-11-01 and listed for sale. An archived copy from 29 September 2023 already shows a slot-gambling page. Checked by hand on 2026-12-12.",
+  "kind": "parked",
+  "label": "For sale"
+ },
+ "devergy.com": {
+  "note": "Devergy, a Tanzanian solar mini-grid company in a USAID case study. Caught on 2026-01-24 through DropCatch.com and parked as 'coming soon'. It has mail servers. Checked by hand on 2026-12-12.",
+  "kind": "parked",
+  "label": "Parked"
+ },
+ "ghstar.org": {
+  "note": "Sustaining Technical and Analytic Resources (STAR), a global health program linked from usaid.gov's tuberculosis page. Registered again on 2025-03-05 through Gname.com; no website. Checked by hand on 2026-12-12.",
+  "kind": "no site",
+  "label": "No website"
+ },
+ "savinglivesatbirth.net": {
+  "note": "Saving Lives at Birth, a maternal and newborn health challenge linked from usaid.gov. Registered again on 2025-05-21; the server behind it returns an error. Checked by hand on 2026-12-12.",
+  "kind": "no site",
+  "label": "No website"
+ },
+ "afcorpinvestments.com": {
+  "note": "Linked from Power Africa's private-sector page. Registered again on 2026-10-07; no working website, but it has mail servers. Checked by hand on 2026-12-12.",
+  "kind": "no site",
+  "label": "No website"
+ },
+ "astae.net": {
+  "note": "Asia Sustainable and Alternative Energy Program (World Bank), cited in a USAID mini-grid case study. Registered again on 2025-12-27; the server refuses visitors. Checked by hand on 2026-12-12.",
+  "kind": "no site",
+  "label": "No website"
+ },
+ "gvepinternational.org": {
+  "note": "GVEP International, an energy-access charity whose mini-grid briefing USAID cited. Caught on 2026-05-30 through DropCatch.com; the site returns a server error. Checked by hand on 2026-12-12.",
+  "kind": "no site",
+  "label": "No website"
+ },
+ "janathakshan.com": {
+  "note": "Janathakshan, a Sri Lankan sustainable-energy organisation on a USAID mini-grid page. Registered again on 2026-08-05 through Alibaba Cloud; no website. Checked by hand on 2026-12-12.",
+  "kind": "no site",
+  "label": "No website"
+ },
+ "oshcity.kg": {
+  "note": "Osh city's map site, linked from a USAID Kyrgyz Republic story. Registered again on 2026-06-16; no website. Checked by hand on 2026-12-12.",
+  "kind": "no site",
+  "label": "No website"
+ },
+ "sovinfra.com": {
+  "note": "Linked from Power Africa's private-sector page. Registered again on 2025-11-20; no website. Checked by hand on 2026-12-12.",
+  "kind": "no site",
+  "label": "No website"
+ },
+ "startpathempodera.com": {
+  "note": "Mastercard Start Path Empodera, linked from usaid.gov's digital finance page. Caught on 2026-09-03 through DropCatch.com; no website. Checked by hand on 2026-12-12.",
+  "kind": "no site",
+  "label": "No website"
+ },
+ "wadi-mea.com": {
+  "note": "A project site of Mendez England & Associates, linked from USAID Armenia. Registered again on 2026-04-23; the server refuses visitors. Checked by hand on 2026-12-12.",
+  "kind": "no site",
+  "label": "No website"
+ },
+ "internetca.info": {
+  "note": "Central Asian Internet Forum. Registered again on 2025-10-16 at a Kazakh registrar; it serves the forum's own 2026 edition, so it looks like the original organisers. Checked by hand on 2026-12-12.",
+  "kind": "original",
+  "label": "Original group"
+ },
+ "womeninenergy.or.tz": {
+  "note": "Tanzania Women in Energy Network (TaWoE), linked from Power Africa. Registered again on 2025-03-15; it serves the network's own site, so it looks like the original group. Checked by hand on 2026-12-12.",
+  "kind": "original",
+  "label": "Original group"
+ },
+ "atiprogram.com": {
+  "note": "USAID Africa Trade & Investment Program. Registered again on 2026-07-24; it serves the same Squarespace site seen in the archive in 2022, so it looks like the original holder. Checked by hand on 2026-12-12.",
+  "kind": "original",
+  "label": "Same site as before"
  }
 }

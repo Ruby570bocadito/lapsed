@@ -15,6 +15,28 @@ def wayback(url: str, ts: str) -> str:
     return f"https://web.archive.org/web/{ts}/{url}"
 
 
+# What a hand check found on a domain registered again, most serious first.
+KINDS = ("gambling", "spam", "copy", "parked", "no site", "original")
+
+
+def apply_verified(public: dict, verified: dict) -> dict:
+    """Merge the hand checks (data/public/verified.json) into a snapshot: note, kind and label per domain,
+    cases ordered by kind, and a count of what the checks found. A registration date only says a domain was
+    registered again; who holds it and what it serves is what the hand check adds."""
+    t = public["totals"]
+    if "reregistered_by_someone_else" in t:  # older snapshots used a name that claimed more than the data shows
+        t["registered_again"] = t.pop("reregistered_by_someone_else")
+    for c in public["cases"]:
+        v = verified.get(c["domain"], {})
+        c["verified"], c["kind"], c["label"] = v.get("note"), v.get("kind"), v.get("label")
+    rank = {k: i for i, k in enumerate(KINDS)}
+    public["cases"].sort(key=lambda c: (rank.get(c["kind"], len(KINDS)), not c["health"], c["domain"]))
+    checked = [c for c in public["cases"] if c["verified"]]
+    public["hand_check"] = {"checked": len(checked), "of": len(public["cases"]),
+                            "by_kind": {k: sum(c["kind"] == k for c in checked) for k in KINDS}}
+    return public
+
+
 def build(site: str, crawls: list[str], pages_considered: int, pages_with_result: int, hosts: int,
           rows: list[dict], verified: dict, today: dt.date) -> tuple[dict, dict]:
     counts = collections.Counter(r["status"] for r in rows)
@@ -62,7 +84,7 @@ def build(site: str, crawls: list[str], pages_considered: int, pages_with_result
             "candidate_domains": len(rows),
             "checkable_domains": checkable,
             "still_registered": counts["registered"] + counts["expiring"],
-            "reregistered_by_someone_else": counts["reregistered"],
+            "registered_again": counts["reregistered"],
             "free_to_register": counts["free"],
             "renewal_due_60_days": counts["expiring"],
             "no_rdap_or_error": counts["unknown"],
@@ -82,7 +104,7 @@ def build(site: str, crawls: list[str], pages_considered: int, pages_with_result
         "renewal_due": [{k: r.get(k) for k in ("domain", "health", "expires", "registrar")}
                         | {"contexts": r["contexts"][:3]} for r in rows if r["status"] == "expiring"],
     }
-    return public, private
+    return apply_verified(public, verified), private
 
 
 def write(public: dict, private: dict, out: Path) -> None:

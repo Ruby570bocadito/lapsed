@@ -15,19 +15,30 @@ def long_date(iso: str) -> str:
     return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
 
 
-rows = ["| Domain | Linked from usaid.gov as | Registered again | What it serves now |", "|---|---|---|---|"]
-for c in snap["cases"]:
-    if not c.get("verified"):
-        continue
-    esc = lambda x: x.replace("|", "\\|").replace("\n", " ").strip()
-    if c["now"]["labels"]:
-        now = f"{c['now']['labels'][0]}: {esc(c['now']['title'])[:58]}"
-    else:
-        now = "no page" + ("; still receives email" if c.get("receives_mail") else "")
+esc = lambda x: x.replace("|", "\\|").replace("\n", " ").strip()  # noqa: E731
+loud = [c for c in snap["cases"] if c.get("kind") in ("gambling", "spam", "copy")]
+rows = ["| Domain | Linked from usaid.gov as | Registered again | What it serves now (checked by hand) |", "|---|---|---|---|"]
+for c in loud:
+    now = c["label"] + ("; receives email" if c.get("receives_mail") else "")
     rows.append(f"| `{c['domain']}` | [{esc(c['anchor'] or 'link')}]({c['aid_page_archived']}) | {c['reregistered_on']} | {now} |")
-others = [c["domain"] for c in snap["cases"] if not c.get("verified")]
-cases = "\n".join(rows) + (f"\n\nAlso registered again, not yet checked by hand: {', '.join('`'+d+'`' for d in others)}."
-                           if others else "")
+
+
+def sentence(kinds):
+    items = [c for c in snap["cases"] if c.get("kind") in kinds]
+    notes = lambda c: [n for n in (c["label"].lower() if c["kind"] == "parked" else "",  # noqa: E731
+                                   "receives email" if c.get("receives_mail") else "") if n]
+    return len(items), ", ".join(f"`{c['domain']}`" + (f" ({', '.join(notes(c))})" if notes(c) else "") for c in items)
+
+
+nq, quiet = sentence(("parked", "no site"))
+no, original = sentence(("original",))
+unchecked = [c["domain"] for c in snap["cases"] if not c.get("kind")]
+cases = ("\n".join(rows) + f"\n\n**For sale, parked or no website ({nq}):** {quiet}.\n\n"
+         f"**The original group again ({no}):** {original}."
+         + (f"\n\nNot checked by hand yet: {', '.join(unchecked)}." if unchecked else "")
+         + "\n\nEach note, with what was seen and when, is in [`data/public/verified.json`](data/public/verified.json).")
+h = snap.get("hand_check", {"checked": 0, "of": len(snap["cases"]), "by_kind": {}})
+k = h["by_kind"]
 failed = t["aid_pages_considered"] - t["aid_pages_read"]
 values = {
     "{{VIDEO}}": "coming soon",
@@ -35,7 +46,14 @@ values = {
     "{{PAGES}}": f"{t['aid_pages_read']:,}",
     "{{DOMAINS}}": f"{t['candidate_domains']:,}",
     "{{CHECKABLE}}": f"{t['checkable_domains']:,}",
-    "{{REREG}}": str(t["reregistered_by_someone_else"]),
+    "{{REREG}}": str(t.get("registered_again", t.get("reregistered_by_someone_else"))),
+    "{{CHECKED}}": str(h["checked"]),
+    "{{BAD}}": str(k.get("gambling", 0) + k.get("spam", 0)),
+    "{{GAMBLING}}": str(k.get("gambling", 0)),
+    "{{COPY}}": str(k.get("copy", 0)),
+    "{{QUIET}}": str(k.get("parked", 0) + k.get("no site", 0)),
+    "{{ORIGINAL}}": str(k.get("original", 0)),
+    "{{LAPSED_K}}": str(share["k"]),
     "{{FREE}}": str(t["free_to_register"]),
     "{{PCT}}": str(share["pct"]),
     "{{CI_LO}}": str(share["ci95_pct"][0]),
