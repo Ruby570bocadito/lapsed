@@ -221,10 +221,28 @@ behind by closed aid programs. Germany's government says it has no rules for its
 git clone https://github.com/Ruby570bocadito/lapsed && cd lapsed/pipeline
 python -m lapsed scan --max-pages 6000   # about 30 minutes; caches everything in pipeline/cache
 python -m lapsed alerts                  # private alert drafts in data/private/alerts (not sent)
+python -m lapsed check report.pdf.txt --date 2023-05   # every address in an old document, against its date
 python -m unittest discover -s tests     # tests
 ```
 
 Python 3.10+ and the standard library only. No API keys.
+
+### For an organisation: watch your own domains, privately
+
+```
+$ python -m lapsed check our-domains.txt --date 2024-01 --ics renewals.ics
+┌────────────────────┬───────────────────────────────────┬────────────┬────────────┐
+│ address            │ what it means                     │ registered │ expires    │
+├────────────────────┼───────────────────────────────────┼────────────┼────────────┤
+│ trueeswatini.com   │ registered again after 2024-01-31 │ 2026-03-08 │ 2027-03-08 │
+│ who.int            │ same registration                 │ 1998-06-05 │ —          │
+└────────────────────┴───────────────────────────────────┴────────────┴────────────┘
+```
+
+It runs on your machine and asks only the registries and DNS: your list is never published or sent to us. It exits with
+status 1 when an address needs attention (registered again after the date, free, or due for renewal within 60 days), so a
+monthly scheduled job can alert someone before a domain drops; `--ics` writes calendar reminders 30 days before each
+expiry. The same check is on the site, for a pasted document.
 
 ## What's next
 

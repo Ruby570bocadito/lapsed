@@ -133,6 +133,12 @@ def main() -> None:
     s.add_argument("--out", default=str(HERE.parent / "data"))
     a = sub.add_parser("alerts", help="write private alert drafts from the last scan (never sent, never published)")
     a.add_argument("--out", default=str(HERE.parent / "data"))
+    c = sub.add_parser("check", help="check every web address in a document, or your own list, against its date")
+    c.add_argument("items", nargs="+", help="files (text, HTML, CSV…) or addresses")
+    c.add_argument("--date", help="the document's date, YYYY-MM or YYYY-MM-DD")
+    c.add_argument("--ics", help="write calendar reminders 30 days before each expiry to this file")
+    c.add_argument("--json", action="store_true", help="print JSON instead of a table")
+    c.add_argument("--cache", default=str(HERE / "cache"))
     v = sub.add_parser("verify", help="merge the hand checks in data/public/verified.json into the last snapshot")
     v.add_argument("--out", default=str(HERE.parent / "data"))
     args = p.parse_args()
@@ -142,6 +148,9 @@ def main() -> None:
         from . import alerts
         written = alerts.build(Path(args.out))
         log(f"{len(written)} alert drafts in {Path(args.out) / 'private' / 'alerts'} (private, not sent)")
+    elif args.cmd == "check":
+        from . import doccheck
+        raise SystemExit(doccheck.run(args.items, args.date, Path(args.cache), args.ics, args.json, log))
     elif args.cmd == "verify":
         from .report import apply_verified
         snap = Path(args.out) / "public" / "snapshot.json"

@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from lapsed import classify, domains, report  # noqa: E402
+from lapsed import classify, doccheck, domains, report  # noqa: E402
 
 PSL_SAMPLE = """
 // ===BEGIN ICANN DOMAINS===
@@ -115,6 +115,28 @@ class TestHandCheck(unittest.TestCase):
         self.assertEqual(out["hand_check"]["of"], 3)
         self.assertEqual(out["hand_check"]["by_kind"]["original"], 1)
         self.assertIsNone(out["cases"][2]["kind"])
+
+
+class TestDocumentCheck(unittest.TestCase):
+    """`lapsed check`: every address in a document, judged against the document's date."""
+
+    def test_extracts_registrable_domains_once(self):
+        psl = domains.PublicSuffixList("com\norg\nco.uk\n// ===BEGIN PRIVATE DOMAINS===\nblogspot.com\n")
+        text = "See https://www.example.org/report.pdf, mail info@example.org, and shop.example.co.uk/x; x.blogspot.com"
+        self.assertEqual(doccheck.extract_domains(text, psl), ["example.org", "example.co.uk", "blogspot.com"])
+
+    def test_document_month_means_its_last_day(self):
+        self.assertEqual(doccheck.document_end("2023-02"), dt.date(2023, 2, 28))
+        self.assertEqual(doccheck.document_end("2023-12"), dt.date(2023, 12, 31))
+
+    def test_verdicts(self):
+        today, since = dt.date(2026, 12, 12), dt.date(2023, 5, 31)
+        reg = lambda c, e: {"rdap": "registered", "created": c, "expires": e}  # noqa: E731
+        self.assertEqual(doccheck.verdict(reg("2026-03-08", "2027-03-08"), since, today), "registered again")
+        self.assertEqual(doccheck.verdict(reg("2001-01-01", "2027-01-20"), since, today), "renewal due")
+        self.assertEqual(doccheck.verdict(reg("2001-01-01", "2030-01-01"), since, today), "same registration")
+        self.assertEqual(doccheck.verdict({"rdap": "not-registered", "dns": "nxdomain"}, since, today), "free")
+        self.assertTrue(doccheck.verdict({"rdap": "not-registered", "dns": "records"}, since, today).startswith("unclear"))
 
 
 if __name__ == "__main__":
