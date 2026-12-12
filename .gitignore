@@ -18,3 +18,7 @@ web/dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Raw evidence screenshots (uncropped; some contain explicit gambling ads) and design-tool output
+web/img/raw/
+.taste-skill/

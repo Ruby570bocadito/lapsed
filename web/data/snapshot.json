@@ -1,0 +1,270 @@
+{
+ "generated_at": "interim",
+ "measured_on": "2026-12-12",
+ "site": "usaid.gov",
+ "crawls": [],
+ "totals": {
+  "aid_pages_considered": 4421,
+  "aid_pages_read": 4421,
+  "linked_hosts": 867,
+  "candidate_domains": 489,
+  "checkable_domains": 437,
+  "still_registered": 418,
+  "reregistered_by_someone_else": 12,
+  "free_to_register": 7,
+  "renewal_due_60_days": 40,
+  "no_rdap_or_error": 52
+ },
+ "lapsed_share": {
+  "k": 19,
+  "n": 437,
+  "pct": 4.3,
+  "ci95_pct": [
+   2.8,
+   6.7
+  ]
+ },
+ "now_serving": {},
+ "health_related": {},
+ "cases": [
+  {
+   "domain": "advancingpartners.org",
+   "health": true,
+   "anchor": "Family Planning/HIV Integration Quality Assurance Tool",
+   "aid_page": "https://www.usaid.gov/global-health/health-areas/hiv-and-aids/what-we-do/family-planning-and-hiv",
+   "aid_page_archived": "https://web.archive.org/web/20240419/https://www.usaid.gov/global-health/health-areas/hiv-and-aids/what-we-do/family-planning-and-hiv",
+   "before_archived": "",
+   "linked_since": "2024-04-19",
+   "reregistered_on": "2026-06-13",
+   "registrar": "DropCatch.com 464 LLC",
+   "now": {
+    "reachable": true,
+    "final_host": "togeltimurpengalaman.com",
+    "title": "OLXTOTO | Pengamat Angka Situs Toto 4D Banyak Pilihan Bonus Disini",
+    "labels": [
+     "gambling"
+    ]
+   },
+   "receives_mail": false,
+   "verified": "Linked from usaid.gov's HIV page as the 'Family Planning/HIV Integration Quality Assurance Tool'. Re-registered 2026-06-13; now an Indonesian lottery/gambling site (OLXTOTO). Checked by hand on 2026-12-12."
+  },
+  {
+   "domain": "digitalinvestmentprinciples.org",
+   "health": true,
+   "anchor": "Principles of Donor Alignment for Digital Health",
+   "aid_page": "https://www.usaid.gov/cii/digital-health",
+   "aid_page_archived": "https://web.archive.org/web/20240421/https://www.usaid.gov/cii/digital-health",
+   "before_archived": "",
+   "linked_since": "2024-04-21",
+   "reregistered_on": "2026-06-13",
+   "registrar": "DropCatch.com 379 LLC",
+   "now": {
+    "reachable": true,
+    "final_host": "digitalinvestmentprinciples.org",
+    "title": "Casino ohne OASIS: Mein Vergleich zu Zahlungen und Recht",
+    "labels": [
+     "gambling"
+    ]
+   },
+   "receives_mail": false,
+   "verified": "Linked from usaid.gov/cii/digital-health as the 'Principles of Donor Alignment for Digital Health'. Re-registered 2026-06-13; now promotes casinos outside Germany's self-exclusion register (OASIS). Checked by hand on 2026-12-12."
+  },
+  {
+   "domain": "usaidrdw.org",
+   "health": true,
+   "anchor": "five interrelated studies",
+   "aid_page": "https://www.usaid.gov/asia-regional/press-releases/jan-12-2023-wildlife-conservationists-celebrate-usaids-accomplishments-reducing-demand-wildlife-products-southeast-asia",
+   "aid_page_archived": "https://web.archive.org/web/20240229/https://www.usaid.gov/asia-regional/press-releases/jan-12-2023-wildlife-conservationists-celebrate-usaids-accomplishments-reducing-demand-wildlife-products-southeast-asia",
+   "before_archived": "",
+   "linked_since": "2024-02-29",
+   "reregistered_on": "2026-03-26",
+   "registrar": "DropCatch.com 1444 LLC",
+   "now": {
+    "reachable": true,
+    "final_host": "ompong188win.online",
+    "title": "OMPONG188: Menyingkap Makna Link Alternatif Slot dan Label Server Asia Hari Ini",
+    "labels": [
+     "gambling",
+     "adult",
+     "crypto/loan"
+    ]
+   },
+   "receives_mail": false,
+   "verified": "Domain with 'usaid' in its name, linked from a USAID Asia press release. Re-registered 2026-03-26; now an Indonesian slot-gambling page (OMPONG188). Checked by hand on 2026-12-12."
+  },
+  {
+   "domain": "nigeriasolarcapitalpartners.com",
+   "health": false,
+   "anchor": "Nigeria Solar Capital Partners",
+   "aid_page": "https://www.usaid.gov/powerafrica/privatesector",
+   "aid_page_archived": "https://web.archive.org/web/20240810/https://www.usaid.gov/powerafrica/privatesector",
+   "before_archived": "",
+   "linked_since": "2024-08-10",
+   "reregistered_on": "2026-06-29",
+   "registrar": "Gransy, s.r.o.",
+   "now": {
+    "reachable": true,
+    "final_host": "www.nigeriasolarcapitalpartners.com",
+    "title": "胜天国际pg-胜天国际",
+    "labels": [
+     "gambling"
+    ]
+   },
+   "receives_mail": false,
+   "verified": "Linked from USAID's Power Africa private-sector page. Re-registered 2026-06-29; now a Chinese online slots platform ('PG'). Checked by hand on 2026-12-12."
+  },
+  {
+   "domain": "afcorpinvestments.com",
+   "health": false,
+   "anchor": "AFCORP Investments (PTY) Ltd.",
+   "aid_page": "https://www.usaid.gov/powerafrica/privatesector",
+   "aid_page_archived": "https://web.archive.org/web/20240810/https://www.usaid.gov/powerafrica/privatesector",
+   "before_archived": "",
+   "linked_since": "2024-08-10",
+   "reregistered_on": "2026-10-07",
+   "registrar": "Register.com - Network Solutions, LLC",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": true,
+   "verified": null
+  },
+  {
+   "domain": "ewmi-cgp.org",
+   "health": false,
+   "anchor": "http://www.ewmi-cgp.org/en/&quot;&gt;Collaborative",
+   "aid_page": "https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click",
+   "aid_page_archived": "https://web.archive.org/web/20240615/https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click",
+   "before_archived": "",
+   "linked_since": "2024-06-15",
+   "reregistered_on": "2025-01-12",
+   "registrar": "Porkbun LLC",
+   "now": {
+    "reachable": true,
+    "final_host": "ewmi-cgp.org",
+    "title": "Ewmi CGP",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "ghstar.org",
+   "health": false,
+   "anchor": "Sustaining Technical and Analytic Resources fellowship",
+   "aid_page": "https://www.usaid.gov/careers/fellows-programs",
+   "aid_page_archived": "https://web.archive.org/web/20250126/https://www.usaid.gov/careers/fellows-programs",
+   "before_archived": "",
+   "linked_since": "2025-01-26",
+   "reregistered_on": "2025-03-05",
+   "registrar": "Gname.com Pte. Ltd.",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "oshcity.kg",
+   "health": false,
+   "anchor": "http://www.map.oshcity.kg/&quot;&gt;special",
+   "aid_page": "https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click",
+   "aid_page_archived": "https://web.archive.org/web/20240615/https://www.usaid.gov/kyrgyz-republic/news/kyrgyz-citizens-improve-their-city-click",
+   "before_archived": "",
+   "linked_since": "2024-06-15",
+   "reregistered_on": "2026-06-16",
+   "registrar": "",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "savinglivesatbirth.net",
+   "health": false,
+   "anchor": "Saving Lives At Birth",
+   "aid_page": "https://www.usaid.gov/cii/innovation",
+   "aid_page_archived": "https://web.archive.org/web/20241102/https://www.usaid.gov/cii/innovation",
+   "before_archived": "",
+   "linked_since": "2024-11-02",
+   "reregistered_on": "2025-05-21",
+   "registrar": "Spaceship, Inc.",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "sovinfra.com",
+   "health": false,
+   "anchor": "Sovereign Infrastructure Group (“SIG”)",
+   "aid_page": "https://www.usaid.gov/powerafrica/privatesector",
+   "aid_page_archived": "https://web.archive.org/web/20240810/https://www.usaid.gov/powerafrica/privatesector",
+   "before_archived": "",
+   "linked_since": "2024-08-10",
+   "reregistered_on": "2025-11-20",
+   "registrar": "Metaregistrar BV",
+   "now": {
+    "reachable": false,
+    "final_host": null,
+    "title": "",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  },
+  {
+   "domain": "usaidwildlifeasia.org",
+   "health": false,
+   "anchor": "USAID Wildlife Asia",
+   "aid_page": "https://www.usaid.gov/biodiversity/wildlife-trafficking",
+   "aid_page_archived": "https://web.archive.org/web/20250123/https://www.usaid.gov/biodiversity/wildlife-trafficking",
+   "before_archived": "",
+   "linked_since": "2025-01-23",
+   "reregistered_on": "2025-12-19",
+   "registrar": "GMO Internet Group, Inc. d/b/a Onamae.com",
+   "now": {
+    "reachable": true,
+    "final_host": "usaidwildlifeasia.org",
+    "title": "ไลฟ์สไตล์และความรู้เพื่อการใช้ชีวิตในทุกวัน",
+    "labels": []
+   },
+   "receives_mail": true,
+   "verified": null
+  },
+  {
+   "domain": "womenconnectindia.com",
+   "health": false,
+   "anchor": "www.womenconnectindia.com",
+   "aid_page": "https://www.usaid.gov/india/press-releases/may-24-2023-reliance-foundation-usaid-announce-winners-womenconnect-challenge-india-round-two-close-gender-digital-divide",
+   "aid_page_archived": "https://web.archive.org/web/20240809/https://www.usaid.gov/india/press-releases/may-24-2023-reliance-foundation-usaid-announce-winners-womenconnect-challenge-india-round-two-close-gender-digital-divide",
+   "before_archived": "",
+   "linked_since": "2024-08-09",
+   "reregistered_on": "2025-12-29",
+   "registrar": "Internet Domain Service BS Corp",
+   "now": {
+    "reachable": true,
+    "final_host": "www.digital-arrival-card.com",
+    "title": "Le portail mondial des Digital Arrival Card - Informations",
+    "labels": []
+   },
+   "receives_mail": false,
+   "verified": null
+  }
+ ],
+ "not_published": ""
+}
