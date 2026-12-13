@@ -1,0 +1,27 @@
+# Re-check the published domains and keep a dated record (data/public/history/). It runs when started by hand from
+# the Actions tab. A weekly schedule is one line away (uncomment it); it stays off until the repository owner decides.
+name: Re-check published domains
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 6 * * 1"   # every Monday, 06:00 UTC
+permissions:
+  contents: write
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Re-check (public domains only, no keys)
+        working-directory: pipeline
+        run: python -m lapsed recheck
+      - name: Save the dated record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/public/history
+          git diff --cached --quiet || git commit -m "data: weekly re-check of the published domains"
+          git push

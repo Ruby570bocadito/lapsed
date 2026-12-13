@@ -22,13 +22,13 @@ the domains still at risk.**
 | **The evidence** | Of the 820 outside domains whose registry answered, **50 have lapsed (6.1 %, 95 % interval 4.7–7.9 %)**. All 34 registered again were checked one by one, twice: **9 now serve gambling**, including the HIV quality tool linked from usaid.gov's HIV page. |
 | **The tool** | A pipeline that reproduces every number with one command, a live checker anyone can use on an old link, and private warning drafts for the 16 free and 84 renewal-due domains (never published, not yet sent). |
 | **Why nobody catches it** | Registrars must send renewal reminders, but to the holder's email, unread once a program closes. Germany's government told parliament in November 2025 that it has no rules for its own disused domains, after 25 of them were registered again by others. We found no monitor of aid programs' domains. |
-| **A control** | The same measurement on worldbank.org's pages: 25 of 498 (5.0 %) lapsed, not significantly different (p = 0.463). Links decay on every aid site; at USAID no one is left to renew the domains or fix the pages. |
+| **A control** | The same measurement on worldbank.org's pages: 25 of 498 (5.0 %) lapsed, not significantly different (p = 0.463). Links decay on every aid site; at USAID no one is left to fix the links. |
 | **What it cannot do** | It is a floor (domains caught before February 2024, or sold without lapsing, are missed); it sees where links lead, not who clicks; 101 domains in countries without RDAP stay unchecked. All limits are in [METHODS.md](METHODS.md). |
 
 ## How it meets the four criteria
 
 **Importance.** Links from usaid.gov, health programs' among them, now open casinos and lotteries: 9 of the
-34 domains registered again serve gambling. 7 domains now held by others are set up to receive email meant for the programs; that is
+34 domains registered again serve gambling. 7 of them, not counting the original groups, have mail servers, so email meant for the programs would reach whoever holds them; that is
 how a lapsed Dutch youth-care domain delivered thousands of children's case files to the two people who registered it
 ([SIDN, 2019](https://www.sidn.nl/en/news-and-blogs/major-data-breach-at-youth-services-organisation-could-have-been-prevented)).
 1 in 16 has already lapsed; a control on worldbank.org finds 5.0 %, so the problem reaches every aid site, but at
@@ -44,8 +44,10 @@ Wikipedia volunteers clean Wikipedia's own links; the .nl registry warns only fo
 **Build.** A working site whose live check asks the registry from the visitor's browser, for one link or a whole
 old document at once: give the document's date and it says which addresses were registered again since, which are
 free and which are due for renewal, with a CSV export, a shareable link and a calendar reminder to renew; a pipeline in Python's
-standard library, no keys, that reproduces the measurement (`python -m lapsed scan`, then `verify`); 16 tests; the
-public dataset, the evidence of every check and a second, independent review, all in [`data/public/`](data/public/).
+standard library, no keys, that reproduces the measurement (`python -m lapsed scan`, then `verify`); 19 tests; the
+public dataset, the evidence of every check and a second, independent review, all in [`data/public/`](data/public/). `python -m lapsed recheck`
+looks again at the published domains and keeps a dated record ([`data/public/history/`](data/public/history/)); a GitHub
+workflow runs it, by hand for now, with a weekly schedule ready to switch on.
 
 **Honesty.** Every number comes from one saved run and shows its denominator and interval. The one-by-one checks were
 done by an AI assistant and say so; a second, independent review found one error, corrected in the open, and every correction is listed in the
@@ -109,7 +111,7 @@ Each note, with what was seen and when, is in [`data/public/verified.json`](data
 
 The live check on the site, recorded on 12 December 2026: the browser asked the registry about `trueeswatini.com`
 (linked by usaid.gov as a service that "provides STI education and scheduling") and got its new registration date;
-Lapsed adds what the hand check found and the registrar's abuse address.
+Lapsed adds what the one-by-one check found and the registrar's abuse address.
 
 ![The live check on the Lapsed site answering for trueeswatini.com: registered on 8 March 2026, now slots, report to the registrar's abuse address](web/img/live-check.jpg)
 
@@ -175,7 +177,7 @@ Common Crawl (CDX + WARC) ──► outbound links ──► registrable domain 
 - Validation: all 34 domains registered again were checked one by one; for 33 of them the Internet Archive holds a
   working page of the old site from before the new registration date; 15 of the 16 free domains had a working
   homepage in the archive (they are not typos). The automatic "gambling" label was right for 8 of 9 and flagged one
-  game top-up shop. A second, independent review (another AI model, blind to the first labels) agreed on 33 of 34;
+  game top-up shop. A second review by a separate Claude session, given only the evidence and not the first labels, agreed on 33 of 34;
   the one disagreement was right and is corrected. Details, definitions and sensitivity in [**METHODS.md**](METHODS.md).
 
 ## Limits we know about
@@ -199,6 +201,8 @@ domains left by closed aid programs.
 | [Google Search spam policy](https://developers.google.com/search/docs/essentials/spam-policies#expired-domains) | Demotes "expired domain abuse" in search results | Does not touch direct links, printed addresses or email |
 | [End of Term Web Archive](https://eotarchive.org/), [Data Rescue Project](https://www.datarescueproject.org/) | Preserve the content of U.S. government sites | Preserve pages, not control of the domains those pages link to |
 | [NetBeacon](https://netbeacon.org/) (DNS Abuse Institute) | A channel to report abusive domains | After the fact, one domain at a time |
+| Domain-expiry monitors | Commercial services that warn a domain's owner before it expires | Need an owner still there to read the warning |
+| Link checkers | Find broken links so they can be replaced | A re-registered domain answers "200 OK", so a gambling page looks like a healthy link |
 | [Registrars, under ICANN's renewal rules](https://www.icann.org/resources/pages/errp-2013-02-28-en) | Must send renewal reminders about one month and one week before a domain expires | The reminders go to the holder's email, often a dead inbox once a program has closed |
 | Security research ([Lever et al. 2016](https://coeus.ece.gatech.edu/2016/02/24/DomainZ); [So et al. 2022](https://par.nsf.gov/servlets/purl/10338034)) | Measure the abuse of re-registered domains and the trust they inherit | Studies, not a monitor of aid programs' domains |
 | [SIDN Labs](https://www.sidnlabs.nl/en/news-and-blogs/data-breach-prevention-for-all-6-2-million-nl-domain-names) (.nl registry) | Warns holders of cancelled .nl domains that still receive email | One country's domains, after cancellation; not the links aid programs left |

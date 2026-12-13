@@ -187,12 +187,32 @@
   const TWO_LEVEL = new Set(['co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'com.au', 'org.au', 'co.ke', 'or.ke', 'ac.ke', 'go.ke',
     'com.ng', 'org.ng', 'gov.ng', 'co.za', 'org.za', 'com.br', 'org.br', 'gov.br', 'co.in', 'org.in', 'com.pk', 'org.pk',
     'co.tz', 'or.tz', 'co.ug', 'or.ug', 'com.gh', 'org.gh', 'com.ph', 'org.ph', 'co.id', 'or.id', 'go.id', 'com.bd', 'org.bd']);
+  // the registrable domain, with the ICANN section of the Public Suffix List (data/psl.json, the same section the
+  // measurement uses), loaded once on the first check; a short built-in list if it cannot be loaded
+  let PSL = null;
+  async function loadPsl() {
+    if (PSL !== null) return PSL;
+    try {
+      const j = await (await fetch('data/psl.json')).json();
+      PSL = { rules: new Set(j.rules), wild: new Set(j.wildcards), excp: new Set(j.exceptions) };
+    } catch { PSL = false; }
+    return PSL;
+  }
   function registrable(text) {
     let host = text.trim().toLowerCase();
     try { host = new URL(host.includes('://') ? host : 'http://' + host).hostname; } catch { return null; }
     host = host.replace(/\.$/, '');
     const p = host.split('.');
     if (p.length < 2 || !/^[a-z0-9.-]+$/.test(host)) return null;
+    if (PSL) {
+      let best = 1; // the default rule: the last label is a public suffix
+      for (let i = 0; i < p.length; i++) {
+        const cand = p.slice(i).join('.');
+        if (PSL.excp.has(cand)) { best = p.length - i - 1; break; }
+        if (PSL.rules.has(cand) || (i + 1 < p.length && PSL.wild.has(p.slice(i + 1).join('.')))) { best = Math.max(best, p.length - i); break; }
+      }
+      return p.length > best ? p.slice(p.length - best - 1).join('.') : null;
+    }
     const last2 = p.slice(-2).join('.');
     return TWO_LEVEL.has(last2) && p.length >= 3 ? p.slice(-3).join('.') : last2;
   }
@@ -273,6 +293,7 @@
   }
   let lastResults = [];
   async function runCheck() {
+    await loadPsl();
     const list = domainsIn(input.value), month = $('#check-date')?.value || '';
     const docEnd = month ? new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0, 23, 59)) : null;
     if (!list.length) { out.textContent = 'No link or web address found in that text.'; return; }

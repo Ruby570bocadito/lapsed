@@ -2,7 +2,7 @@
 
 This document says exactly what Lapsed measures, how, how it was checked, and what it cannot see. Every number comes
 from one saved run: [`data/public/snapshot.json`](data/public/snapshot.json) (generated 2026-12-12 21:31 UTC) and the
-hand checks in [`data/public/verified.json`](data/public/verified.json). Anything not in those files is not claimed.
+one-by-one checks in [`data/public/verified.json`](data/public/verified.json). Anything not in those files is not claimed.
 
 ## The question
 
@@ -37,7 +37,7 @@ Common Crawl CDX index (9 crawls, CC-MAIN-2024-10 … CC-MAIN-2025-05)
   → public snapshot (counts, domains already taken) | private watchlist (free and renewal due)
 ```
 
-Run it: `python -m lapsed scan`, then `python -m lapsed verify` to merge the hand checks. Python 3.10+, standard library
+Run it: `python -m lapsed scan`, then `python -m lapsed verify` to merge the one-by-one checks. Python 3.10+, standard library
 only, no keys. Tests: `python -m unittest discover -s tests`.
 
 ## Results (12 December 2026)
@@ -72,7 +72,8 @@ The same pipeline, the same nine Common Crawl crawls, the same filters and the s
 Ratio 1.21×; Fisher's exact test, two-sided, p = 0.463: **no significant difference**. Read
 honestly: outside links decay on any large aid site at a similar rate, and this measurement does not show the
 shutdown speeding it up (many cut programs' domains may still be paid up; a re-run later could tell). What the control
-does not change: at USAID no one is left to renew a domain or edit a page, while the World Bank can. The
+does not change: at USAID no one is left to edit a page or fix a link, while the World Bank can (many of these domains
+belong to partners that still exist, so renewing them is theirs to do). The
 worldbank.org domains were not checked one by one; only the counts are published
 ([`comparison.json`](data/public/comparison.json)); anyone can repeat it with `python -m lapsed scan --site worldbank.org`.
 
@@ -91,7 +92,7 @@ worldbank.org domains were not checked one by one; only the counts are published
    sites; it missed one that reaches a lottery only after several redirects (stoppingassuccess.org), and it marked one
    game top-up shop as gambling (jordankmportal.com). Pages with no automatic label held 4 copies of the old site, 2
    original groups and 4 spam sites: the individual check is what makes the breakdown publishable.
-5. **A second, independent review agreed on 33 of 34.** A separate AI model was given only the evidence
+5. **A second review agreed on 33 of 34.** A separate Claude session was given only the evidence
    ([`data/public/review_evidence.json`](data/public/review_evidence.json)) and the category definitions, without the
    first labels ([`second_review.json`](data/public/second_review.json)). The one disagreement was right: atiprogram.com,
    first read as the original program's site, carries a link to the 1xbet betting site woven into its copied text. It is
@@ -107,6 +108,14 @@ Goals". The snapshot shows one of them; the page and the video use the first.
 Tranco top 100,000: program sites, partner organisations, tools, other agencies (the World Bank's ASTAE program, an
 Indian state agency, Mastercard's Start Path), and organisations renamed years ago. Not only domains USAID's programs
 owned.
+
+## Re-checks
+
+`python -m lapsed recheck` looks again at the 34 published domains (registry, DNS, homepage) and writes
+`data/public/history/<date>.json` with what changed since the measurement: a new registration, a domain free again, a
+changed page. First re-check, 13 December 2026: 0 of 34 changed. The workflow `.github/workflows/recheck.yml` runs it from
+GitHub; its weekly schedule is written but switched off until the repository owner decides. The private watchlist is
+never re-checked from GitHub, so it stays private.
 
 ## What this method cannot see
 

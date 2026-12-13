@@ -1,5 +1,5 @@
 {
- "what": "A second, independent review of the 34 domains registered again: a separate AI model (Claude) was given only the evidence in review_evidence.json (homepage after every redirect, DNS, registrar, archived copy) and the six category definitions, without the first labels, and classified each domain.",
+ "what": "A second, independent review of the 34 domains registered again: a separate Claude session was given only the evidence in review_evidence.json (homepage after every redirect, DNS, registrar, archived copy) and the six category definitions, without the first labels, and classified each domain.",
  "date": "2026-12-13",
  "labels": {
   "advancingpartners.org": "gambling",
@@ -47,5 +47,5 @@
    "resolution": "The second review was right: a link to the 1xbet betting site had been woven into the copied text. Corrected in verified.json."
   }
  ],
- "text": "A second, independent review (another AI model, given the same evidence without the first labels) agreed on 33 of 34; the one disagreement was right and is corrected."
+ "text": "A second review by a separate Claude session, given only the evidence and not the first labels, agreed on 33 of 34; the one disagreement was right and is corrected."
 }

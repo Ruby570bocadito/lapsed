@@ -77,7 +77,7 @@
           <div role="listitem"><b data-num="hc_gambling">9</b><span>of those now serve gambling</span></div>
           <div role="listitem"><b data-num="renewal">84</b><span>more are due for renewal within 60 days, or just past due</span></div>
         </div>
-        <p class="keys-note">For comparison, the same test on worldbank.org finds 5.0 % (25 of 498), not a significant difference (p = 0.463). Links decay on every aid site; what is different at USAID is that no one is left to renew them or fix the pages.</p>
+        <p class="keys-note">For comparison, the same test on worldbank.org finds 5.0 % (25 of 498), not a significant difference (p = 0.463). Links decay on every aid site; what is different at USAID is that no one is left to fix the links its pages point to.</p>
       </div>
     </section>
 
@@ -145,7 +145,7 @@ linked since  2024-04-19, usaid.gov</pre></figure>
           <div>
             <p>Not only. The same test on the World Bank's website finds a similar share of lapsed links. Links decay on every big aid
             site, and this measurement does not show the shutdown making it faster. What is different at USAID is that no one is
-            left to renew the domains or fix the pages: usaid.gov is frozen and its programs are closed.</p>
+            left to fix the links: usaid.gov is frozen and many of the programs behind these domains are closed.</p>
             <details class="expert"><summary>The numbers</summary><p>worldbank.org, same nine crawls, filters and checking day:
             25 of 498 outside domains lapsed (5.0 %, 95 % interval 3.4–7.3), against 50 of 820
             (6.1 %, 4.7–7.9) for usaid.gov. Fisher's exact test, two-sided: p = 0.463. Details in
@@ -154,7 +154,7 @@ linked since  2024-04-19, usaid.gov</pre></figure>
         </div>
         <div class="split">
           <h3>The <span data-num="reregistered">34</span> registered again, checked one by one</h3>
-          <details class="expert"><summary>How the 34 were checked</summary><p>Each was opened one by one by an AI assistant (Claude): the homepage followed through every redirect, DNS, the registrar, and an archived copy from before the link; every note is public. For 33 of the 34 the Internet Archive holds a working page of the old site from before the new registration date. A second AI review of the same evidence, without the first labels, agreed on 33 of 34; the disagreement was right and is corrected. Both reviews are AI; the evidence is public so a person can repeat them. <span id="agree-note"></span></p></details>
+          <details class="expert"><summary>How the 34 were checked</summary><p>Each was opened one by one by an AI assistant (Claude): the homepage followed through every redirect, DNS, the registrar, and an archived copy from before the link; every note is public. For 33 of the 34 the Internet Archive holds a working page of the old site from before the new registration date. A second review by a separate Claude session, given only the evidence and not the first labels, agreed on 33 of 34; the disagreement was right and is corrected. Both reviews are AI; the evidence is public so a person can repeat them. <span id="agree-note"></span></p></details>
           <div class="bar" id="bar" role="img" aria-label="9 gambling, 6 spam, piracy or redirects, 4 copies of the old site, 13 for sale, parked or no website, 2 the original group again"></div>
           <ul class="legend" id="legend">
             <li><i class="k-gambling"></i>Gambling 9</li>
@@ -235,11 +235,11 @@ linked since  2024-04-19, usaid.gov</pre></figure>
       <div class="wrap">
         <div class="section-head">
           <h2 id="why-title">Why it matters</h2>
-          <p>These links still work. They just lead somewhere else, and whoever holds the address receives what was meant for the program.</p>
+          <p>Where these links survive, in archived pages, PDFs, reports and inboxes, they now lead somewhere else, and whoever holds the address receives what was meant for the program.</p>
         </div>
         <ul class="three">
           <li><h3>People follow them</h3><p>They sit on official pages and in reports. One promised an HIV quality tool; it now opens a lottery.</p></li>
-          <li><h3>Email can still arrive</h3><p><span data-num="mail">7</span> of the 32 not held by their original group have mail servers: email sent to their old addresses would go to servers run by whoever holds them now, like the slot site on an STI education service's old domain.</p></li>
+          <li><h3>Email can still arrive</h3><p><span data-num="mail">7</span> of the 32 not identified as the original group have mail servers: email sent to their old addresses would go to servers run by whoever holds them now, like the slot site on an STI education service's old domain.</p></li>
           <li><h3>More are due</h3><p><span data-num="renewal">84</span> reach their renewal date within 60 days. A domain renewed in time is never lost.</p></li>
         </ul>
         <div class="before">
@@ -274,10 +274,11 @@ advancingpartners.org was linked from usaid.gov as
 "Family Planning/HIV Integration: Important
 Contributions to the Global HIV Goals" (archived
 19 April 2024). Registered again on 13 June 2026;
-it now serves an Indonesian lottery. Visitors arrive
-through links on official pages. Please review it
-under your abuse policy.</pre>
-            <p class="note">Lapsed drafts one for each of the 15 domains now serving gambling or spam, with the evidence. Free and expiring domains get a different draft, for whoever can still renew them; those stay private. None has been sent yet.</p>
+it now serves an Indonesian lottery. Links to it
+survive in archived pages and documents of a closed
+aid program. Please review it under your abuse
+policy.</pre>
+            <p class="note">Lapsed drafts one for each of the 10 domains now serving gambling or piracy, with the evidence; unrelated blogs, shops and copies are not abuse. Free and expiring domains get a different draft, for whoever can still renew them; those stay private. None has been sent yet.</p>
           </div>
         </div>
       </div>
@@ -299,6 +300,8 @@ under your abuse policy.</pre>
               <tr><td><a href="https://developers.google.com/search/docs/essentials/spam-policies#expired-domains">Google Search</a></td><td>Demotes "expired domain abuse" in search results</td><td>Does not touch direct links, printed addresses or email</td></tr>
               <tr><td><a href="https://eotarchive.org/">End of Term Archive</a>, <a href="https://www.datarescueproject.org/">Data Rescue Project</a></td><td>Preserve the content of U.S. government sites</td><td>Keep the pages, not control of the domains those pages link to</td></tr>
               <tr><td><a href="https://netbeacon.org/">NetBeacon</a></td><td>A channel to report abusive domains</td><td>After the fact, one domain at a time</td></tr>
+              <tr><td>Domain-expiry monitors</td><td>Commercial services that warn a domain's owner before it expires</td><td>Need an owner still there to read the warning</td></tr>
+              <tr><td>Link checkers</td><td>Find broken links on a site so they can be replaced</td><td>A re-registered domain answers "200 OK", so a gambling page looks like a healthy link</td></tr>
               <tr><td><a href="https://www.icann.org/resources/pages/errp-2013-02-28-en">Registrars (ICANN rules)</a></td><td>Must send renewal reminders to the holder before a domain expires</td><td>The reminders go to the holder's email, often a dead inbox once a program has closed</td></tr>
               <tr><td><a href="https://par.nsf.gov/servlets/purl/10338034">Security research</a></td><td>Studies of re-registered domains and the trust they inherit (Lever et al. 2016; So et al. 2022)</td><td>Measure the abuse; no monitor of aid programs' domains</td></tr>
               <tr><td><a href="https://www.sidnlabs.nl/en/news-and-blogs/data-breach-prevention-for-all-6-2-million-nl-domain-names">SIDN (.nl registry)</a></td><td>Warns holders of cancelled .nl domains that still receive email</td><td>One country's domains, after cancellation; not the links aid programs left</td></tr>
@@ -336,7 +339,7 @@ under your abuse policy.</pre>
             <li>A floor: a domain caught before the first archived copy of its link is not counted.</li>
             <li>A domain sold without lapsing keeps its old registration date, so this method does not see it.</li>
             <li>101 country domains have no public registry service. If all of them had lapsed the share would be 16.4 %; if none, 5.4 %.</li>
-            <li>Labels say what a person saw on one day. Sites change.</li>
+            <li>Labels say what was seen on one day. Sites change.</li>
             <li>It sees where links lead, not who clicked them or what email arrived.</li>
             <li>Nothing was registered, bought, logged into or scanned.</li>
             <li>Made by one person (Ruby570bocadito) during the hackathon with an AI assistant, Claude, which also did the one-by-one review; the notes and the evidence are public so anyone can re-check them.</li>

@@ -139,6 +139,9 @@ def main() -> None:
     c.add_argument("--ics", help="write calendar reminders 30 days before each expiry to this file")
     c.add_argument("--json", action="store_true", help="print JSON instead of a table")
     c.add_argument("--cache", default=str(HERE / "cache"))
+    rc = sub.add_parser("recheck", help="look again at the published domains and keep a dated record of changes")
+    rc.add_argument("--out", default=str(HERE.parent / "data"))
+    rc.add_argument("--cache", default=str(HERE / "cache"))
     v = sub.add_parser("verify", help="merge the hand checks in data/public/verified.json into the last snapshot")
     v.add_argument("--out", default=str(HERE.parent / "data"))
     args = p.parse_args()
@@ -151,6 +154,9 @@ def main() -> None:
     elif args.cmd == "check":
         from . import doccheck
         raise SystemExit(doccheck.run(args.items, args.date, Path(args.cache), args.ics, args.json, log))
+    elif args.cmd == "recheck":
+        from . import recheck
+        raise SystemExit(recheck.run(Path(args.out), Path(args.cache), log))
     elif args.cmd == "verify":
         from .report import apply_verified
         snap = Path(args.out) / "public" / "snapshot.json"
