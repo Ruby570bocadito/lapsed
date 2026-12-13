@@ -262,6 +262,7 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
 .footer-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: end; }
 .footer-top > div { grid-column: 1 / span 7; }
 .footer-top h2 { font: 300 var(--s-48)/1.05 var(--font-display); color: var(--ink); letter-spacing: -0.015em; }
+.footer-actions { margin-top: 1.5rem; }
 .footer-links { grid-column: 9 / -1; display: grid; gap: 0.5rem; font-size: var(--s-15); }
 .footer-links a { text-decoration: none; } .footer-links a:hover { text-decoration: underline; }
 .banner { margin: 2.5rem 0 0; font: clamp(0.5rem, 2.25vw, 2.1rem)/1.12 var(--font-mono); color: var(--ink); white-space: pre; overflow: hidden; }

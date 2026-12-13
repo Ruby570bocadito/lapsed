@@ -9,6 +9,8 @@
   <meta property="og:description" content="1 in 16 of the outside sites usaid.gov linked to has lapsed. Lapsed measured it, checked all 34 re-registered domains one by one, and warns before more are lost.">
   <meta property="og:image" content="img/readme-before-after.jpg">
   <meta name="theme-color" content="#1a2039">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://api.fontshare.com; font-src https://fonts.gstatic.com https://cdn.fontshare.com; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://api.fontshare.com">
@@ -16,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script src="init.js"></script>
 </head>
 <body>
   <a class="skip" href="#findings">Skip to the findings</a>
@@ -327,7 +329,7 @@ under your abuse policy.</pre>
           <details><summary>Isn't this just casino spam?</summary><p>The casino is what you see. What it took over is a health program's standing: its links on official pages, the address printed on its materials and any email still sent there.</p></details>
           <details><summary>Is every new holder a criminal?</summary><p>No. A new registration date only says the old registration ended and the name was registered again. That is why all 34 were checked one by one, twice: 2 look like the original group, 13 show nothing or are for sale, and the rest serve gambling, spam or a copy of the old site.</p></details>
           <details><summary>Do you publish free domains?</summary><p>Never. Free domains and domains close to renewal stay in a private list, with alert drafts for whoever can still renew them. Anyone could find them in the same public data; this page just does not hand out the list.</p></details>
-          <details><summary>Was it your program's domain?</summary><p>If it is still yours, renew it for several years or hand it to a partner who will keep it: an unused domain still receives links and email. If it lapsed, warn partners and anyone who prints the address, and report it to the registrar the check names. Old pages can be saved at the <a href="https://web.archive.org/save">Internet Archive</a>.</p></details>
+          <details><summary>Was it your program's domain?</summary><p>If it is still yours, renew it for several years or hand it to a partner who will keep it: an unused domain still receives links and email. If it lapsed, warn partners and anyone who prints the address, and report it to the registrar the check names. Old pages can be saved at the <a href="https://web.archive.org/save">Internet Archive</a>. To watch a whole list of your domains privately, every month, use the <a href="https://github.com/Ruby570bocadito/lapsed#for-an-organisation-watch-your-own-domains-privately">command-line version</a>.</p></details>
           <details><summary>Can I run it myself?</summary><p>Yes. One command, Python's standard library, no API keys. The code and the public dataset are on <a href="https://github.com/Ruby570bocadito/lapsed">GitHub</a>.</p></details>
           <details><summary>Found an error?</summary><p>Open an issue on <a href="https://github.com/Ruby570bocadito/lapsed/issues">GitHub</a>. Corrections go into the public dataset with a note, and whoever holds one of these domains now can ask for a review.</p></details>
         </div>
@@ -340,7 +342,7 @@ under your abuse policy.</pre>
       <div class="footer-top">
         <div>
           <h2 id="footer-title">Lost a program? Check its links.</h2>
-          <div class="actions" style="margin-top:1.5rem"><a class="button" href="#check">Check an old link</a></div>
+          <div class="actions footer-actions"><a class="button" href="#check">Check an old link</a></div>
         </div>
         <ul class="footer-links">
           <li><a href="https://github.com/Ruby570bocadito/lapsed">Code on GitHub</a></li>
