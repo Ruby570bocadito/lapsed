@@ -3,7 +3,7 @@
 **Some of USAID's old links now lead to gambling sites. Lapsed finds them, checks each one, and drafts warnings for
 the domains still at risk.**
 
-**[Live site and checker](https://ruby570bocadito.github.io/lapsed/)** · **2-minute video:** coming soon ·
+**[Live site and checker](https://ruby570bocadito.github.io/lapsed/)** · **2-minute video:** [youtu.be/Ad6YvAR3mbo](https://youtu.be/Ad6YvAR3mbo) ·
 **[Method and validation](METHODS.md)** · **[Public data](data/public/snapshot.json)** · Built during
 [Blind Spot](https://www.blindspothack.io/), 12–13 December 2026
 

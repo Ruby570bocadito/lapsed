@@ -41,7 +41,7 @@ h = snap.get("hand_check", {"checked": 0, "of": len(snap["cases"]), "by_kind": {
 k = h["by_kind"]
 failed = t["aid_pages_considered"] - t["aid_pages_read"]
 values = {
-    "{{VIDEO}}": "coming soon",
+    "{{VIDEO}}": "[youtu.be/Ad6YvAR3mbo](https://youtu.be/Ad6YvAR3mbo)",
     "{{MEASURED_ON}}": long_date(snap["measured_on"]),
     "{{PAGES}}": f"{t['aid_pages_read']:,}",
     "{{DOMAINS}}": f"{t['candidate_domains']:,}",
