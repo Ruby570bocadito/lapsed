@@ -12,7 +12,7 @@ const chrome = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const port = 9800 + Math.floor(Math.random() * 150);
 const profile = mkdtempSync(join(tmpdir(), 'lapsed-takes-'));
 const proc = spawn(chrome, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
-  '--hide-scrollbars', '--mute-audio', '--no-first-run', `--window-size=${W},${H}`, 'about:blank'], { stdio: 'ignore' });
+  '--hide-scrollbars', '--mute-audio', '--no-first-run', '--lang=en-US', `--window-size=${W},${H}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws, id = 0; const pending = new Map();
 for (let i = 0; i < 40 && !ws; i++) {

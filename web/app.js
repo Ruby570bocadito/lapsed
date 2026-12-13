@@ -238,8 +238,11 @@
     } catch { const dns = await dnsState(d); return { d, state: 'unknown', dns }; }
   }
   // plain words for one result, given the document's date (the end of its month) if there is one
-  function verdict(res, docEnd) {
+  function verdict(res, docEnd, known) {
     const days = res.exp ? (new Date(res.exp) - Date.now()) / 864e5 : Infinity;
+    // a domain Lapsed measured: the reference date is the day usaid.gov first linked it
+    if (known && !docEnd && res.state === 'registered' && res.reg && res.reg > known.linked_since)
+      return { cls: 'v-bad', text: `Registered again on ${shortDate(res.reg)}, after usaid.gov linked it` };
     if (res.state === 'free') return { cls: 'v-free', text: 'Not registered: anyone can take it' };
     if (res.state === 'nordap') return { cls: 'v-unk', text: res.dns === 'ok' ? 'Registered, but its registry gives no dates' : 'Could not be checked' };
     if (res.state === 'unknown') return { cls: 'v-unk', text: res.dns === 'nxdomain' ? 'Probably not registered (no DNS record)' : 'Registry not answering right now' };
@@ -281,7 +284,7 @@
       results.push(await lookup(todo[i])); spin?.stop();
       if (i < todo.length - 1) await new Promise((r) => setTimeout(r, 250));
     }
-    lastResults = results.map((r) => ({ ...r, v: verdict(r, docEnd) }));
+    lastResults = results.map((r) => ({ ...r, v: verdict(r, docEnd, snapshot?.cases.find((c) => c.domain === r.d)) }));
     const order = { 'v-bad': 0, 'v-free': 1, 'v-due': 2, 'v-unk': 3, 'v-ok': 4 };
     lastResults.sort((a, b) => order[a.v.cls] - order[b.v.cls]);
     const bad = lastResults.filter((r) => ['v-bad', 'v-free', 'v-due'].includes(r.v.cls)).length;
@@ -299,7 +302,7 @@
     const spin = T ? T.spinner(out, `asking the registry about ${d}`) : null;
     if (!T) out.textContent = `Asking the registry about ${d}…`;
     const res = await lookup(d); spin?.stop();
-    const known = snapshot?.cases.find((c) => c.domain === d), v = verdict(res, docEnd);
+    const known = snapshot?.cases.find((c) => c.domain === d), v = verdict(res, docEnd, known);
     let msg = `<span class="verdict ${v.cls}"><i></i><strong>${esc(d)}: ${esc(v.text)}.</strong></span> `;
     if (res.state === 'free') msg += 'If it was yours, register it again before someone else does; otherwise, tell whoever published the link.';
     else if (res.state === 'nordap') msg += `This browser cannot see its registration date. Full record: <a href="https://lookup.icann.org/en/lookup?name=${encodeURIComponent(d)}">ICANN Lookup</a>.`;
