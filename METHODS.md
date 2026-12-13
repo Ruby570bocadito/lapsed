@@ -120,6 +120,20 @@ owned.
 - Corrections and requests for review: [open an issue](https://github.com/Ruby570bocadito/lapsed/issues). Each
   correction goes into `verified.json` with a note.
 
+## Corrections log
+
+Every correction stays in the repository's history; the ones that changed what the public page says:
+
+| When | What changed | Why |
+|---|---|---|
+| 12 Dec 2026 | stoppingassuccess.org: from "redirects to a travel blog" to "lottery" | Following every redirect with a browser user agent ended on an Indonesian lottery site |
+| 12 Dec 2026 | "34 domains changed hands" became "34 were registered again" | A new registration date does not say who holds a name; testers rightly called it an overclaim |
+| 13 Dec 2026 | "Checked by hand" became "checked one by one" | The checks were done by an AI assistant, not by a person |
+| 13 Dec 2026 | atiprogram.com: from "original group" to "copy, with a betting link" | A second, independent review spotted a 1xbet link woven into the copied text |
+| 13 Dec 2026 | The live check no longer calls domains free when their registry has no RDAP | rdap.org answers 404 for those TLDs too; DNS must now agree before "free" |
+| 13 Dec 2026 | "Domains its programs used" became "outside domains its pages linked to" | The measurement covers every outside domain usaid.gov linked, not only USAID's own |
+| 13 Dec 2026 | "Email still arrives" became "can still arrive" (mail servers) | MX records show mail is accepted, not that it arrives |
+
 ## Sources for the context
 
 - USAID's closure on 1 July 2025: [NPR, 1 July 2025](https://www.npr.org/2025/07/01/nx-s1-5451372/usaid-officially-shuts-down-and-merges-remaining-operations-with-state-department).

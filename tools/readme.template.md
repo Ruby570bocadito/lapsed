@@ -46,7 +46,8 @@ standard library, no keys, that reproduces the measurement (`python -m lapsed sc
 public dataset, the evidence of every check and a second, independent review, all in [`data/public/`](data/public/).
 
 **Honesty.** Every number comes from one saved run and shows its denominator and interval. The one-by-one checks were
-done by an AI assistant and say so; a second, independent review found one error, corrected in the open. Limits,
+done by an AI assistant and say so; a second, independent review found one error, corrected in the open, and every correction is listed in the
+[corrections log](METHODS.md#corrections-log). Limits,
 sensitivity (5.4–16.4 % if the {{UNKNOWN}} unchecked domains had all or none lapsed) and ethics are in
 [METHODS.md](METHODS.md).
 
