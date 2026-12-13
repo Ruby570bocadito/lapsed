@@ -74,6 +74,8 @@ const takes = {
   async check() {
     const y = await top('#check'); await js(`scrollTo(0, ${y - 220})`); await sleep(600);
     await hold(0.8);
+    // no blinking text cursor in the recording: it flickers from frame to frame
+    await js('document.querySelector("#check-input").style.caretColor = "transparent"'); // allowed by the page's CSP
     await js('document.querySelector("#check-input").focus()');
     for (const ch of (process.env.CHECK_DOMAIN || 'jordankmportal.com')) {
       await send('Input.insertText', { text: ch }); await shot(); await shot();
