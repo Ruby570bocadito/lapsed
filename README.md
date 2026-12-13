@@ -22,6 +22,7 @@ the domains still at risk.**
 | **The evidence** | Of the 820 outside domains whose registry answered, **50 have lapsed (6.1 %, 95 % interval 4.7–7.9 %)**. All 34 registered again were checked one by one, twice: **9 now serve gambling**, including the HIV quality tool linked from usaid.gov's HIV page. |
 | **The tool** | A pipeline that reproduces every number with one command, a live checker anyone can use on an old link, and private warning drafts for the 16 free and 84 renewal-due domains (never published, not yet sent). |
 | **Why nobody catches it** | Registrars must send renewal reminders, but to the holder's email, unread once a program closes. Germany's government told parliament in November 2025 that it has no rules for its own disused domains, after 25 of them were registered again by others. We found no monitor of aid programs' domains. |
+| **A control** | The same measurement on worldbank.org's pages: 25 of 498 (5.0 %) lapsed, not significantly different (p = 0.463). Links decay on every aid site; at USAID no one is left to renew the domains or fix the pages. |
 | **What it cannot do** | It is a floor (domains caught before February 2024, or sold without lapsing, are missed); it sees where links lead, not who clicks; 101 domains in countries without RDAP stay unchecked. All limits are in [METHODS.md](METHODS.md). |
 
 ## How it meets the four criteria
@@ -30,7 +31,8 @@ the domains still at risk.**
 34 domains registered again serve gambling. 7 domains now held by others are set up to receive email meant for the programs; that is
 how a lapsed Dutch youth-care domain delivered thousands of children's case files to the two people who registered it
 ([SIDN, 2019](https://www.sidn.nl/en/news-and-blogs/major-data-breach-at-youth-services-organisation-could-have-been-prevented)).
-1 in 16 has already lapsed, and more programs are closing: aid from OECD donors fell by a record 23 % in 2025. Widely
+1 in 16 has already lapsed; a control on worldbank.org finds 5.0 %, so the problem reaches every aid site, but at
+USAID no one is left to fix it. More programs are closing: aid from OECD donors fell by a record 23 % in 2025. Widely
 used, Lapsed hands whoever closes a program the list of domains to renew or hand over; keeping one costs about ten euros
 a year.
 

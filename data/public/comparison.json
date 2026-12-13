@@ -1,0 +1,35 @@
+{
+ "method": "Same pipeline, same Common Crawl crawls (Feb 2024 to Jan 2025), same filters, checked within a day of each other. Lapsed = registered again after the first archived link, or free.",
+ "a": {
+  "site": "usaid.gov",
+  "measured_on": "2026-12-12",
+  "pages_read": 4364,
+  "candidate_domains": 921,
+  "checkable": 820,
+  "lapsed": 50,
+  "registered_again": 34,
+  "free": 16,
+  "pct": 6.1,
+  "ci95_pct": [
+   4.7,
+   7.9
+  ]
+ },
+ "b": {
+  "site": "worldbank.org",
+  "measured_on": "2026-12-13",
+  "pages_read": 4332,
+  "candidate_domains": 622,
+  "checkable": 498,
+  "lapsed": 25,
+  "registered_again": 14,
+  "free": 11,
+  "pct": 5.0,
+  "ci95_pct": [
+   3.4,
+   7.3
+  ]
+ },
+ "ratio": 1.21,
+ "fisher_p_two_sided": 0.463
+}

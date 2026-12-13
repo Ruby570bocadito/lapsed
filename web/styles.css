@@ -139,6 +139,11 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
 .funnel tr:last-child td { border-bottom: 0; }
 .funnel td.n { text-align: right; width: 34%; font: 300 var(--s-48)/1 var(--font-display); color: var(--ink); letter-spacing: -0.015em; white-space: nowrap; }
 .funnel small { display: block; color: var(--muted); font-size: var(--s-15); margin-top: 0.25rem; }
+.control { margin-top: 3rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+.control h3 { grid-column: 1 / span 4; }
+.control > div { grid-column: 5 / -1; display: grid; gap: 0.75rem; max-width: 68ch; }
+.control p { font-size: var(--s-17); }
+.control strong { color: var(--ink); font-weight: 500; }
 .split { margin-top: 3rem; display: grid; gap: 1rem; }
 .split h3 { font-size: var(--s-26); }
 .bar { display: flex; height: 2.75rem; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
@@ -284,7 +289,7 @@ h3 { font: 400 var(--s-26)/1.15 var(--font-display); color: var(--ink); letter-s
   .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .section-head h2, .section-head p { grid-column: 1 / -1; }
-  .check, .check-side, .pipe, .limits, .would h3, .would ul, .before h3, .before ul, .draft h3, .draft > div { grid-column: 1 / -1; }
+  .check, .check-side, .pipe, .limits, .would h3, .would ul, .before h3, .before ul, .draft h3, .draft > div, .control h3, .control > div { grid-column: 1 / -1; }
   .three { grid-template-columns: minmax(0, 1fr); }
 }
 /* ---------- phone ---------- */

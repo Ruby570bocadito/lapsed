@@ -58,6 +58,23 @@ the next ones to watch, not evidence of extra risk.
 **Sensitivity to the 101 that could not be checked:** if none of them had lapsed, the share of all 921 would be 5.4 %;
 if all had, 16.4 %. The 6.1 % is the share of the checkable ones.
 
+## A control: worldbank.org
+
+The same pipeline, the same nine Common Crawl crawls, the same filters and the same checking day, run on
+`--site worldbank.org` (an aid organisation that kept operating):
+
+| | pages read | outside domains | checkable | lapsed | registered again | free |
+|---|---|---|---|---|---|---|
+| usaid.gov | 4,364 | 921 | 820 | **50 (6.1 %, CI 4.7–7.9)** | 34 | 16 |
+| worldbank.org | 4,332 | 622 | 498 | **25 (5.0 %, CI 3.4–7.3)** | 14 | 11 |
+
+Ratio 1.21×; Fisher's exact test, two-sided, p = 0.463: **no significant difference**. Read
+honestly: outside links decay on any large aid site at a similar rate, and this measurement does not show the
+shutdown speeding it up (many cut programs' domains may still be paid up; a re-run later could tell). What the control
+does not change: at USAID no one is left to renew a domain or edit a page, while the World Bank can. The
+worldbank.org domains were not checked one by one; only the counts are published
+([`comparison.json`](data/public/comparison.json)); anyone can repeat it with `python -m lapsed scan --site worldbank.org`.
+
 ## Validation
 
 1. **Every domain registered again was checked one by one (34 of 34, not a sample).** Found: 9 serve gambling; 6 serve
