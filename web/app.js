@@ -320,6 +320,12 @@
     $('#res-ics')?.addEventListener('click', () => save(`renew-${d}.ics`, ics(d, res.exp), 'text/calendar'));
   }
   if (form) form.addEventListener('submit', (ev) => { ev.preventDefault(); runCheck(); });
+  // an example document: three links from the measurement's world, with the report's date
+  $('#try-doc')?.addEventListener('click', () => {
+    input.value = 'From a 2023 program report: the quality tool at advancingpartners.org, STI scheduling with trueeswatini.com, and guidance from who.int.';
+    const dt = $('#check-date'); if (dt) dt.value = '2023-06';
+    runCheck();
+  });
   // a shared link fills the form and runs the check once
   const params = new URLSearchParams(location.search);
   if (form && params.get('check')) {

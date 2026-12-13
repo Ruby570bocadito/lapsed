@@ -18,7 +18,7 @@ the domains still at risk.**
 
 | | |
 |---|---|
-| **The problem** | After USAID shut down in 2025, the outside web addresses its pages linked to (programs, partners, tools) began to lapse. Whoever registers a lapsed address gets what still points to it: official links, printed addresses, email. |
+| **The problem** | USAID shut down in 2025, and no one there is left to watch the outside web addresses its pages linked to (programs, partners, tools). Some have lapsed. Whoever registers a lapsed address gets what still points to it: official links, printed addresses, email. |
 | **The evidence** | Of the {{CHECKABLE}} outside domains whose registry answered, **{{LAPSED_K}} have lapsed ({{PCT}} %, 95 % interval {{CI_LO}}–{{CI_HI}} %)**. All {{REREG}} registered again were checked one by one, twice: **{{GAMBLING}} now serve gambling**, including the HIV quality tool linked from usaid.gov's HIV page. |
 | **The tool** | A pipeline that reproduces every number with one command, a live checker anyone can use on an old link, and private warning drafts for the {{FREE}} free and {{RENEWAL}} renewal-due domains (never published, not yet sent). |
 | **Why nobody catches it** | Registrars must send renewal reminders, but to the holder's email, unread once a program closes. Germany's government told parliament in November 2025 that it has no rules for its own disused domains, after 25 of them were registered again by others. We found no monitor of aid programs' domains. |

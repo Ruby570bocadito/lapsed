@@ -50,8 +50,9 @@ only, no keys. Tests: `python -m unittest discover -s tests`.
 | Lapsed | 50 = 34 registered again + 16 free: **6.1 %**, 95 % Wilson interval 4.7–7.9 % (about 1 in 16) |
 | Renewal due within 60 days | 84 |
 
-**When:** 32 of the 34 were registered again after the shutdown began (20 January 2025); the other two in November
-2024 and January 2025. **The 84 renewal-due domains** are 81 that expire within 60 days and 3 already past their
+**When:** 32 of the 34 were registered again after usaid.gov went offline (1 February 2025); the other two in
+November 2024 and January 2025. Timing alone says little: the window runs from each link date to December 2026, so most
+new registrations would fall after the shutdown anyway, and the control below finds no significant difference. **The 84 renewal-due domains** are 81 that expire within 60 days and 3 already past their
 expiry date; that is about the normal share for a 60-day window (registrations run for a year or more), so the 84 are
 the next ones to watch, not evidence of extra risk.
 
@@ -134,6 +135,12 @@ owned.
   ([ICANN Expired Registration Recovery Policy](https://www.icann.org/resources/pages/errp-2013-02-28-en)); they go to
   the holder's email, which for a closed program often has no one reading it. That gap is what Lapsed's private alerts
   are for.
+- No holder or organisation was contacted before publication. Domains already serving content are public facts; the
+  two that look like their original groups are named only to show they are not abuse, and the copies say the holder is
+  unknown. Anyone named can ask for a review or for removal.
+- Dual use: the live check shows only what any public RDAP lookup shows, and the advice to register a free domain is
+  addressed to whoever owned it. The list of free domains is never published, because it would serve exactly those who
+  catch expiring domains.
 - Corrections and requests for review: [open an issue](https://github.com/Ruby570bocadito/lapsed/issues). Each
   correction goes into `verified.json` with a note.
 
